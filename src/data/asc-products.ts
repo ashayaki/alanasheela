@@ -1645,4 +1645,27 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     marketplaceName: 'Shopee',
     affiliateUrl: 'https://s.shopee.co.id/50aye0qiCB',
   },
+  // --- TAS ---
+  {
+    id: 'asc-tas-01',
+    name: 'Lunera Rosalie Shoulder Bag Vintage Elegan — Lala Look',
+    category: 'tas',
+    categoryLabel: 'Tas',
+    color: 'Maroon (Beige & Black tersedia di toko)',
+    price: 0,
+    originalPrice: 0,
+    rating: 4.8,
+    soldCount: 'Terjual di Shopee (172 penilaian)',
+    image: '/products/lunera-rosalie-lala-ootd.webp',
+    badge: 'Kulit Glossy Burgundy',
+    isLalaPick: true,
+    description:
+      'Tas bahu wanita elegan dengan kulit PU glossy burgundy yang mewah dan tahan lama. Dilengkapi tali panjang yang nyaman di bahu, gesper perak yang kokoh, dan gantungan hati yang manis sebagai aksen. Desain vintage elegan dengan kapasitas besar (dimensi 32 × 11 × 17 cm) — muat HP, dompet, dan makeup — cocok untuk kondangan, kantor, hangout, maupun daily look.',
+    fabric: 'Kulit PU Premium Glossy (Aksen Gantungan Hati)',
+    lalaNote:
+      'Tas ini bener-bener elegan buat harian! Warna burgundy glossy-nya mewah banget, gantungan hatinya manis, dan muat banyak — HP, dompet, makeup semua masuk. Tips dari Lala: tas ini paling cakep dipaduin blouse maroon pita + rok panjang krem dan hijab krem, atau buat kondangan tinggal ganti gamis warna senada. Skornya 4,8 dari 172 penilaian di Lunera Official Store, cek ulasan tokonya langsung ya.',
+    platforms: ['shopee'],
+    marketplaceName: 'Shopee',
+    affiliateUrl: 'https://s.shopee.co.id/4B1yn6vA3e',
+  },
 ];

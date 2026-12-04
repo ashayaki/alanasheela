@@ -1657,7 +1657,7 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     rating: 4.8,
     soldCount: 'Terjual di Shopee (172 penilaian)',
     image: '/products/lunera-rosalie-lala-ootd.webp',
-    badge: 'Kulit Glossy Burgundy',
+    badge: 'Tas Mewah Burgundy',
     isLalaPick: true,
     description:
       'Tas bahu wanita elegan dengan kulit PU glossy burgundy yang mewah dan tahan lama. Dilengkapi tali panjang yang nyaman di bahu, gesper perak yang kokoh, dan gantungan hati yang manis sebagai aksen. Desain vintage elegan dengan kapasitas besar (dimensi 32 × 11 × 17 cm) — muat HP, dompet, dan makeup — cocok untuk kondangan, kantor, hangout, maupun daily look.',

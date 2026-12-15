@@ -15,9 +15,11 @@ export interface ASCProduct {
   fabric: string;
   lalaNote: string;
   sizes?: string;
-  platforms: ('shopee' | 'tiktok')[];
+  platforms: ('shopee' | 'tiktok' | 'amazon')[];
   marketplaceName: string;
   affiliateUrl: string;
+  pinterestPinId?: string;
+  fullLookImage?: string;
 }
 
 export const ASC_PRODUCTS: ASCProduct[] = [
@@ -1318,6 +1320,30 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     platforms: ['shopee'],
     marketplaceName: 'Shopee',
     affiliateUrl: 'https://s.shopee.co.id/AAIz2VBn6m',
+  },
+  {
+    id: 'asc-ak-19',
+    name: '100% Wool Pashmina Shawl - Lightweight Travel Wrap & Evening Scarf',
+    category: 'accessories',
+    categoryLabel: 'Aksesoris',
+    color: 'Houndstooth & Abstract Taupe Charcoal (Cek pilihan warna di Amazon)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Amazon',
+    image: '/products/wool-pashmina-shawl-houndstooth-amazon.jpg',
+    badge: 'Amazon Pick',
+    isLalaPick: true,
+    description:
+      'Shawl pashmina elegan berbahan 100% wool yang ringan, lembut, dan hangat — sangat praktis digunakan sebagai lightweight travel wrap maupun evening scarf untuk acara malam dan perjalanan. Motif houndstooth klasik berpadu corak abstrak bernuansa charcoal-taupe dan krem yang langsung menyempurnakan sweater, blazer, maupun dress polos. Produk ini khusus shawl (atasan dan aksesoris lain pada foto hanya untuk referensi styling). Klik "Full Look @asclala" untuk melihat inspirasi padu padan lengkapnya langsung di sini.',
+    fabric: '100% Wool Pashmina (Lightweight Travel Wrap & Evening Scarf)',
+    sizes: 'One Size',
+    lalaNote:
+      'Shawl 100% wool pashmina ini ringan banget dibawa traveling tapi tetap memberi kesan classy & timeless! Motif houndstooth-nya effortless banget dipakai bareng knitwear atau dress malam. Langsung klik tab Full Look @asclala buat lihat inspirasi pemakaian full outfit-nya ya!',
+    platforms: ['amazon'],
+    marketplaceName: 'Amazon',
+    affiliateUrl: 'https://link.amazon/B0iE1EJlc',
+    pinterestPinId: '1142858842981433430',
   },
 
   // --- TAS (Koleksi sedang disiapkan) ---

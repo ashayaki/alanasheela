@@ -14,6 +14,7 @@ export default function Page() {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedProduct, setSelectedProduct] = useState<ASCProduct | null>(null);
+  const [detailInitialView, setDetailInitialView] = useState<'product' | 'look'>('product');
   const [wishlist, setWishlist] = useState<string[]>(['asc-gm-01', 'asc-ab-01']);
   const [isWishlistOpen, setIsWishlistOpen] = useState<boolean>(false);
   const [infoModalType, setInfoModalType] = useState<InfoModalType>(null);
@@ -58,6 +59,8 @@ export default function Page() {
         matchesCat = product.platforms.includes('shopee');
       } else if (activeCategory === 'tiktok' || activeCategory === 'tiktokshop') {
         matchesCat = product.platforms.includes('tiktok');
+      } else if (activeCategory === 'amazon') {
+        matchesCat = product.platforms.includes('amazon');
       } else if (activeCategory !== 'all') {
         matchesCat = product.category === activeCategory;
       }
@@ -110,7 +113,10 @@ export default function Page() {
         onSelectCategory={(cat) => {
           setActiveCategory(cat);
         }}
-        onOpenDetail={(product) => setSelectedProduct(product)}
+        onOpenDetail={(product, view = 'product') => {
+          setDetailInitialView(view);
+          setSelectedProduct(product);
+        }}
         wishlist={wishlist}
         onToggleWishlist={handleToggleWishlist}
       />
@@ -121,6 +127,7 @@ export default function Page() {
       {/* Pop-up Modals & Wishlist Drawer */}
       <ProductDetailModal
         product={selectedProduct}
+        initialView={detailInitialView}
         onClose={() => setSelectedProduct(null)}
         isWishlisted={selectedProduct ? wishlist.includes(selectedProduct.id) : false}
         onToggleWishlist={handleToggleWishlist}
@@ -131,7 +138,10 @@ export default function Page() {
         onClose={() => setIsWishlistOpen(false)}
         wishlistIds={wishlist}
         onRemoveItem={handleRemoveWishlist}
-        onOpenProduct={(product) => setSelectedProduct(product)}
+        onOpenProduct={(product) => {
+          setDetailInitialView('product');
+          setSelectedProduct(product);
+        }}
       />
 
       {/* Info & Legal Pop-up Modal */}

@@ -22,7 +22,7 @@ export function Navbar({
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Navigation categories including Tas, Sepatu, Shopee, and TikTok Shop
+  // Navigation categories including Tas, Sepatu, Shopee, TikTok Shop, and Amazon
   const menuItems = [
     { id: 'tops', label: 'Tops' },
     { id: 'bottoms', label: 'Bottoms' },
@@ -34,6 +34,7 @@ export function Navbar({
     { id: 'accessories', label: 'Aksesoris' },
     { id: 'shopee', label: 'Shopee' },
     { id: 'tiktok', label: 'TikTok Shop' },
+    { id: 'amazon', label: 'Amazon' },
   ];
 
   const handleNavClick = (categoryId: string) => {
@@ -90,14 +91,14 @@ export function Navbar({
           </div>
 
           {/* Menu Items for Desktop */}
-          <nav className="hidden md:flex items-center gap-2 lg:gap-3 text-[11px] font-medium tracking-wider uppercase text-[#4d5541]">
+          <nav className="hidden md:flex items-center gap-2 lg:gap-2.5 text-[11px] font-medium tracking-wider uppercase text-[#4d5541]">
             {menuItems.map((item) => {
               const isActive = activeCategory === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`py-1 relative transition-colors cursor-pointer ${
+                  className={`py-1 relative whitespace-nowrap transition-colors cursor-pointer ${
                     isActive
                       ? 'text-[#2c3420] font-bold border-b-2 border-[#4a5438]'
                       : 'hover:text-[#2c3420]'

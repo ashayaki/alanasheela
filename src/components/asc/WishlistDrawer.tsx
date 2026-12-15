@@ -74,7 +74,7 @@ export function WishlistDrawer({
                       {p.categoryLabel}
                     </span>
                     <span className="text-[10px] text-[#4a5438] font-bold">
-                      ★ {p.rating}
+                      {p.rating > 0 ? `★ ${p.rating}` : p.marketplaceName}
                     </span>
                   </div>
                   <h4

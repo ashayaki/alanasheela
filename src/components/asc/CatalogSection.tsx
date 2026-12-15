@@ -8,9 +8,17 @@ interface CatalogSectionProps {
   products: ASCProduct[];
   activeCategory: string;
   onSelectCategory: (cat: string) => void;
-  onOpenDetail: (product: ASCProduct) => void;
+  onOpenDetail: (product: ASCProduct, view?: 'product' | 'look') => void;
   wishlist: string[];
   onToggleWishlist: (productId: string) => void;
+}
+
+function PinterestLogoIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M12 0a12 12 0 0 0-4.37 23.18c-.06-.98-.12-2.5.02-3.58l.75-3.18s-.19-.38-.19-.94c0-.88.51-1.54 1.15-1.54.54 0 .8.4.8.89 0 .55-.35 1.37-.53 2.13-.15.63.32 1.15.94 1.15 1.13 0 2-.19 2-2.9 0-1.52-1.09-2.58-2.65-2.58-1.8 0-2.87 1.35-2.87 2.75 0 .55.21 1.13.48 1.45.05.06.06.12.04.18l-.18.73c-.03.11-.1.15-.22.1-1.03-.48-1.68-2-1.68-3.21 0-2.61 1.9-5.01 5.47-5.01 2.87 0 5.1 2.05 5.1 4.78 0 2.85-1.8 5.15-4.3 5.15-.84 0-1.63-.44-1.9-.96l-.52 1.97c-.19.72-.7 1.62-1.04 2.17A12 12 0 1 0 12 0z" />
+    </svg>
+  );
 }
 
 export function CatalogSection({
@@ -21,7 +29,7 @@ export function CatalogSection({
   wishlist,
   onToggleWishlist,
 }: CatalogSectionProps) {
-  // Category list including Tas, Sepatu, Shopee, and TikTok Shop
+  // Category list including Tas, Sepatu, Shopee, TikTok Shop, and Amazon
   const categories = [
     { id: 'all', label: 'Semua' },
     { id: 'tops', label: 'Tops' },
@@ -34,6 +42,7 @@ export function CatalogSection({
     { id: 'accessories', label: 'Aksesoris' },
     { id: 'shopee', label: 'Shopee' },
     { id: 'tiktok', label: 'TikTok Shop' },
+    { id: 'amazon', label: 'Amazon' },
   ];
 
   return (
@@ -82,12 +91,14 @@ export function CatalogSection({
             <p className="text-lg font-serif-luxury font-medium text-[#24281e]">
               {activeCategory === 'tas'
                 ? 'Koleksi Tas Sedang Disiapkan'
+                : activeCategory === 'amazon'
+                ? 'Koleksi Amazon Sedang Disiapkan'
                 : activeCategory === 'tiktok' || activeCategory === 'tiktokshop'
                 ? 'Koleksi TikTok Shop Sedang Disiapkan'
                 : 'Belum Ada Produk di Kategori Ini'}
             </p>
             <p className="text-xs text-[#717a66] leading-relaxed">
-              {activeCategory === 'tas' || activeCategory === 'tiktok' || activeCategory === 'tiktokshop'
+              {activeCategory === 'tas' || activeCategory === 'amazon' || activeCategory === 'tiktok' || activeCategory === 'tiktokshop'
                 ? 'Kurasi produk rekomendasi terbaik pilihan Lala akan segera dihadirkan di sini.'
                 : 'Silakan pilih kategori lainnya atau tampilkan semua koleksi terkurasi.'}
             </p>
@@ -135,7 +146,7 @@ export function CatalogSection({
                     {/* Quick Action Overlay on Hover */}
                     <div className="absolute inset-0 bg-[#252b20]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3 p-4">
                       <button
-                        onClick={() => onOpenDetail(product)}
+                        onClick={() => onOpenDetail(product, 'product')}
                         className="px-4 py-2.5 rounded-full bg-white hover:bg-[#f6f2eb] text-[#2c3420] text-xs font-medium tracking-wider uppercase flex items-center gap-1.5 border border-white/80 transition-all cursor-pointer shadow-md"
                       >
                         <Eye className="w-3.5 h-3.5 text-[#4a5438]" />
@@ -154,6 +165,19 @@ export function CatalogSection({
                         <Heart className="w-4 h-4 fill-current" />
                       </button>
                     </div>
+
+                    {/* Integrated Pinterest Full Look Pill (Opens inside web modal, no outbound Pinterest link) */}
+                    {(product.pinterestPinId || product.fullLookImage) && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenDetail(product, 'look')}
+                        className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/95 hover:bg-white text-[#24291e] border border-[#e5dcce] shadow-sm text-[10px] font-semibold tracking-wide transition-all cursor-pointer"
+                        title="Lihat inspirasi Full Look dari Pin @asclala di dalam web"
+                      >
+                        <PinterestLogoIcon className="w-3.5 h-3.5 text-[#E60023] shrink-0" />
+                        <span>Full Look • @asclala</span>
+                      </button>
+                    )}
                   </div>
 
                   {/* Card Content */}
@@ -169,9 +193,13 @@ export function CatalogSection({
                               {product.sizes}
                             </span>
                           )}
-                          <span className="text-[10px] text-[#717a66]">
-                            {product.soldCount} terjual
-                          </span>
+                          {product.soldCount && (
+                            <span className="text-[10px] text-[#717a66]">
+                              {/(terjual|amazon|ulasan)/i.test(product.soldCount)
+                                ? product.soldCount
+                                : `${product.soldCount} terjual`}
+                            </span>
+                          )}
                         </div>
                       </div>
 
@@ -196,10 +224,16 @@ export function CatalogSection({
                               className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
                                 plat === 'shopee'
                                   ? 'bg-[#fff5f2] border-[#fcd8cf] text-[#e04523]'
+                                  : plat === 'amazon'
+                                  ? 'bg-[#fff8eb] border-[#f4d7a1] text-[#b45309]'
                                   : 'bg-[#f4f4f4] border-[#d8d8d8] text-[#1a1a1a]'
                               }`}
                             >
-                              {plat === 'shopee' ? 'Shopee' : 'TikTok Shop'}
+                              {plat === 'shopee'
+                                ? 'Shopee'
+                                : plat === 'amazon'
+                                ? 'Amazon'
+                                : 'TikTok Shop'}
                             </span>
                           ))}
                         </div>
@@ -216,7 +250,7 @@ export function CatalogSection({
                         className="w-full flex items-center justify-center gap-2 bg-[#4a5438] hover:bg-[#3b442b] text-white text-xs font-medium tracking-wider uppercase py-2.5 rounded-xl transition-all cursor-pointer shadow-2xs"
                       >
                         <ShoppingBag className="w-3.5 h-3.5" />
-                        <span>Cek di Toko</span>
+                        <span>{product.marketplaceName === 'Amazon' ? 'Cek di Amazon' : 'Cek di Toko'}</span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     </div>

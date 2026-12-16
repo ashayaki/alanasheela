@@ -1465,6 +1465,30 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     affiliateUrl: 'https://link.amazon/B04S3QwAJ',
     pinterestPinId: '1142858842981474417',
   },
+  {
+    id: 'asc-ak-25',
+    name: 'EXTREE Scarfs for Women Pashmina Texture Silky Shawl Wrap for Evening Dressing Blanket Open Front Poncho Cape',
+    category: 'accessories',
+    categoryLabel: 'Aksesoris',
+    color: 'Sky Blue, Navy & Camel Plaid (Cek pilihan warna di Amazon)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Amazon',
+    image: '/products/extree-plaid-poncho-cape-blue-navy-amazon.jpg',
+    badge: 'Amazon Pick',
+    isLalaPick: true,
+    description:
+      'EXTREE shawl wrap bergaya Open Front Poncho Cape dan blanket scarf dengan tekstur pashmina silky lembut berbahan 100% polyester yang nyaman dipakai untuk evening dressing maupun layering kasual. Tampil klasik dalam motif kotak-kotak tartan plaid perpaduan warna sky blue, deep navy, camel hangat, dan abu-abu lengkap dengan aksen rumbai tassel di bagian bawah. Klik "Full Look @asclala" untuk melihat inspirasi pemakaian full outfit langsung dari Pin Pinterest @asclala.',
+    fabric: '100% Polyester (Pashmina Texture Silky Shawl Wrap / Open Front Poncho Cape)',
+    sizes: 'One Size (Open Front Poncho Cape / Shawl Wrap)',
+    lalaNote:
+      'Motif plaid perpaduan sky blue, navy, dan camel dari EXTREE ini timeless dan kelihatan mahal banget! Potongan open front poncho cape beraksen rumbai tassel-nya bikin gampang banget dipakai sebagai outer instan. Klik tab Full Look @asclala untuk lihat gaya lengkapnya ya!',
+    platforms: ['amazon'],
+    marketplaceName: 'Amazon',
+    affiliateUrl: 'https://link.amazon/B09SFwuDJ',
+    pinterestPinId: '1142858842981474906',
+  },
 
   // --- TAS (Koleksi sedang disiapkan) ---
 

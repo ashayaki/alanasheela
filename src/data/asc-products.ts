@@ -1345,6 +1345,30 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     affiliateUrl: 'https://link.amazon/B0iE1EJlc',
     pinterestPinId: '1142858842981433430',
   },
+  {
+    id: 'asc-ak-20',
+    name: 'Relang Scarfs for Women Shawl Wrap for Evening Dressing Blanket Open Front Poncho Cape',
+    category: 'accessories',
+    categoryLabel: 'Aksesoris',
+    color: 'Cream Beige & Terracotta Rust (Cek pilihan warna di Amazon)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Amazon',
+    image: '/products/reversible-pashmina-shawl-wrap-terracotta-amazon.jpg',
+    badge: 'Amazon Pick',
+    isLalaPick: true,
+    description:
+      'Relang shawl wrap model Open Front Poncho Cape dan blanket scarf elegan untuk evening dressing maupun layering harian yang hangat. Terbuat dari perpaduan bahan premium 60% Acrylic, 20% Wool, dan 20% Cashmere yang lembut, hangat, serta nyaman disampirkan di bahu. Hadir dengan perpaduan warna krem beige dan sisi dalam terracotta rust hangat beraksen motif pony/equestrian & bunga kecil serta lis pinggir abu-abu taupe yang rapi. Klik "Full Look @asclala" untuk melihat inspirasi pemakaian full outfit langsung dari Pin Pinterest @asclala.',
+    fabric: '60% Acrylic, 20% Wool, 20% Cashmere (Open Front Poncho Cape / Blanket Shawl Wrap)',
+    sizes: 'One Size (Open Front Poncho Cape / Shawl Wrap)',
+    lalaNote:
+      'Model open front poncho cape dari Relang ini praktis banget langsung disampirkan kayak outer elegan! Campuran 60% acrylic, 20% wool, dan 20% cashmere-nya terasa lembut dan hangat, cocok buat evening dressing atau cuaca dingin. Klik tab Full Look @asclala buat lihat gaya lengkapnya ya!',
+    platforms: ['amazon'],
+    marketplaceName: 'Amazon',
+    affiliateUrl: 'https://link.amazon/B00pEvkPh',
+    pinterestPinId: '1142858842981472923',
+  },
 
   // --- TAS (Koleksi sedang disiapkan) ---
 

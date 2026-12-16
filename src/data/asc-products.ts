@@ -1441,6 +1441,30 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     affiliateUrl: 'https://link.amazon/B041nrjgz',
     pinterestPinId: '1142858842981473909',
   },
+  {
+    id: 'asc-ak-24',
+    name: "Women's Elegant Long Chiffon Shawl, Silk-Like Formal Wrap Scarf for Evening Gowns - Lightweight & Gift Packed",
+    category: 'accessories',
+    categoryLabel: 'Aksesoris',
+    color: 'Pearl Ivory Rosebud Floral (Cek pilihan warna di Amazon)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Amazon',
+    image: '/products/elegant-long-chiffon-shawl-ivory-rose-amazon.jpg',
+    badge: 'Amazon Pick',
+    isLalaPick: true,
+    description:
+      'Long chiffon shawl formal bertekstur silk-like yang ringan, halus berkilau lembut, dan jatuh sangat anggun untuk melengkapi gaun pesta maupun evening gowns. Hadir dalam warna pearl ivory bersih bertabur motif kuncup mawar pink fuchsia & tangkai daun lembut yang romantis dan feminin, serta dikemas rapi (gift packed) sehingga cocok pula dijadikan hadiah elegan. Klik "Full Look @asclala" untuk melihat inspirasi pemakaian full outfit langsung dari Pin Pinterest @asclala.',
+    fabric: 'Silk-Like Long Chiffon (Lightweight, Halus Berkilau Lembut & Gift Packed)',
+    sizes: 'One Size (Long Formal Wrap Scarf)',
+    lalaNote:
+      'Shawl silk-like warna pearl ivory motif kuncup mawar pink ini romantis dan anggun banget! Ringan, jatuh flowy, dan langsung mempercantik gaun pesta atau dress polos untuk kondangan & acara malam. Plus sudah gift packed juga! Klik tab Full Look @asclala buat lihat gaya lengkapnya ya!',
+    platforms: ['amazon'],
+    marketplaceName: 'Amazon',
+    affiliateUrl: 'https://link.amazon/B04S3QwAJ',
+    pinterestPinId: '1142858842981474417',
+  },
 
   // --- TAS (Koleksi sedang disiapkan) ---
 

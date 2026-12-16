@@ -1489,6 +1489,30 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     affiliateUrl: 'https://link.amazon/B09SFwuDJ',
     pinterestPinId: '1142858842981474906',
   },
+  {
+    id: 'asc-ak-26',
+    name: 'Reversible Pashmina Shawl Wrap for Women Big Scarf, Open Front Poncho Cape Gift',
+    category: 'accessories',
+    categoryLabel: 'Aksesoris',
+    color: 'Ivory Cream & Deep Crimson Red Diamond Grid Reversible (Cek pilihan warna di Amazon)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Amazon',
+    image: '/products/reversible-pashmina-poncho-cape-ivory-crimson-amazon.jpg',
+    badge: 'Amazon Pick',
+    isLalaPick: true,
+    description:
+      'Reversible pashmina shawl wrap dan big scarf model Open Front Poncho Cape berdesain chic modern dengan motif garis ketupat (diamond grid) halus dalam perpaduan warna kontras elegan krem ivory dan merah crimson pekat, dipercantik aksen bunga kamelia manis di sudut bawah serta tepian fringe rapi. Dapat dipakai bolak-balik sebagai outer cape maupun syal hangat dan sangat cocok dijadikan hadiah istimewa. Klik "Full Look @asclala" untuk melihat inspirasi pemakaian full outfit langsung dari Pin Pinterest @asclala.',
+    fabric: 'Reversible Pashmina Shawl Wrap / Open Front Poncho Cape (Detail komposisi bahan dapat dicek di Amazon)',
+    sizes: 'One Size (Open Front Poncho Cape / Big Scarf)',
+    lalaNote:
+      'Perpaduan warna ivory dan deep crimson dengan motif garis diamond tipis plus aksen bunga kamelia di pojoknya bener-bener kelihatan classy ala Parisian style! Model open front poncho cape reversible-nya super praktis buat layering maupun kado elegan. Klik tab Full Look @asclala buat lihat inspirasinya ya!',
+    platforms: ['amazon'],
+    marketplaceName: 'Amazon',
+    affiliateUrl: 'https://link.amazon/B0bk48SmR',
+    pinterestPinId: '1142858842981475122',
+  },
 
   // --- TAS (Koleksi sedang disiapkan) ---
 

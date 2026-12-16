@@ -1369,6 +1369,30 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     affiliateUrl: 'https://link.amazon/B00pEvkPh',
     pinterestPinId: '1142858842981472923',
   },
+  {
+    id: 'asc-ak-21',
+    name: "Women's Reversible Pashmina Shawl Wrap for Women Big Scarf Holiday Gifts",
+    category: 'accessories',
+    categoryLabel: 'Aksesoris',
+    color: 'Camel Tan & Deep Charcoal Floral Reversible (Cek pilihan warna di Amazon)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Amazon',
+    image: '/products/reversible-pashmina-shawl-wrap-floral-camel-amazon.jpg',
+    badge: 'Amazon Pick',
+    isLalaPick: true,
+    description:
+      'Reversible pashmina shawl wrap dan big scarf bergaya bold chic dengan motif bunga oversized artistik dalam perpaduan warna camel tan hangat dan deep charcoal-black kontras yang dapat dipakai bolak-balik. Dilengkapi detail pinggiran fringe halus yang rapi, ukurannya lebar dan nyaman digunakan sebagai syal hangat, wrap layering kasual maupun semi-formal, serta cocok sebagai hadiah spesial (holiday gifts). Klik "Full Look @asclala" untuk melihat inspirasi padu padan lengkap dari Pin Pinterest @asclala.',
+    fabric: 'Reversible Pashmina Shawl Wrap / Big Scarf (Detail komposisi bahan dapat dicek di Amazon)',
+    sizes: 'One Size (Big Scarf / Shawl Wrap)',
+    lalaNote:
+      'Motif bunga oversized bernuansa camel & charcoal ini bener-bener statement piece! Karena modelnya reversible, kamu bisa ganti suasana tampilan cuma dengan membalik sisinya. Keren banget dipakai bareng coat, knitwear, atau dress polos — klik tab Full Look @asclala untuk lihat inspirasinya ya!',
+    platforms: ['amazon'],
+    marketplaceName: 'Amazon',
+    affiliateUrl: 'https://link.amazon/B0cNk01Eb',
+    pinterestPinId: '1142858842981473506',
+  },
 
   // --- TAS (Koleksi sedang disiapkan) ---
 

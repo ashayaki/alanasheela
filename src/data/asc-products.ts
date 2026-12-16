@@ -1417,6 +1417,30 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     affiliateUrl: 'https://link.amazon/B0imAg1wY',
     pinterestPinId: '1142858842981473607',
   },
+  {
+    id: 'asc-ak-23',
+    name: 'Pashmina Feel Rave Shawl Wrap for Women Men Hijab Scarf',
+    category: 'accessories',
+    categoryLabel: 'Aksesoris',
+    color: 'Black & Antique Gold Paisley (Cek pilihan warna di Amazon)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Amazon',
+    image: '/products/pashmina-feel-shawl-wrap-black-gold-paisley-amazon.jpg',
+    badge: 'Amazon Pick',
+    isLalaPick: true,
+    description:
+      'Shawl wrap dan hijab scarf bertekstur pashmina-feel lembut yang dapat dikenakan wanita maupun pria (unisex), tampil mewah dengan tenun jacquard motif paisley & floral bernuansa hitam pekat berpadu emas antik serta rumbai tassel elegan di tepiannya. Cocok dipakai sebagai evening wrap, hijab scarf, festival/rave shawl, maupun pelengkap busana formal agar langsung terlihat berkelas. Klik "Full Look @asclala" untuk melihat inspirasi pemakaian full outfit langsung dari Pin Pinterest @asclala.',
+    fabric: 'Pashmina Feel Jacquard Woven Shawl Wrap / Hijab Scarf (Detail komposisi bahan dapat dicek di Amazon)',
+    sizes: 'One Size (Shawl Wrap / Hijab Scarf)',
+    lalaNote:
+      'Motif paisley jacquard warna hitam dan antique gold ini mewah banget, apalagi dengan detail rumbai tassel di ujungnya! Bisa dipakai sebagai shawl wrap buat acara malam, dipadu abaya hitam, ataupun sebagai hijab scarf statement. Klik tab Full Look @asclala buat lihat gaya lengkapnya ya!',
+    platforms: ['amazon'],
+    marketplaceName: 'Amazon',
+    affiliateUrl: 'https://link.amazon/B041nrjgz',
+    pinterestPinId: '1142858842981473909',
+  },
 
   // --- TAS (Koleksi sedang disiapkan) ---
 

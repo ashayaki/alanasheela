@@ -1393,6 +1393,30 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     affiliateUrl: 'https://link.amazon/B0cNk01Eb',
     pinterestPinId: '1142858842981473506',
   },
+  {
+    id: 'asc-ak-22',
+    name: "Women's Soft Winter Shawl Wrap Reversible Warm Travel Blanket Scarf",
+    category: 'accessories',
+    categoryLabel: 'Aksesoris',
+    color: 'Deep Navy & Ivory Botanical Reversible (Cek pilihan warna di Amazon)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Amazon',
+    image: '/products/soft-winter-shawl-wrap-navy-ivory-amazon.jpg',
+    badge: 'Amazon Pick',
+    isLalaPick: true,
+    description:
+      'Soft winter shawl wrap dan warm travel blanket scarf model reversible (dua sisi) dengan motif floral botanikal klasik bergaya baroque dalam perpaduan warna deep navy, abu-abu lembut, dan krem ivory yang anggun. Terasa lembut dan hangat untuk menemani perjalanan, ruangan ber-AC dingin, maupun gaya musim dingin yang elegan, lengkap dengan tepian fringe halus yang rapi. Klik "Full Look @asclala" untuk melihat inspirasi pemakaian full outfit langsung dari Pin Pinterest @asclala.',
+    fabric: 'Soft Winter Shawl Wrap / Reversible Warm Travel Blanket Scarf (Detail komposisi bahan dapat dicek di Amazon)',
+    sizes: 'One Size (Travel Blanket Scarf / Shawl Wrap)',
+    lalaNote:
+      'Kombinasi deep navy dan ivory bermotif floral klasik ini bener-bener memancarkan aura elegan & timeless! Bisa dipakai bolak-balik dan super nyaman buat travel blanket scarf di pesawat atau layering saat cuaca dingin. Langsung klik tab Full Look @asclala untuk intip styling-nya ya!',
+    platforms: ['amazon'],
+    marketplaceName: 'Amazon',
+    affiliateUrl: 'https://link.amazon/B0imAg1wY',
+    pinterestPinId: '1142858842981473607',
+  },
 
   // --- TAS (Koleksi sedang disiapkan) ---
 

@@ -19,6 +19,7 @@ interface SlideItem {
   isGraphic?: boolean;
   objectPosition?: string;
   fitMode?: 'cover' | 'contain';
+  bgColor?: string;
 }
 
 interface BannerCarouselProps {
@@ -42,14 +43,16 @@ export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
       targetCategory: 'all',
     },
     {
-      id: 'banner-lifestyle',
+      id: 'banner-mix-match-navy',
       type: 'graphic',
       isGraphic: true,
-      title: 'Belanja Cerdas, Tampil Lebih Anggun Setiap Hari',
-      tagline: 'CURATED BY LALA',
-      subtitle: 'Karena gaya terbaik dimulai dari pilihan yang tepat.',
-      badge: 'Curated by Lala',
-      image: '/banners/banner-belanja-cerdas-anggun.jpg',
+      title: 'Segera Hadir: Mix & Match by Lala — One Look Many Pieces',
+      tagline: 'ONE LOOK MANY PIECES',
+      subtitle: 'Inspirasi padu padan lengkap dari hijab, atasan, rok, tas, sepatu, hingga jam tangan.',
+      badge: 'Segera Hadir',
+      image: '/banners/banner-mix-match-by-lala-navy.webp',
+      fitMode: 'contain',
+      bgColor: '#0c172e',
       ctaText: 'Jelajahi Koleksi Pilihan',
       ctaLink: '#catalog-section',
       targetCategory: 'all',
@@ -164,6 +167,7 @@ export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
                   className={`w-full shrink-0 relative aspect-[20/9] sm:aspect-[21/9] min-h-[160px] sm:min-h-[260px] md:min-h-[340px] flex items-center justify-center cursor-pointer overflow-hidden ${
                     isContain ? 'bg-[#f4eff0]' : 'bg-[#f4eee4]'
                   }`}
+                  style={slide.bgColor ? { backgroundColor: slide.bgColor } : undefined}
                   onClick={() => {
                     if (slide.targetCategory && onSelectCategory) {
                       onSelectCategory(slide.targetCategory);

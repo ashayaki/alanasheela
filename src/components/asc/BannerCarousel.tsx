@@ -18,6 +18,7 @@ interface SlideItem {
   showLogo?: boolean;
   isGraphic?: boolean;
   objectPosition?: string;
+  fitMode?: 'cover' | 'contain';
 }
 
 interface BannerCarouselProps {
@@ -54,14 +55,15 @@ export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
       targetCategory: 'all',
     },
     {
-      id: 'banner-mix-match',
+      id: 'banner-character-profile',
       type: 'graphic',
       isGraphic: true,
-      title: 'Segera Hadir: Mix & Match by Lala',
-      tagline: 'ONE LOOK, MANY PIECES',
-      subtitle: 'Inspirasi padu padan outfit lengkap dari hijab, atasan, rok, tas, hingga sepatu.',
-      badge: 'Segera Hadir',
-      image: '/banners/banner-mix-match-segera-hadir.jpg',
+      title: 'Character Profile — Alana Sheela Clarissa (The Radiant Light)',
+      tagline: 'ALANA • SHEELA • CLARISSA',
+      subtitle: 'Sosok yang membawa ketenangan, memiliki karakter baik, dan memancarkan kecemerlangan.',
+      badge: 'Character Profile',
+      image: '/banners/banner-character-profile-lala.jpg',
+      fitMode: 'contain',
       ctaText: 'Lihat Katalog',
       ctaLink: '#catalog-section',
       targetCategory: 'all',
@@ -154,10 +156,13 @@ export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
         >
           {slides.map((slide) => {
             if (slide.isGraphic) {
+              const isContain = slide.fitMode === 'contain';
               return (
                 <div
                   key={slide.id}
-                  className="w-full shrink-0 relative aspect-[20/9] sm:aspect-[21/9] min-h-[160px] sm:min-h-[260px] md:min-h-[340px] flex items-center bg-[#f4eee4] cursor-pointer overflow-hidden"
+                  className={`w-full shrink-0 relative aspect-[20/9] sm:aspect-[21/9] min-h-[160px] sm:min-h-[260px] md:min-h-[340px] flex items-center justify-center cursor-pointer overflow-hidden ${
+                    isContain ? 'bg-[#f4eff0]' : 'bg-[#f4eee4]'
+                  }`}
                   onClick={() => {
                     if (slide.targetCategory && onSelectCategory) {
                       onSelectCategory(slide.targetCategory);
@@ -166,10 +171,20 @@ export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
                 >
+                  {isContain && (
+                    <img
+                      src={slide.image}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 w-full h-full object-cover object-center scale-110 blur-xl opacity-45 pointer-events-none select-none"
+                    />
+                  )}
                   <img
                     src={slide.image}
                     alt={slide.title}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.01]"
+                    className={`relative z-10 w-full h-full transition-transform duration-700 hover:scale-[1.01] ${
+                      isContain ? 'object-contain object-center' : 'object-cover object-center'
+                    }`}
                     style={slide.objectPosition ? { objectPosition: slide.objectPosition } : undefined}
                     loading={slide.id === 'banner-signature' ? 'eager' : 'lazy'}
                   />

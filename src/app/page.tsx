@@ -8,6 +8,7 @@ import { Footer } from '@/components/asc/Footer';
 import { ProductDetailModal } from '@/components/asc/ProductDetailModal';
 import { WishlistDrawer } from '@/components/asc/WishlistDrawer';
 import { InfoModal, InfoModalType } from '@/components/asc/InfoModal';
+import { usePwaInstall, PwaInstallUi } from '@/components/asc/PwaInstall';
 import { ASC_PRODUCTS, ASCProduct } from '@/data/asc-products';
 
 export default function Page() {
@@ -18,6 +19,7 @@ export default function Page() {
   const [wishlist, setWishlist] = useState<string[]>(['asc-gm-01', 'asc-ab-01']);
   const [isWishlistOpen, setIsWishlistOpen] = useState<boolean>(false);
   const [infoModalType, setInfoModalType] = useState<InfoModalType>(null);
+  const pwa = usePwaInstall();
 
   // Sync with localStorage on client mount if available
   useEffect(() => {
@@ -98,6 +100,8 @@ export default function Page() {
           setActiveCategory(cat);
           scrollToCatalog();
         }}
+        isAppInstalled={pwa.isInstalled}
+        onInstallApp={pwa.triggerInstall}
       />
 
       {/* 2. Banner Berjalan / Slider Horizontal (Langsung di paling atas dengan Logo ASC terintegrasi) */}
@@ -124,7 +128,11 @@ export default function Page() {
       />
 
       {/* 4. Minimalist Footer with Social Media Icons & Info Popups */}
-      <Footer onOpenInfoModal={(type) => setInfoModalType(type)} />
+      <Footer
+        onOpenInfoModal={(type) => setInfoModalType(type)}
+        isAppInstalled={pwa.isInstalled}
+        onInstallApp={pwa.triggerInstall}
+      />
 
       {/* Pop-up Modals & Wishlist Drawer */}
       <ProductDetailModal
@@ -150,6 +158,19 @@ export default function Page() {
       <InfoModal
         type={infoModalType}
         onClose={() => setInfoModalType(null)}
+      />
+
+      {/* PWA Install Floating Bar & Device Guide Modal */}
+      <PwaInstallUi
+        isInstalled={pwa.isInstalled}
+        isIOS={pwa.isIOS}
+        isInAppBrowser={pwa.isInAppBrowser}
+        isBannerVisible={pwa.isBannerVisible}
+        isGuideOpen={pwa.isGuideOpen}
+        justInstalled={pwa.justInstalled}
+        onDismissBanner={pwa.dismissBanner}
+        onTriggerInstall={pwa.triggerInstall}
+        onCloseGuide={pwa.closeGuide}
       />
     </main>
   );

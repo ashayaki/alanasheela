@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Heart, Search, Menu, X, Sparkles } from 'lucide-react';
+import { Heart, Search, Menu, X, Sparkles, Smartphone } from 'lucide-react';
 
 interface NavbarProps {
   wishlistCount: number;
@@ -10,6 +10,8 @@ interface NavbarProps {
   setSearchQuery: (q: string) => void;
   activeCategory: string;
   onSelectCategory: (cat: string) => void;
+  isAppInstalled?: boolean;
+  onInstallApp?: () => void;
 }
 
 export function Navbar({
@@ -19,6 +21,8 @@ export function Navbar({
   setSearchQuery,
   activeCategory,
   onSelectCategory,
+  isAppInstalled = false,
+  onInstallApp,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -125,6 +129,20 @@ export function Navbar({
               <Search className="w-3.5 h-3.5 text-[#7c866d] absolute left-2.5 top-2.5" />
             </div>
 
+            {/* Install App / Save to Home Screen Button */}
+            {!isAppInstalled && onInstallApp && (
+              <button
+                type="button"
+                onClick={onInstallApp}
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#4a5438] hover:bg-[#3b442b] text-white text-[11px] font-semibold tracking-wide transition-all cursor-pointer shadow-2xs shrink-0"
+                title="Simpan ASC Lala ke layar utama HP"
+              >
+                <Smartphone className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden xl:inline">Simpan di HP</span>
+                <span className="inline md:hidden">Simpan</span>
+              </button>
+            )}
+
             {/* Wishlist Button */}
             <button
               onClick={onOpenWishlist}
@@ -179,6 +197,20 @@ export function Navbar({
                 </button>
               ))}
             </div>
+
+            {!isAppInstalled && onInstallApp && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onInstallApp();
+                }}
+                className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#4a5438] hover:bg-[#3b442b] text-white text-xs font-semibold tracking-wider uppercase shadow-2xs cursor-pointer transition-colors"
+              >
+                <Smartphone className="w-4 h-4" />
+                <span>Simpan Aplikasi ASC di HP</span>
+              </button>
+            )}
           </div>
         )}
       </header>

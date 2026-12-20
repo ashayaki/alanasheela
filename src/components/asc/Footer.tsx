@@ -1,13 +1,16 @@
 'use client';
 
 import React from 'react';
+import { Smartphone } from 'lucide-react';
 import { InfoModalType } from './InfoModal';
 
 interface FooterProps {
   onOpenInfoModal: (type: InfoModalType) => void;
+  isAppInstalled?: boolean;
+  onInstallApp?: () => void;
 }
 
-export function Footer({ onOpenInfoModal }: FooterProps) {
+export function Footer({ onOpenInfoModal, isAppInstalled = false, onInstallApp }: FooterProps) {
   const socialIcons = [
     {
       name: 'Instagram',
@@ -78,20 +81,32 @@ export function Footer({ onOpenInfoModal }: FooterProps) {
             </p>
           </div>
 
-          {/* Clean Social Media Icons */}
-          <div className="flex items-center gap-3">
-            {socialIcons.map((item) => (
-              <a
-                key={item.name}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={item.title}
-                className="w-10 h-10 rounded-full bg-white hover:bg-[#4a5438] border border-[#ded5c6] hover:border-[#4a5438] text-[#4a5438] hover:text-white transition-all flex items-center justify-center shadow-2xs hover:shadow cursor-pointer"
+          {/* Clean Social Media Icons & Install App CTA */}
+          <div className="flex flex-col sm:flex-row items-center gap-3">
+            {!isAppInstalled && onInstallApp && (
+              <button
+                type="button"
+                onClick={onInstallApp}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#4a5438] hover:bg-[#3b442b] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-2xs hover:shadow cursor-pointer"
               >
-                {item.svg}
-              </a>
-            ))}
+                <Smartphone className="w-3.5 h-3.5" />
+                <span>Simpan di HP</span>
+              </button>
+            )}
+            <div className="flex items-center gap-3">
+              {socialIcons.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={item.title}
+                  className="w-10 h-10 rounded-full bg-white hover:bg-[#4a5438] border border-[#ded5c6] hover:border-[#4a5438] text-[#4a5438] hover:text-white transition-all flex items-center justify-center shadow-2xs hover:shadow cursor-pointer"
+                >
+                  {item.svg}
+                </a>
+              ))}
+            </div>
           </div>
 
         </div>

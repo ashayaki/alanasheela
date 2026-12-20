@@ -17,6 +17,7 @@ interface SlideItem {
   isExternal?: boolean;
   showLogo?: boolean;
   isGraphic?: boolean;
+  objectPosition?: string;
 }
 
 interface BannerCarouselProps {
@@ -29,11 +30,12 @@ export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
       id: 'banner-signature',
       type: 'graphic',
       isGraphic: true,
-      title: 'Temukan Gaya Terbaikmu Bersama Lala',
-      tagline: 'BE MODEST, BE ELEGANT, BE YOU',
+      title: 'ASC — Alana Sheela Clarissa',
+      tagline: 'INSPIRED BY LALA, PICKED FOR YOU',
       subtitle: 'Modest Fashion, Elegant Style, Uniquely You.',
       badge: 'Curated by Lala',
-      image: '/banners/banner-temukan-gaya-terbaikmu.webp',
+      image: '/banners/banner-asc-alana-sheela-clarissa.jpg',
+      objectPosition: 'center 12%',
       ctaText: 'Jelajahi Koleksi Pilihan',
       ctaLink: '#catalog-section',
       targetCategory: 'all',
@@ -168,7 +170,8 @@ export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
                     src={slide.image}
                     alt={slide.title}
                     className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.01]"
-                    loading="lazy"
+                    style={slide.objectPosition ? { objectPosition: slide.objectPosition } : undefined}
+                    loading={slide.id === 'banner-signature' ? 'eager' : 'lazy'}
                   />
                 </div>
               );

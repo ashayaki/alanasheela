@@ -21,20 +21,11 @@ export interface ASCProduct {
   pinterestPinId?: string;
   pinterestPinHeight?: number;
   fullLookImage?: string;
-  muse?: 'lala' | 'erika' | 'both';
+  muse?: 'lala' | 'erika';
 }
 
-export function getProductMuse(product: ASCProduct): 'lala' | 'erika' | 'both' {
-  if (product.muse) return product.muse;
-  // AliExpress cozy casual knitwear & vests -> Erika (Adik Lala, playful & casual chic)
-  if (product.platforms.includes('aliexpress')) return 'erika';
-  // Amazon versatile shawls & wraps -> Both (Lala & Erika)
-  if (product.platforms.includes('amazon')) return 'both';
-  // Tops & accessories casual everyday -> Both; Abaya/Gamis/Heels -> Lala
-  if (product.category === 'gamis' || product.category === 'abaya' || product.category === 'sepatu') {
-    return 'lala';
-  }
-  return 'both';
+export function getProductMuse(product: ASCProduct): 'lala' | 'erika' {
+  return product.muse ?? 'lala';
 }
 
 export const ASC_PRODUCTS: ASCProduct[] = [
@@ -859,7 +850,7 @@ export const ASC_PRODUCTS: ASCProduct[] = [
   },
   {
     id: 'asc-tp-18',
-    name: 'Preppy Striped V-Neck Knit Cardigan Black Red Camel — Lala Look',
+    name: 'Preppy Striped V-Neck Knit Cardigan Black Red Camel — Erika Look',
     category: 'tops',
     categoryLabel: 'Tops',
     color: 'Black, Crimson Red, Camel & White Stripe (Cek pilihan warna di AliExpress)',
@@ -869,7 +860,8 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     soldCount: 'Cek ulasan di AliExpress',
     image: '/products/preppy-striped-knit-cardigan-black-red-aliexpress.jpg',
     badge: 'AliExpress Pick',
-    isLalaPick: true,
+    isLalaPick: false,
+    muse: 'erika',
     description:
       'Cardigan rajut lengan panjang bergaya preppy klasik dengan kerah V-neck rib, kancing depan bulat elegan, aksen patch cokelat muda di dada, serta kombinasi garis kontras hitam, merah crimson, camel hangat, dan putih yang ikonik. Sangat serasi di-layer di atas kemeja putih berkerah pita maupun manset polos untuk gaya smart casual yang berkelas. Klik "Full Look @asclala" untuk melihat inspirasi padu padan lengkap langsung dari Pin Pinterest @asclala.',
     fabric: 'Soft Knit / Rajut Halus (Detail komposisi bahan dapat dicek di AliExpress)',
@@ -884,7 +876,7 @@ export const ASC_PRODUCTS: ASCProduct[] = [
   },
   {
     id: 'asc-tp-19',
-    name: 'Brown & Cream Plaid Fleece-Lined Button Vest — Lala Look',
+    name: 'Brown & Cream Plaid Fleece-Lined Button Vest — Erika Look',
     category: 'tops',
     categoryLabel: 'Tops',
     color: 'Espresso Brown & Cream Plaid with Black Fleece Lining (Cek pilihan warna di AliExpress)',
@@ -894,7 +886,8 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     soldCount: 'Cek ulasan di AliExpress',
     image: '/products/plaid-fleece-lined-vest-brown-cream-aliexpress.jpg',
     badge: 'AliExpress Pick',
-    isLalaPick: true,
+    isLalaPick: false,
+    muse: 'erika',
     description:
       'Rompi kancing tanpa lengan bermotif kotak-kotak plaid warna cokelat espresso dan krem hangat yang dilengkapi lapisan dalam fleece hitam lembut untuk ekstra kehangatan. Memiliki kerah bulat bersih, deretan kancing depan, serta detail saku tempel depan yang praktis dan stylish untuk layering di atas kaus lengan panjang, kemeja, maupun knit turtleneck. Klik "Full Look @asclala" untuk melihat inspirasi padu padan lengkap langsung dari Pin Pinterest @asclala.',
     fabric: 'Plaid Outer + Lapisan Dalam Fleece Hangat (Detail komposisi bahan dapat dicek di AliExpress)',
@@ -909,7 +902,7 @@ export const ASC_PRODUCTS: ASCProduct[] = [
   },
   {
     id: 'asc-tp-20',
-    name: 'Plush Hooded Geometric Fleece Pajama Set Cream — Lala Look',
+    name: 'Plush Hooded Geometric Fleece Pajama Set Cream — Erika Look',
     category: 'tops',
     categoryLabel: 'Tops',
     color: 'Cream White & Colorful Geometric Print (Cek pilihan warna di AliExpress)',
@@ -919,7 +912,8 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     soldCount: 'Cek ulasan di AliExpress',
     image: '/products/plush-geometric-hooded-pajama-set-aliexpress.jpg',
     badge: 'AliExpress Pick',
-    isLalaPick: true,
+    isLalaPick: false,
+    muse: 'erika',
     description:
       'Setelan piyama dan loungewear bulu fleece tebal yang super lembut dan hangat, terdiri dari atasan hoodie bertelinga gemas dengan dua saku depan besar serta celana panjang senada. Hadir dalam warna putih krem bersih bermotif geometris warna-warni (lingkaran hijau teal, segitiga merah, dan belah ketupat kuning) yang playful dan ikonik untuk bersantai di rumah atau musim dingin. Klik "Full Look @asclala" untuk melihat inspirasi tampilan lengkapnya langsung dari Pin Pinterest @asclala.',
     fabric: 'Plush Coral Fleece / Bulu Lembut Hangat (Detail komposisi bahan dapat dicek di AliExpress)',
@@ -934,7 +928,7 @@ export const ASC_PRODUCTS: ASCProduct[] = [
   },
   {
     id: 'asc-tp-21',
-    name: 'Cream & Black Striped Textured Button Vest with Pockets — Lala Look',
+    name: 'Cream & Black Striped Textured Button Vest with Pockets — Erika Look',
     category: 'tops',
     categoryLabel: 'Tops',
     color: 'Warm Cream & Black Stripes with Brown Piping (Cek pilihan warna di AliExpress)',
@@ -944,7 +938,8 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     soldCount: 'Cek ulasan di AliExpress',
     image: '/products/striped-textured-button-vest-cream-black-aliexpress.jpg',
     badge: 'AliExpress Pick',
-    isLalaPick: true,
+    isLalaPick: false,
+    muse: 'erika',
     description:
       'Rompi kancing tanpa lengan bertekstur bouclé / fleece hangat dengan motif garis horizontal warna krem hangat, hitam pekat, dan abu-abu lembut. Dipercantik detail lis piping cokelat kontras di sekeliling dua saku depan besar dan tepian lengan, kerah bulat rapi, serta deretan kancing cokelat vintage yang sangat chic untuk layering harian. Klik "Full Look @asclala" untuk melihat inspirasi padu padan lengkap langsung dari Pin Pinterest @asclala.',
     fabric: 'Textured Bouclé / Fleece Knit (Detail komposisi bahan dapat dicek di AliExpress)',

@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, Heart, Star, ShoppingBag, ExternalLink, Info, Image as ImageIcon } from 'lucide-react';
-import { ASCProduct } from '@/data/asc-products';
+import { X, Heart, Star, ShoppingBag, ExternalLink, Info, Image as ImageIcon, Sparkles } from 'lucide-react';
+import { ASCProduct, getProductMuse } from '@/data/asc-products';
 
 interface ProductDetailModalProps {
   product: ASCProduct | null;
@@ -217,11 +217,20 @@ export function ProductDetailModal({
               </div>
             </div>
 
-            {/* Lala's Style Note */}
+            {/* Muse Style Note (Lala vs Erika) */}
             <div className="p-4 rounded-2xl bg-[#f5efe4] border border-[#e5dcce] space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-[#4a5438]">
-                <Star className="w-3.5 h-3.5 fill-[#4a5438]" />
-                <span>Catatan Gaya Lala:</span>
+                {getProductMuse(product) === 'erika' ? (
+                  <>
+                    <Sparkles className="w-3.5 h-3.5 text-[#5c7862]" />
+                    <span>Catatan Gaya Erika:</span>
+                  </>
+                ) : (
+                  <>
+                    <Star className="w-3.5 h-3.5 fill-[#4a5438]" />
+                    <span>Catatan Gaya Lala:</span>
+                  </>
+                )}
               </div>
               <p className="text-xs sm:text-sm italic text-[#39422f] leading-relaxed">
                 “{product.lalaNote}”

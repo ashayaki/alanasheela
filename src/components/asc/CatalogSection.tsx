@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Heart, Eye, ExternalLink, Star, ShoppingBag, Sparkles } from 'lucide-react';
-import { ASCProduct } from '@/data/asc-products';
+import { ASCProduct, getProductMuse } from '@/data/asc-products';
 
 interface CatalogSectionProps {
   products: ASCProduct[];
@@ -56,13 +56,13 @@ export function CatalogSection({
         {/* Clean Minimalist Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-2 mb-6">
           <p className="text-xs font-bold tracking-[0.25em] text-[#55623f] uppercase">
-            Inspirasi Belanja Modis • Kakak &amp; Adik
+            Inspirasi Belanja Modis
           </p>
           <h2 className="text-3xl sm:text-4xl font-serif-luxury font-medium text-[#24291e]">
             Katalog <span className="italic font-normal text-[#4a5438]">Lala &amp; Erika Picks</span>
           </h2>
           <p className="text-[#5f6655] text-xs sm:text-sm">
-            Rekomendasi busana elegan ala Lala (Kakak) &amp; kasual chic ala Erika (Adik) dari Shopee, Amazon &amp; AliExpress
+            Rekomendasi busana elegan ala Lala &amp; kasual chic ala Erika dari Shopee, Amazon &amp; AliExpress
           </p>
         </div>
 
@@ -72,8 +72,8 @@ export function CatalogSection({
             <div className="inline-flex items-center p-1 rounded-full bg-[#f1ebe0] border border-[#e2d9c9] shadow-2xs flex-wrap justify-center">
               {[
                 { id: 'all' as const, label: 'Semua Gaya' },
-                { id: 'lala' as const, label: '✦ Lala Picks (Kakak)' },
-                { id: 'erika' as const, label: '✿ Erika Picks (Adik)' },
+                { id: 'lala' as const, label: '✦ Lala Picks' },
+                { id: 'erika' as const, label: '✿ Erika Picks' },
               ].map((m) => {
                 const isSelected = activeMuse === m.id;
                 return (
@@ -179,12 +179,17 @@ export function CatalogSection({
                           {product.badge}
                         </span>
                       )}
-                      {product.isLalaPick && (
+                      {getProductMuse(product) === 'erika' ? (
+                        <span className="ml-auto px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-[#5c7862] text-white flex items-center gap-1 shadow-2xs">
+                          <Sparkles className="w-3 h-3" />
+                          Erika Pick
+                        </span>
+                      ) : product.isLalaPick ? (
                         <span className="ml-auto px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-[#4a5438] text-white flex items-center gap-1 shadow-2xs">
                           <Star className="w-3 h-3 fill-white" />
                           Lala Pick
                         </span>
-                      )}
+                      ) : null}
                     </div>
 
                     {/* Quick Action Overlay on Hover */}

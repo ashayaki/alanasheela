@@ -26,7 +26,7 @@ export function Navbar({
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Navigation categories including Tas, Sepatu, Shopee, TikTok Shop, Amazon, and AliExpress
+  // Navigation categories including Tas, Sepatu, Shopee, Amazon, and AliExpress
   const menuItems = [
     { id: 'tops', label: 'Tops' },
     { id: 'bottoms', label: 'Bottoms' },
@@ -37,7 +37,6 @@ export function Navbar({
     { id: 'hijab', label: 'Hijab' },
     { id: 'accessories', label: 'Aksesoris' },
     { id: 'shopee', label: 'Shopee' },
-    { id: 'tiktok', label: 'TikTok Shop' },
     { id: 'amazon', label: 'Amazon' },
     { id: 'aliexpress', label: 'AliExpress' },
   ];

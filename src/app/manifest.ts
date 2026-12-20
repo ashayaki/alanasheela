@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'ASC — Lala Style Picks',
     short_name: 'ASC Lala',
     description:
-      'Platform kurasi belanja fashion pilihan Lala (Alana Sheela Clarissa) — Shopee, TikTok Shop, Amazon & AliExpress di alanasheela.shop.',
+      'Platform kurasi belanja fashion pilihan Lala (Alana Sheela Clarissa) — Shopee, Amazon & AliExpress di alanasheela.shop.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

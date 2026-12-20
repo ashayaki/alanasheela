@@ -29,7 +29,7 @@ export function CatalogSection({
   wishlist,
   onToggleWishlist,
 }: CatalogSectionProps) {
-  // Category list including Tas, Sepatu, Shopee, TikTok Shop, Amazon, and AliExpress
+  // Category list including Tas, Sepatu, Shopee, Amazon, and AliExpress
   const categories = [
     { id: 'all', label: 'Semua' },
     { id: 'tops', label: 'Tops' },
@@ -41,7 +41,6 @@ export function CatalogSection({
     { id: 'hijab', label: 'Hijab' },
     { id: 'accessories', label: 'Aksesoris' },
     { id: 'shopee', label: 'Shopee' },
-    { id: 'tiktok', label: 'TikTok Shop' },
     { id: 'amazon', label: 'Amazon' },
     { id: 'aliexpress', label: 'AliExpress' },
   ];
@@ -96,12 +95,10 @@ export function CatalogSection({
                 ? 'Koleksi Amazon Sedang Disiapkan'
                 : activeCategory === 'aliexpress'
                 ? 'Koleksi AliExpress Sedang Disiapkan'
-                : activeCategory === 'tiktok' || activeCategory === 'tiktokshop'
-                ? 'Koleksi TikTok Shop Sedang Disiapkan'
                 : 'Belum Ada Produk di Kategori Ini'}
             </p>
             <p className="text-xs text-[#717a66] leading-relaxed">
-              {activeCategory === 'tas' || activeCategory === 'amazon' || activeCategory === 'aliexpress' || activeCategory === 'tiktok' || activeCategory === 'tiktokshop'
+              {activeCategory === 'tas' || activeCategory === 'amazon' || activeCategory === 'aliexpress'
                 ? 'Kurasi produk rekomendasi terbaik pilihan Lala akan segera dihadirkan di sini.'
                 : 'Silakan pilih kategori lainnya atau tampilkan semua koleksi terkurasi.'}
             </p>

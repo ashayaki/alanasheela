@@ -59,8 +59,6 @@ export default function Page() {
       let matchesCat = true;
       if (activeCategory === 'shopee') {
         matchesCat = product.platforms.includes('shopee');
-      } else if (activeCategory === 'tiktok' || activeCategory === 'tiktokshop') {
-        matchesCat = product.platforms.includes('tiktok');
       } else if (activeCategory === 'amazon') {
         matchesCat = product.platforms.includes('amazon');
       } else if (activeCategory === 'aliexpress') {

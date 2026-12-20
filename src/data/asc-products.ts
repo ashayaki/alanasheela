@@ -768,6 +768,31 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     pinterestPinId: '1142858842981800228',
     pinterestPinHeight: 714,
   },
+  {
+    id: 'asc-tp-15',
+    name: 'Oatmeal Cream Heart Motif Button Knit Cardigan — Lala Look',
+    category: 'tops',
+    categoryLabel: 'Tops',
+    color: 'Oatmeal Cream & Mini Black Hearts (Cek pilihan warna di AliExpress)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di AliExpress',
+    image: '/products/heart-knit-cardigan-oatmeal-cream-aliexpress.jpg',
+    badge: 'AliExpress Pick',
+    isLalaPick: true,
+    description:
+      'Cardigan rajut lengan panjang (button knit cardigan) warna oatmeal cream hangat dengan taburan motif hati hitam mungil yang manis dan chic di bagian depan maupun lengan. Dilengkapi kerah bulat rib, deretan kancing depan senada yang dapat dipakai terbuka sebagai outer maupun dikancing penuh sebagai atasan sweater, serta manset lipat dan hem rib yang nyaman. Produk ini khusus cardigan rajut. Klik "Full Look @asclala" untuk melihat inspirasi padu padan lengkap langsung dari Pin Pinterest @asclala.',
+    fabric: 'Soft Fine Knit / Rajut Lembut (Detail komposisi bahan dapat dicek di AliExpress)',
+    sizes: 'Cek pilihan ukuran di AliExpress',
+    lalaNote:
+      'Cardigan rajut warna oatmeal cream dengan motif hati hitam kecil ini manis dan cozy banget! Bisa dipakai dibuka bareng kaus putih & jeans untuk gaya santai ala Korea, atau dikancing rapi bareng rok panjang. Klik tab Full Look @asclala buat lihat gaya lengkapnya ya!',
+    platforms: ['aliexpress'],
+    marketplaceName: 'AliExpress',
+    affiliateUrl: 'https://s.click.aliexpress.com/e/_c3OBTPsD',
+    pinterestPinId: '1142858842981799444',
+    pinterestPinHeight: 714,
+  },
 
   // --- BOTTOMS (BAWAHAN) ---
   {

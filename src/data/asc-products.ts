@@ -743,6 +743,31 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     pinterestPinId: '1142858842979509579',
     pinterestPinHeight: 711,
   },
+  {
+    id: 'asc-tp-14',
+    name: 'Geometric Diamond Knit Pullover Sweater Black Mock-Neck — Lala Look',
+    category: 'tops',
+    categoryLabel: 'Tops',
+    color: 'Deep Black & Crisp White Geometric Diamond (Cek pilihan warna di AliExpress)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di AliExpress',
+    image: '/products/geometric-diamond-knit-sweater-black-aliexpress.jpg',
+    badge: 'AliExpress Pick',
+    isLalaPick: true,
+    description:
+      'Sweater rajut lengan panjang (knit pullover sweater) bergaya chic modern dengan kerah mock-neck rib lembut serta motif jacquard geometris diamond hitam-putih kontras yang simetris di bagian depan dan sepanjang kedua lengan. Potongannya santai dan rapi dengan detail manset & hem rib yang nyaman, sangat mudah dipadukan dengan celana kulot putih, rok panjang, maupun jeans untuk tampilan kasual elegan. Produk ini khusus atasan sweater rajut. Klik "Full Look @asclala" untuk melihat inspirasi padu padan lengkap langsung dari Pin Pinterest @asclala.',
+    fabric: 'Fine Knit Jacquard / Rajut Halus (Detail komposisi bahan dapat dicek di AliExpress)',
+    sizes: 'Cek pilihan ukuran di AliExpress',
+    lalaNote:
+      'Sweater rajut hitam dengan motif diamond geometris putih di bagian depan dan lengan ini monokrom tapi super standout! Potongannya clean dan gampang banget di-styling bareng celana putih atau rok satin hitam. Klik tab Full Look @asclala buat lihat inspirasi full outfit-nya ya!',
+    platforms: ['aliexpress'],
+    marketplaceName: 'AliExpress',
+    affiliateUrl: 'https://s.click.aliexpress.com/e/_c3w0LMf7',
+    pinterestPinId: '1142858842981800228',
+    pinterestPinHeight: 714,
+  },
 
   // --- BOTTOMS (BAWAHAN) ---
   {

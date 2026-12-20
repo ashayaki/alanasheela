@@ -34,7 +34,7 @@ export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
       tagline: 'INSPIRED BY LALA, PICKED FOR YOU',
       subtitle: 'Modest Fashion, Elegant Style, Uniquely You.',
       badge: 'Curated by Lala',
-      image: '/banners/banner-asc-alana-sheela-clarissa.jpg',
+      image: '/banners/banner-asc-alana-sheela-clarissa.jpg?v=2',
       objectPosition: 'center 12%',
       ctaText: 'Jelajahi Koleksi Pilihan',
       ctaLink: '#catalog-section',

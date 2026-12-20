@@ -29,7 +29,7 @@ export function CatalogSection({
   wishlist,
   onToggleWishlist,
 }: CatalogSectionProps) {
-  // Category list including Tas, Sepatu, Shopee, TikTok Shop, and Amazon
+  // Category list including Tas, Sepatu, Shopee, TikTok Shop, Amazon, and AliExpress
   const categories = [
     { id: 'all', label: 'Semua' },
     { id: 'tops', label: 'Tops' },
@@ -43,6 +43,7 @@ export function CatalogSection({
     { id: 'shopee', label: 'Shopee' },
     { id: 'tiktok', label: 'TikTok Shop' },
     { id: 'amazon', label: 'Amazon' },
+    { id: 'aliexpress', label: 'AliExpress' },
   ];
 
   return (
@@ -93,12 +94,14 @@ export function CatalogSection({
                 ? 'Koleksi Tas Sedang Disiapkan'
                 : activeCategory === 'amazon'
                 ? 'Koleksi Amazon Sedang Disiapkan'
+                : activeCategory === 'aliexpress'
+                ? 'Koleksi AliExpress Sedang Disiapkan'
                 : activeCategory === 'tiktok' || activeCategory === 'tiktokshop'
                 ? 'Koleksi TikTok Shop Sedang Disiapkan'
                 : 'Belum Ada Produk di Kategori Ini'}
             </p>
             <p className="text-xs text-[#717a66] leading-relaxed">
-              {activeCategory === 'tas' || activeCategory === 'amazon' || activeCategory === 'tiktok' || activeCategory === 'tiktokshop'
+              {activeCategory === 'tas' || activeCategory === 'amazon' || activeCategory === 'aliexpress' || activeCategory === 'tiktok' || activeCategory === 'tiktokshop'
                 ? 'Kurasi produk rekomendasi terbaik pilihan Lala akan segera dihadirkan di sini.'
                 : 'Silakan pilih kategori lainnya atau tampilkan semua koleksi terkurasi.'}
             </p>
@@ -195,7 +198,7 @@ export function CatalogSection({
                           )}
                           {product.soldCount && (
                             <span className="text-[10px] text-[#717a66]">
-                              {/(terjual|amazon|ulasan)/i.test(product.soldCount)
+                              {/(terjual|amazon|aliexpress|ulasan)/i.test(product.soldCount)
                                 ? product.soldCount
                                 : `${product.soldCount} terjual`}
                             </span>
@@ -226,6 +229,8 @@ export function CatalogSection({
                                   ? 'bg-[#fff5f2] border-[#fcd8cf] text-[#e04523]'
                                   : plat === 'amazon'
                                   ? 'bg-[#fff8eb] border-[#f4d7a1] text-[#b45309]'
+                                  : plat === 'aliexpress'
+                                  ? 'bg-[#fff3f0] border-[#f9c9bf] text-[#d9381e]'
                                   : 'bg-[#f4f4f4] border-[#d8d8d8] text-[#1a1a1a]'
                               }`}
                             >
@@ -233,6 +238,8 @@ export function CatalogSection({
                                 ? 'Shopee'
                                 : plat === 'amazon'
                                 ? 'Amazon'
+                                : plat === 'aliexpress'
+                                ? 'AliExpress'
                                 : 'TikTok Shop'}
                             </span>
                           ))}
@@ -250,7 +257,13 @@ export function CatalogSection({
                         className="w-full flex items-center justify-center gap-2 bg-[#4a5438] hover:bg-[#3b442b] text-white text-xs font-medium tracking-wider uppercase py-2.5 rounded-xl transition-all cursor-pointer shadow-2xs"
                       >
                         <ShoppingBag className="w-3.5 h-3.5" />
-                        <span>{product.marketplaceName === 'Amazon' ? 'Cek di Amazon' : 'Cek di Toko'}</span>
+                        <span>
+                          {product.marketplaceName === 'Amazon'
+                            ? 'Cek di Amazon'
+                            : product.marketplaceName === 'AliExpress'
+                            ? 'Cek di AliExpress'
+                            : 'Cek di Toko'}
+                        </span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     </div>

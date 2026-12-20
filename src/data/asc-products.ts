@@ -15,10 +15,11 @@ export interface ASCProduct {
   fabric: string;
   lalaNote: string;
   sizes?: string;
-  platforms: ('shopee' | 'tiktok' | 'amazon')[];
+  platforms: ('shopee' | 'tiktok' | 'amazon' | 'aliexpress')[];
   marketplaceName: string;
   affiliateUrl: string;
   pinterestPinId?: string;
+  pinterestPinHeight?: number;
   fullLookImage?: string;
 }
 
@@ -716,6 +717,31 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     platforms: ['shopee'],
     marketplaceName: 'Shopee',
     affiliateUrl: 'https://s.shopee.co.id/8pnfjPILAb',
+  },
+  {
+    id: 'asc-tp-13',
+    name: 'Neo-Chinese Knit Vest Sleeveless V-Neck Frog Button — Lala Look',
+    category: 'tops',
+    categoryLabel: 'Tops',
+    color: 'Heather Grey & Black Contrast Trim (Cek pilihan warna di AliExpress)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di AliExpress',
+    image: '/products/neo-chinese-knit-vest-grey-aliexpress.jpg',
+    badge: 'AliExpress Pick',
+    isLalaPick: true,
+    description:
+      'Rompi rajut (knit vest) tanpa lengan bergaya Neo-Chinese chic dengan potongan kerah V-neck silang asimetris, aksen lis garis hitam kontras elegan di sepanjang kerah, lengan, dan hem bawah, serta dua kancing simpul tradisional Shanghai (Chinese frog buttons) di bagian depan. Sangat anggun dipakai sebagai outer layering di atas manset turtleneck hitam, kemeja putih, maupun blouse polos. Produk ini khusus rompi rajut (vest saja). Klik "Full Look @asclala" untuk melihat inspirasi padu padan lengkap langsung dari Pin Pinterest @asclala.',
+    fabric: 'Fine Knit / Rajut Halus (Detail komposisi bahan dapat dicek di AliExpress)',
+    sizes: 'Cek pilihan ukuran di AliExpress',
+    lalaNote:
+      'Rompi rajut gaya Neo-Chinese warna abu-abu dengan lis hitam dan kancing simpul Shanghai ini unik dan classy banget! Tinggal di-layer di atas turtleneck hitam atau kemeja putih langsung kelihatan chic. Klik tab Full Look @asclala buat intip inspirasi full outfit-nya ya!',
+    platforms: ['aliexpress'],
+    marketplaceName: 'AliExpress',
+    affiliateUrl: 'https://s.click.aliexpress.com/e/_c3Yv24bj',
+    pinterestPinId: '1142858842979509579',
+    pinterestPinHeight: 711,
   },
 
   // --- BOTTOMS (BAWAHAN) ---

@@ -109,25 +109,28 @@ export function ProductDetailModal({
                 </div>
 
                 {/* Embedded Pin Container — Double-locked against outbound navigation */}
-                <div className="relative flex-1 flex items-center justify-center overflow-hidden p-3 min-h-[540px]">
+                <div className="relative flex-1 flex items-start justify-center overflow-y-auto p-3 max-h-[600px]">
                   {product.pinterestPinId ? (
-                    <>
+                    <div
+                      className="relative w-full max-w-[345px]"
+                      style={{ height: `${product.pinterestPinHeight ?? 532}px` }}
+                    >
                       <iframe
                         src={`https://assets.pinterest.com/ext/embed.html?id=${product.pinterestPinId}`}
                         title={`Full Look @asclala - ${product.name}`}
-                        height="530"
+                        height={product.pinterestPinHeight ?? 532}
                         width="345"
                         frameBorder="0"
                         scrolling="no"
                         sandbox="allow-scripts allow-same-origin"
-                        className="w-full max-w-[345px] h-[530px] rounded-2xl bg-white border border-[#e5dcce] shadow-xs pointer-events-none select-none"
+                        className="w-full h-full rounded-2xl bg-white border border-[#e5dcce] shadow-xs pointer-events-none select-none"
                       />
                       {/* Transparent shield prevents any click-through to Pinterest */}
                       <div
                         className="absolute inset-0 z-10 bg-transparent"
                         aria-hidden="true"
                       />
-                    </>
+                    </div>
                   ) : product.fullLookImage ? (
                     <img
                       src={product.fullLookImage}
@@ -190,6 +193,8 @@ export function ProductDetailModal({
                         ? 'bg-[#fff5f2] border-[#fcd8cf] text-[#e04523]'
                         : plat === 'amazon'
                         ? 'bg-[#fff8eb] border-[#f4d7a1] text-[#b45309]'
+                        : plat === 'aliexpress'
+                        ? 'bg-[#fff3f0] border-[#f9c9bf] text-[#d9381e]'
                         : 'bg-[#f4f4f4] border-[#d8d8d8] text-[#1a1a1a]'
                     }`}
                   >
@@ -197,12 +202,14 @@ export function ProductDetailModal({
                       ? 'Tersedia di Shopee'
                       : plat === 'amazon'
                       ? 'Tersedia di Amazon'
+                      : plat === 'aliexpress'
+                      ? 'Tersedia di AliExpress'
                       : 'Tersedia di TikTok Shop'}
                   </span>
                 ))}
                 {product.soldCount && (
                   <span className="text-xs text-[#717a66]">
-                    {/(terjual|amazon|ulasan)/i.test(product.soldCount)
+                    {/(terjual|amazon|aliexpress|ulasan)/i.test(product.soldCount)
                       ? product.soldCount
                       : `${product.soldCount} terjual`}
                   </span>
@@ -262,7 +269,13 @@ export function ProductDetailModal({
                   className="flex-1 flex items-center justify-center gap-2 bg-[#4a5438] hover:bg-[#3b442b] text-white font-medium text-xs tracking-wider uppercase py-3.5 px-6 rounded-xl shadow-sm hover:shadow transition-all cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>{product.marketplaceName === 'Amazon' ? 'Cek di Amazon' : 'Cek di Toko'}</span>
+                  <span>
+                    {product.marketplaceName === 'Amazon'
+                      ? 'Cek di Amazon'
+                      : product.marketplaceName === 'AliExpress'
+                      ? 'Cek di AliExpress'
+                      : 'Cek di Toko'}
+                  </span>
                   <ExternalLink className="w-3.5 h-3.5 ml-1" />
                 </a>
 

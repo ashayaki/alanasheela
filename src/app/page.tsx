@@ -61,6 +61,8 @@ export default function Page() {
         matchesCat = product.platforms.includes('tiktok');
       } else if (activeCategory === 'amazon') {
         matchesCat = product.platforms.includes('amazon');
+      } else if (activeCategory === 'aliexpress') {
+        matchesCat = product.platforms.includes('aliexpress');
       } else if (activeCategory !== 'all') {
         matchesCat = product.category === activeCategory;
       }

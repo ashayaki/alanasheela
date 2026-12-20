@@ -828,7 +828,7 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     originalPrice: 0,
     rating: 0,
     soldCount: 'Cek ulasan di AliExpress',
-    image: '/products/burgundy-colorblock-fleece-hoodie-aliexpress.png',
+    image: '/products/burgundy-colorblock-fleece-hoodie-aliexpress.jpg',
     badge: 'AliExpress Pick',
     isLalaPick: true,
     description:
@@ -853,7 +853,7 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     originalPrice: 0,
     rating: 0,
     soldCount: 'Cek ulasan di AliExpress',
-    image: '/products/preppy-striped-knit-cardigan-black-red-aliexpress.png',
+    image: '/products/preppy-striped-knit-cardigan-black-red-aliexpress.jpg',
     badge: 'AliExpress Pick',
     isLalaPick: true,
     description:
@@ -878,7 +878,7 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     originalPrice: 0,
     rating: 0,
     soldCount: 'Cek ulasan di AliExpress',
-    image: '/products/plaid-fleece-lined-vest-brown-cream-aliexpress.png',
+    image: '/products/plaid-fleece-lined-vest-brown-cream-aliexpress.jpg',
     badge: 'AliExpress Pick',
     isLalaPick: true,
     description:
@@ -903,7 +903,7 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     originalPrice: 0,
     rating: 0,
     soldCount: 'Cek ulasan di AliExpress',
-    image: '/products/plush-geometric-hooded-pajama-set-aliexpress.png',
+    image: '/products/plush-geometric-hooded-pajama-set-aliexpress.jpg',
     badge: 'AliExpress Pick',
     isLalaPick: true,
     description:
@@ -928,7 +928,7 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     originalPrice: 0,
     rating: 0,
     soldCount: 'Cek ulasan di AliExpress',
-    image: '/products/striped-textured-button-vest-cream-black-aliexpress.png',
+    image: '/products/striped-textured-button-vest-cream-black-aliexpress.jpg',
     badge: 'AliExpress Pick',
     isLalaPick: true,
     description:

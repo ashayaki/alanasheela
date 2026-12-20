@@ -79,6 +79,71 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const brandJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': 'https://www.alanasheela.shop/#website',
+        name: 'ASC — Lala Style Picks',
+        alternateName: ['Alana Sheela Clarissa Shop', 'ASC Lala & Erika Style Picks'],
+        url: 'https://www.alanasheela.shop/',
+        inLanguage: 'id-ID',
+        description:
+          'Platform kurasi belanja fashion resmi ASC (Alana Sheela Clarissa) bersama adiknya Erika Yumna Tiffany (EYTverse) — koleksi Shopee, Amazon & AliExpress di alanasheela.shop.',
+        relatedLink: ['https://www.eytverse.site/'],
+        publisher: {
+          '@id': 'https://www.alanasheela.shop/#brand',
+        },
+      },
+      {
+        '@type': 'Organization',
+        '@id': 'https://www.alanasheela.shop/#brand',
+        name: 'ASC (Alana Sheela Clarissa)',
+        url: 'https://www.alanasheela.shop/',
+        logo: 'https://www.alanasheela.shop/icons/icon-512x512.png',
+        sameAs: [
+          'https://www.eytverse.site/',
+          'https://www.instagram.com/asc.lala/',
+          'https://www.tiktok.com/@asc.lala',
+          'https://id.pinterest.com/asclala/',
+          'https://www.youtube.com/@asc-lala',
+        ],
+      },
+      {
+        '@type': 'Person',
+        '@id': 'https://www.alanasheela.shop/#alana',
+        name: 'Alana Sheela Clarissa',
+        alternateName: ['Lala', '@asc.lala', '@asclala'],
+        description:
+          'Muse utama dan kurator gaya elegan ASC (Alana Sheela Clarissa) di alanasheela.shop, kakak dari Erika Yumna Tiffany (EYTverse).',
+        url: 'https://www.alanasheela.shop/',
+        sibling: {
+          '@id': 'https://www.eytverse.site/#erika',
+        },
+        sameAs: [
+          'https://www.instagram.com/asc.lala/',
+          'https://www.tiktok.com/@asc.lala',
+          'https://id.pinterest.com/asclala/',
+          'https://www.youtube.com/@asc-lala',
+        ],
+      },
+      {
+        '@type': 'Person',
+        '@id': 'https://www.eytverse.site/#erika',
+        name: 'Erika Yumna Tiffany',
+        alternateName: ['Erika', 'EYT'],
+        birthDate: '2005-06-16',
+        description:
+          'Adik dari Alana Sheela Clarissa (Lala), sekaligus AI muse dan persona kreatif utama di EYTverse (eytverse.site).',
+        url: 'https://www.eytverse.site/',
+        sibling: {
+          '@id': 'https://www.alanasheela.shop/#alana',
+        },
+      },
+    ],
+  };
+
   return (
     <html lang="id" className="scroll-smooth">
       <head>
@@ -98,6 +163,10 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
         <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512x512.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(brandJsonLd) }}
+        />
       </head>
       <body className="antialiased min-h-screen bg-[#fbf9f5] text-[#24281e] font-sans selection:bg-[#e4ede0] selection:text-[#2d361f]">
         {children}

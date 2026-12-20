@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Heart, Search, Menu, X, Sparkles, Smartphone } from 'lucide-react';
+import { Heart, Search, Menu, X, Sparkles, Smartphone, ExternalLink } from 'lucide-react';
 
 interface NavbarProps {
   wishlistCount: number;
@@ -53,10 +53,21 @@ export function Navbar({
   return (
     <>
       {/* Top Banner */}
-      <div className="w-full bg-[#f4eee4] border-b border-[#e5dcce] text-[#555d44] text-xs py-2 px-4 text-center tracking-widest uppercase flex items-center justify-center gap-2">
-        <Sparkles className="w-3.5 h-3.5 text-[#6c7853]" />
-        <span>ASC • Lala Style Picks • alanasheela.shop</span>
-        <Sparkles className="w-3.5 h-3.5 text-[#6c7853]" />
+      <div className="w-full bg-[#f4eee4] border-b border-[#e5dcce] text-[#555d44] text-[11px] sm:text-xs py-2 px-4 text-center tracking-wider uppercase flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+        <span className="inline-flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5 text-[#6c7853]" />
+          <span>ASC • Lala &amp; Erika Style Picks • alanasheela.shop</span>
+        </span>
+        <span className="text-[#c5bba9] hidden sm:inline">|</span>
+        <a
+          href="https://www.eytverse.site/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 hover:bg-[#4a5438] text-[#3e4a2d] hover:text-white border border-[#d9cfbf] hover:border-[#4a5438] text-[10px] font-bold tracking-wider transition-all"
+        >
+          <span>✦ EYTverse (Adik Lala)</span>
+          <ExternalLink className="w-2.5 h-2.5" />
+        </a>
       </div>
 
       {/* Main Navbar */}
@@ -210,6 +221,16 @@ export function Navbar({
                 <span>Simpan Aplikasi ASC di HP</span>
               </button>
             )}
+
+            <a
+              href="https://www.eytverse.site/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-[#f4eee4] text-[#2c3420] border border-[#ded5c6] text-xs font-semibold tracking-wider uppercase transition-colors"
+            >
+              <span>✦ Jelajahi EYTverse (Semesta Erika)</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#55623f]" />
+            </a>
           </div>
         )}
       </header>

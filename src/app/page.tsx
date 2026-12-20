@@ -4,15 +4,17 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { Navbar } from '@/components/asc/Navbar';
 import { BannerCarousel } from '@/components/asc/BannerCarousel';
 import { CatalogSection } from '@/components/asc/CatalogSection';
+import { EytverseStrip } from '@/components/asc/EytverseStrip';
 import { Footer } from '@/components/asc/Footer';
 import { ProductDetailModal } from '@/components/asc/ProductDetailModal';
 import { WishlistDrawer } from '@/components/asc/WishlistDrawer';
 import { InfoModal, InfoModalType } from '@/components/asc/InfoModal';
 import { usePwaInstall, PwaInstallUi } from '@/components/asc/PwaInstall';
-import { ASC_PRODUCTS, ASCProduct } from '@/data/asc-products';
+import { ASC_PRODUCTS, ASCProduct, getProductMuse } from '@/data/asc-products';
 
 export default function Page() {
   const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [activeMuse, setActiveMuse] = useState<'all' | 'lala' | 'erika'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedProduct, setSelectedProduct] = useState<ASCProduct | null>(null);
   const [detailInitialView, setDetailInitialView] = useState<'product' | 'look'>('product');
@@ -21,17 +23,68 @@ export default function Page() {
   const [infoModalType, setInfoModalType] = useState<InfoModalType>(null);
   const pwa = usePwaInstall();
 
-  // Sync with localStorage on client mount if available
+  // Sync with localStorage and support deep-link URL params (?product=ID, ?muse=erika|lala, ?category=...)
   useEffect(() => {
     try {
       const saved = localStorage.getItem('asc_wishlist');
       if (saved) {
         setWishlist(JSON.parse(saved));
       }
-    } catch (e) {
-      // Ignore storage errors
-    }
+    } catch {}
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const museParam = params.get('muse')?.toLowerCase();
+      if (museParam === 'erika' || museParam === 'lala') {
+        setActiveMuse(museParam);
+      }
+      const catParam = params.get('category')?.toLowerCase();
+      if (catParam) {
+        setActiveCategory(catParam);
+      }
+      const productId = params.get('product');
+      const viewParam = params.get('view') === 'look' ? 'look' : 'product';
+      if (productId) {
+        const found = ASC_PRODUCTS.find((p) => p.id === productId);
+        if (found) {
+          setDetailInitialView(viewParam);
+          setSelectedProduct(found);
+        }
+      } else if (museParam === 'erika' || museParam === 'lala' || catParam) {
+        setTimeout(() => {
+          const el = document.getElementById('catalog-section');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 350);
+      }
+    } catch {}
   }, []);
+
+  const handleOpenDetail = (product: ASCProduct, view: 'product' | 'look' = 'product') => {
+    setDetailInitialView(view);
+    setSelectedProduct(product);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('product', product.id);
+      if (view === 'look') {
+        url.searchParams.set('view', 'look');
+      } else {
+        url.searchParams.delete('view');
+      }
+      window.history.replaceState({}, '', url.toString());
+    } catch {}
+  };
+
+  const handleCloseDetail = () => {
+    setSelectedProduct(null);
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('product') || url.searchParams.has('view')) {
+        url.searchParams.delete('product');
+        url.searchParams.delete('view');
+        window.history.replaceState({}, '', url.pathname + (url.search ? url.search : ''));
+      }
+    } catch {}
+  };
 
   const handleToggleWishlist = (id: string) => {
     setWishlist((prev) => {
@@ -67,6 +120,10 @@ export default function Page() {
         matchesCat = product.category === activeCategory;
       }
 
+      const productMuse = getProductMuse(product);
+      const matchesMuse =
+        activeMuse === 'all' || productMuse === 'both' || productMuse === activeMuse;
+
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
         !q ||
@@ -76,9 +133,9 @@ export default function Page() {
         product.fabric.toLowerCase().includes(q) ||
         product.categoryLabel.toLowerCase().includes(q);
 
-      return matchesCat && matchesSearch;
+      return matchesCat && matchesMuse && matchesSearch;
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, activeMuse, searchQuery]);
 
   const scrollToCatalog = () => {
     const el = document.getElementById('catalog-section');
@@ -108,6 +165,9 @@ export default function Page() {
           setActiveCategory(cat);
           scrollToCatalog();
         }}
+        onSelectMuse={(muse) => {
+          setActiveMuse(muse);
+        }}
       />
 
       {/* 3. Katalog Belanja Terkurasi (Tops, Bottoms, Tas, Sepatu, Gamis, Abaya, Hijab, Aksesoris) */}
@@ -117,15 +177,19 @@ export default function Page() {
         onSelectCategory={(cat) => {
           setActiveCategory(cat);
         }}
-        onOpenDetail={(product, view = 'product') => {
-          setDetailInitialView(view);
-          setSelectedProduct(product);
+        activeMuse={activeMuse}
+        onSelectMuse={(muse) => {
+          setActiveMuse(muse);
         }}
+        onOpenDetail={handleOpenDetail}
         wishlist={wishlist}
         onToggleWishlist={handleToggleWishlist}
       />
 
-      {/* 4. Minimalist Footer with Social Media Icons & Info Popups */}
+      {/* 4. Strip Artikel Terbaru Otomatis dari Sister Universe EYTverse (Erika Yumna Tiffany) */}
+      <EytverseStrip />
+
+      {/* 5. Minimalist Footer with Social Media Icons & Info Popups */}
       <Footer
         onOpenInfoModal={(type) => setInfoModalType(type)}
         isAppInstalled={pwa.isInstalled}
@@ -136,7 +200,7 @@ export default function Page() {
       <ProductDetailModal
         product={selectedProduct}
         initialView={detailInitialView}
-        onClose={() => setSelectedProduct(null)}
+        onClose={handleCloseDetail}
         isWishlisted={selectedProduct ? wishlist.includes(selectedProduct.id) : false}
         onToggleWishlist={handleToggleWishlist}
       />
@@ -146,10 +210,7 @@ export default function Page() {
         onClose={() => setIsWishlistOpen(false)}
         wishlistIds={wishlist}
         onRemoveItem={handleRemoveWishlist}
-        onOpenProduct={(product) => {
-          setDetailInitialView('product');
-          setSelectedProduct(product);
-        }}
+        onOpenProduct={(product) => handleOpenDetail(product, 'product')}
       />
 
       {/* Info & Legal Pop-up Modal */}

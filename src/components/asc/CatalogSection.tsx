@@ -8,6 +8,8 @@ interface CatalogSectionProps {
   products: ASCProduct[];
   activeCategory: string;
   onSelectCategory: (cat: string) => void;
+  activeMuse?: 'all' | 'lala' | 'erika';
+  onSelectMuse?: (muse: 'all' | 'lala' | 'erika') => void;
   onOpenDetail: (product: ASCProduct, view?: 'product' | 'look') => void;
   wishlist: string[];
   onToggleWishlist: (productId: string) => void;
@@ -25,6 +27,8 @@ export function CatalogSection({
   products,
   activeCategory,
   onSelectCategory,
+  activeMuse = 'all',
+  onSelectMuse,
   onOpenDetail,
   wishlist,
   onToggleWishlist,
@@ -50,17 +54,57 @@ export function CatalogSection({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Clean Minimalist Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-2 mb-8">
+        <div className="text-center max-w-2xl mx-auto space-y-2 mb-6">
           <p className="text-xs font-bold tracking-[0.25em] text-[#55623f] uppercase">
-            Inspirasi Belanja Modis
+            Inspirasi Belanja Modis • Kakak &amp; Adik
           </p>
           <h2 className="text-3xl sm:text-4xl font-serif-luxury font-medium text-[#24291e]">
-            Katalog <span className="italic font-normal text-[#4a5438]">Lala Style Picks</span>
+            Katalog <span className="italic font-normal text-[#4a5438]">Lala &amp; Erika Picks</span>
           </h2>
           <p className="text-[#5f6655] text-xs sm:text-sm">
-            Rekomendasi busana pilihan Lala dengan ulasan terpercaya &amp; rating 4.5★+
+            Rekomendasi busana elegan ala Lala (Kakak) &amp; kasual chic ala Erika (Adik) dari Shopee, Amazon &amp; AliExpress
           </p>
         </div>
+
+        {/* Sister Muse Switcher (Semua / Lala / Erika) */}
+        {onSelectMuse && (
+          <div className="flex flex-col items-center gap-2 mb-6">
+            <div className="inline-flex items-center p-1 rounded-full bg-[#f1ebe0] border border-[#e2d9c9] shadow-2xs flex-wrap justify-center">
+              {[
+                { id: 'all' as const, label: 'Semua Gaya' },
+                { id: 'lala' as const, label: '✦ Lala Picks (Kakak)' },
+                { id: 'erika' as const, label: '✿ Erika Picks (Adik)' },
+              ].map((m) => {
+                const isSelected = activeMuse === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => onSelectMuse(m.id)}
+                    className={`px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#4a5438] text-white shadow-xs'
+                        : 'text-[#4d5541] hover:text-[#24291e]'
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                );
+              })}
+            </div>
+            {activeMuse === 'erika' && (
+              <a
+                href="https://www.eytverse.site/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#4a5438] hover:underline"
+              >
+                <span>Kenalan dengan semesta kreatif Erika Yumna Tiffany di EYTverse</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
+          </div>
+        )}
 
         {/* Category Filter Pills - Clean & Aesthetic */}
         <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-10 no-scrollbar">

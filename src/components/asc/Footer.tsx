@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Smartphone } from 'lucide-react';
+import { Smartphone, ExternalLink } from 'lucide-react';
 import { InfoModalType } from './InfoModal';
 
 interface FooterProps {
@@ -77,12 +77,22 @@ export function Footer({ onOpenInfoModal, isAppInstalled = false, onInstallApp }
               INSPIRED BY LALA, PICKED FOR YOU
             </p>
             <p className="text-xs text-[#6e7762] font-light">
-              Inspirasi Belanja Modis Ala Lala • <span className="font-medium text-[#2c3420]">alanasheela.shop</span>
+              Inspirasi Belanja Modis Ala Lala &amp; Erika • <span className="font-medium text-[#2c3420]">alanasheela.shop</span>
             </p>
           </div>
 
-          {/* Clean Social Media Icons & Install App CTA */}
-          <div className="flex flex-col sm:flex-row items-center gap-3">
+          {/* Clean Social Media Icons, Sister Universe & Install App CTA */}
+          <div className="flex flex-col sm:flex-row items-center gap-3 flex-wrap justify-center">
+            <a
+              href="https://www.eytverse.site/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#2c3420] text-[#2c3420] hover:text-white border border-[#d6ccb9] hover:border-[#2c3420] text-xs font-semibold tracking-wider uppercase transition-all shadow-2xs"
+              title="EYTverse — Semesta Kreatif Erika Yumna Tiffany (Adik Lala)"
+            >
+              <span>✦ EYTverse</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
             {!isAppInstalled && onInstallApp && (
               <button
                 type="button"

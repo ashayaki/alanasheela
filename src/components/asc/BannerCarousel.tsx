@@ -14,6 +14,9 @@ interface SlideItem {
   ctaText: string;
   ctaLink: string;
   targetCategory?: string;
+  targetMuse?: 'all' | 'lala' | 'erika';
+  externalCtaLabel?: string;
+  externalCtaUrl?: string;
   isExternal?: boolean;
   showLogo?: boolean;
   isGraphic?: boolean;
@@ -24,9 +27,10 @@ interface SlideItem {
 
 interface BannerCarouselProps {
   onSelectCategory?: (category: string) => void;
+  onSelectMuse?: (muse: 'all' | 'lala' | 'erika') => void;
 }
 
-export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
+export function BannerCarousel({ onSelectCategory, onSelectMuse }: BannerCarouselProps) {
   const slides: SlideItem[] = [
     {
       id: 'banner-signature',
@@ -87,6 +91,9 @@ export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
       ctaText: 'Jelajahi Semua Gaya',
       ctaLink: '#catalog-section',
       targetCategory: 'all',
+      targetMuse: 'erika',
+      externalCtaLabel: '✦ Kunjungi EYTverse',
+      externalCtaUrl: 'https://www.eytverse.site/',
     },
     {
       id: 'banner-mix-match-erika',
@@ -102,6 +109,7 @@ export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
       ctaText: 'Jelajahi Koleksi Pilihan',
       ctaLink: '#catalog-section',
       targetCategory: 'all',
+      targetMuse: 'erika',
     },
   ];
 
@@ -174,6 +182,11 @@ export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
                   }`}
                   style={slide.bgColor ? { backgroundColor: slide.bgColor } : undefined}
                   onClick={() => {
+                    if (slide.targetMuse && onSelectMuse) {
+                      onSelectMuse(slide.targetMuse);
+                    } else if (onSelectMuse) {
+                      onSelectMuse('all');
+                    }
                     if (slide.targetCategory && onSelectCategory) {
                       onSelectCategory(slide.targetCategory);
                     }
@@ -198,6 +211,18 @@ export function BannerCarousel({ onSelectCategory }: BannerCarouselProps) {
                     style={slide.objectPosition ? { objectPosition: slide.objectPosition } : undefined}
                     loading={slide.id === 'banner-signature' ? 'eager' : 'lazy'}
                   />
+                  {slide.externalCtaUrl && slide.externalCtaLabel && (
+                    <a
+                      href={slide.externalCtaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/95 hover:bg-[#4a5438] text-[#2c3420] hover:text-white border border-[#d6ccb9] hover:border-[#4a5438] text-[10px] sm:text-xs font-semibold tracking-wider uppercase shadow-md transition-all"
+                    >
+                      <span>{slide.externalCtaLabel}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               );
             }

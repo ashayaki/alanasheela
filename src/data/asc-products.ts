@@ -21,6 +21,20 @@ export interface ASCProduct {
   pinterestPinId?: string;
   pinterestPinHeight?: number;
   fullLookImage?: string;
+  muse?: 'lala' | 'erika' | 'both';
+}
+
+export function getProductMuse(product: ASCProduct): 'lala' | 'erika' | 'both' {
+  if (product.muse) return product.muse;
+  // AliExpress cozy casual knitwear & vests -> Erika (Adik Lala, playful & casual chic)
+  if (product.platforms.includes('aliexpress')) return 'erika';
+  // Amazon versatile shawls & wraps -> Both (Lala & Erika)
+  if (product.platforms.includes('amazon')) return 'both';
+  // Tops & accessories casual everyday -> Both; Abaya/Gamis/Heels -> Lala
+  if (product.category === 'gamis' || product.category === 'abaya' || product.category === 'sepatu') {
+    return 'lala';
+  }
+  return 'both';
 }
 
 export const ASC_PRODUCTS: ASCProduct[] = [

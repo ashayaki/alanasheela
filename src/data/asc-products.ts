@@ -793,6 +793,31 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     pinterestPinId: '1142858842981799444',
     pinterestPinHeight: 714,
   },
+  {
+    id: 'asc-tp-16',
+    name: 'Slate Grey Floral Jacquard V-Neck Knit Vest — Lala Look',
+    category: 'tops',
+    categoryLabel: 'Tops',
+    color: 'Slate Grey & Bold Black Blossom (Cek pilihan warna di AliExpress)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di AliExpress',
+    image: '/products/floral-vneck-knit-vest-grey-aliexpress.jpg',
+    badge: 'AliExpress Pick',
+    isLalaPick: true,
+    description:
+      'Rompi rajut tanpa lengan (sleeveless V-neck knit vest) bergaya Korean chic warna abu-abu slate dengan motif jacquard bunga lima kelopak hitam oversized yang playful sekaligus modern. Dilengkapi potongan kerah V-neck rib, lubang lengan rib, dan hem rib yang rapi sehingga nyaman dijadikan outer layering di atas kemeja putih, blus lengan puff, maupun manset polos. Produk ini khusus rompi rajut (vest saja). Klik "Full Look @asclala" untuk melihat inspirasi padu padan lengkap langsung dari Pin Pinterest @asclala.',
+    fabric: 'Fine Knit Jacquard / Rajut Halus (Detail komposisi bahan dapat dicek di AliExpress)',
+    sizes: 'Cek pilihan ukuran di AliExpress',
+    lalaNote:
+      'Rompi rajut abu-abu motif bunga hitam besar ini bikin outfit kemeja putih polos langsung naik level jadi super chic ala Korean street style! Potongan V-neck-nya rapi dan gampang di-mix & match buat kuliah, ngantor santai, atau hangout. Klik tab Full Look @asclala buat lihat gaya lengkapnya ya!',
+    platforms: ['aliexpress'],
+    marketplaceName: 'AliExpress',
+    affiliateUrl: 'https://s.click.aliexpress.com/e/_c4CHBBTP',
+    pinterestPinId: '1142858842981780223',
+    pinterestPinHeight: 714,
+  },
 
   // --- BOTTOMS (BAWAHAN) ---
   {

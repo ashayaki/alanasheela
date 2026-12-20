@@ -943,6 +943,31 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     pinterestPinId: '1142858842981801849',
     pinterestPinHeight: 714,
   },
+  {
+    id: 'asc-tp-22',
+    name: 'Cream Cable & Diamond Argyle V-Neck Knit Vest — Lala Look',
+    category: 'tops',
+    categoryLabel: 'Tops',
+    color: 'Warm Cream / Soft Oatmeal (Cek pilihan warna di AliExpress)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di AliExpress',
+    image: '/products/cream-cable-diamond-knit-vest-aliexpress.jpg',
+    badge: 'AliExpress Pick',
+    isLalaPick: true,
+    description:
+      'Rompi rajut tanpa lengan (sleeveless V-neck knit vest) bergaya timeless minimalist warna krem lembut dengan tekstur rajutan cable-knit kepang dan motif diamond argyle timbul yang halus di bagian depan. Dilengkapi kerah V-neck rib, lubang lengan rib rapi, dan potongan hem sedikit melengkung yang jatuh manis di atas kemeja putih, blus lengan panjang, maupun dress kasual. Produk ini khusus rompi rajut (vest saja). Klik "Full Look @asclala" untuk melihat inspirasi padu padan lengkap langsung dari Pin Pinterest @asclala.',
+    fabric: 'Cable & Diamond Knit / Rajut Halus Bertekstur (Detail komposisi bahan dapat dicek di AliExpress)',
+    sizes: 'Cek pilihan ukuran di AliExpress',
+    lalaNote:
+      'Rompi cable-knit warna krem lembut ini bener-bener basic item yang wajib punya! Tekstur rajutan kepang & diamond timbulnya kelihatan mewah dan super gampang dipadukan dengan kemeja, blouse, atau gamis polos untuk gaya Korean modest yang manis. Klik tab Full Look @asclala buat lihat gaya lengkapnya ya!',
+    platforms: ['aliexpress'],
+    marketplaceName: 'AliExpress',
+    affiliateUrl: 'https://s.click.aliexpress.com/e/_c3awulff',
+    pinterestPinId: '1142858842981803026',
+    pinterestPinHeight: 714,
+  },
 
   // --- BOTTOMS (BAWAHAN) ---
   {

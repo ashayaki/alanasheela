@@ -82,6 +82,32 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     pinterestPinId: '1142858842981854212',
     pinterestPinHeight: 714,
   },
+  {
+    id: 'asc-gm-03',
+    name: 'Gamis Satin Silk Lilac Layer Renda V-Neck Kancing Mutiara — Lala Look',
+    category: 'gamis',
+    categoryLabel: 'Gamis',
+    color: 'Soft Lilac / Lavender Satin dengan Renda Champagne-Rose (Cek pilihan warna di Shopee)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Shopee',
+    image: '/products/gamis-lala-lilac-satin-lace-layer.webp',
+    badge: 'Shopee Pick',
+    isLalaPick: true,
+    muse: 'lala',
+    description:
+      'Gamis pesta satin silk mewah bernuansa lilac lembut berkilau dengan desain dua layer anggun—potongan tunik asimetris melengkung di bagian luar yang dipadukan rok maxi panjang senada. Dihiasi renda bordir floral champagne di sepanjang kerah V-neck hingga belahan depan dengan deretan kancing kecil manis untuk tampilan kondangan, lebaran, maupun acara spesial yang berkelas. Klik "Full Look @asclala" untuk melihat inspirasi tampilan lengkapnya langsung dari Pin Pinterest @asclala.',
+    fabric: 'Satin Silk Berkilau Lembut + Aksen Renda Bordir Floral (Detail bahan lengkap dapat dicek di Shopee)',
+    sizes: 'Cek pilihan ukuran di Shopee',
+    lalaNote:
+      'Gamis satin lilac dengan potongan layer tunik dan lis renda floral di depan ini mewah dan anggun banget! Kilau satinnya lembut, jatuh rapi, dan langsung kasih aura elegan khas Lala untuk kondangan atau hari spesial. Klik tab Full Look @asclala buat lihat inspirasi gaya lengkapnya ya!',
+    platforms: ['shopee'],
+    marketplaceName: 'Shopee',
+    affiliateUrl: 'https://s.shopee.co.id/2VuETpPYc3',
+    pinterestPinId: '1142858842981864820',
+    pinterestPinHeight: 618,
+  },
   // --- ABAYA ---
   {
     id: 'asc-ab-01',

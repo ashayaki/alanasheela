@@ -18,7 +18,7 @@ export default function Page() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedProduct, setSelectedProduct] = useState<ASCProduct | null>(null);
   const [detailInitialView, setDetailInitialView] = useState<'product' | 'look'>('product');
-  const [wishlist, setWishlist] = useState<string[]>(['asc-gm-01', 'asc-ab-01']);
+  const [wishlist, setWishlist] = useState<string[]>(['asc-tp-01', 'asc-ak-19']);
   const [isWishlistOpen, setIsWishlistOpen] = useState<boolean>(false);
   const [infoModalType, setInfoModalType] = useState<InfoModalType>(null);
   const pwa = usePwaInstall();

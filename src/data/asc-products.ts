@@ -83,6 +83,32 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     pinterestPinId: '1142858842981852681',
     pinterestPinHeight: 714,
   },
+  {
+    id: 'asc-ab-02',
+    name: 'Abaya Cokelat Espresso Aksen Payet Geometris Vertikal — Erika Look',
+    category: 'abaya',
+    categoryLabel: 'Abaya',
+    color: 'Dark Espresso Brown dengan Aksen Kristal Silver (Cek pilihan warna di Shopee)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Shopee',
+    image: '/products/abaya-erika-espresso-crystal-trim.webp',
+    badge: 'Shopee Pick',
+    isLalaPick: false,
+    muse: 'erika',
+    description:
+      'Abaya elegan warna cokelat espresso gelap berpotongan A-line flowy yang jatuh anggun, dihiasi dua garis vertikal aksen payet/kristal motif geometris berkilau di bagian depan serta lis senada di sepanjang lengan berkaret rapi (wudhu-friendly). Memberikan kesan ramping dan mewah untuk acara formal, pengajian, maupun silaturahmi. Klik "Full Look @asclala" untuk melihat inspirasi tampilan lengkapnya langsung dari Pin Pinterest @asclala.',
+    fabric: 'Kain Abaya Jatuh Lembut dengan Aplikasi Payet Geometris (Detail bahan lengkap dapat dicek di Shopee)',
+    sizes: 'Cek pilihan ukuran di Shopee',
+    lalaNote:
+      'Abaya warna espresso tua dengan garis payet geometris vertikal ini bikin siluet langsung kelihatan jenjang dan elegan tanpa terlihat ramai! Lengan karetnya juga praktis banget dipakai seharian. Klik tab Full Look @asclala buat lihat inspirasi padu padan lengkapnya ya!',
+    platforms: ['shopee'],
+    marketplaceName: 'Shopee',
+    affiliateUrl: 'https://s.shopee.co.id/5VXpv0OAIh',
+    pinterestPinId: '1142858842981854072',
+    pinterestPinHeight: 714,
+  },
   // --- TOPS (ATASAN) ---
   {
     id: 'asc-tp-01',

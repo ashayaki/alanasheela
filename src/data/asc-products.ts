@@ -56,6 +56,32 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     pinterestPinId: '1142858842981852512',
     pinterestPinHeight: 714,
   },
+  {
+    id: 'asc-gm-02',
+    name: 'Gamis Maxi Dusty Pink Kancing Depan Lipit Pinggang — Erika Look',
+    category: 'gamis',
+    categoryLabel: 'Gamis',
+    color: 'Dusty Pink / Soft Rose Pastel (Cek pilihan warna di Shopee)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Shopee',
+    image: '/products/gamis-erika-dusty-pink-pleated-button.webp',
+    badge: 'Shopee Pick',
+    isLalaPick: false,
+    muse: 'erika',
+    description:
+      'Gamis maxi minimalis elegan berwarna dusty pink pastel yang lembut dan manis, hadir dengan deretan kancing depan penuh (busui-friendly), kerah bulat bersih, detail lipitan (tuck pleats) rapi di area pinggang yang membentuk siluet ramping menawan, serta lengan manset berkancing yang praktis. Rok berpotongan A-line melebar anggun untuk tampilan harian, kerja, hingga acara semi-formal. Klik "Full Look @asclala" untuk melihat inspirasi tampilan lengkapnya langsung dari Pin Pinterest @asclala.',
+    fabric: 'Kain Polos Halus Jatuh & Terstruktur Rapi (Detail bahan lengkap dapat dicek di Shopee)',
+    sizes: 'Cek pilihan ukuran di Shopee',
+    lalaNote:
+      'Gamis dusty pink polos dengan detail lipit pinggang dan kancing penuh dari atas ke bawah ini kelihatan clean, manis, dan rapi banget! Potongannya bikin pinggang tampak ramping alami dengan rok yang jatuh flowy. Klik tab Full Look @asclala buat lihat inspirasi gaya lengkapnya ya!',
+    platforms: ['shopee'],
+    marketplaceName: 'Shopee',
+    affiliateUrl: 'https://s.shopee.co.id/A00FIRuavu',
+    pinterestPinId: '1142858842981854212',
+    pinterestPinHeight: 714,
+  },
   // --- ABAYA ---
   {
     id: 'asc-ab-01',

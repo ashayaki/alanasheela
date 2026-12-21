@@ -3,6 +3,7 @@
 import React from 'react';
 import { Heart, Eye, ExternalLink, Star, ShoppingBag, Sparkles } from 'lucide-react';
 import { ASCProduct, getProductMuse } from '@/data/asc-products';
+import { MixMatchSection } from '@/components/asc/MixMatchSection';
 
 interface CatalogSectionProps {
   products: ASCProduct[];
@@ -10,6 +11,10 @@ interface CatalogSectionProps {
   onSelectCategory: (cat: string) => void;
   activeMuse?: 'all' | 'lala' | 'erika';
   onSelectMuse?: (muse: 'all' | 'lala' | 'erika') => void;
+  activeTab?: 'catalog' | 'mix-match';
+  onSelectTab?: (tab: 'catalog' | 'mix-match') => void;
+  mixMatchMuse?: 'all' | 'lala' | 'erika';
+  onOpenProductById?: (productId: string) => void;
   onOpenDetail: (product: ASCProduct, view?: 'product' | 'look') => void;
   wishlist: string[];
   onToggleWishlist: (productId: string) => void;
@@ -29,6 +34,10 @@ export function CatalogSection({
   onSelectCategory,
   activeMuse = 'all',
   onSelectMuse,
+  activeTab = 'catalog',
+  onSelectTab,
+  mixMatchMuse = 'all',
+  onOpenProductById,
   onOpenDetail,
   wishlist,
   onToggleWishlist,
@@ -66,7 +75,7 @@ export function CatalogSection({
           </p>
         </div>
 
-        {/* Sister Muse Switcher (Semua / Lala / Erika) */}
+        {/* Sister Muse Switcher (Semua / Lala / Erika / Mix & Match) */}
         {onSelectMuse && (
           <div className="flex flex-col items-center gap-2 mb-6">
             <div className="inline-flex items-center p-1 rounded-full bg-[#f1ebe0] border border-[#e2d9c9] shadow-2xs flex-wrap justify-center">
@@ -75,12 +84,15 @@ export function CatalogSection({
                 { id: 'lala' as const, label: '✦ Lala Picks' },
                 { id: 'erika' as const, label: '✿ Erika Picks' },
               ].map((m) => {
-                const isSelected = activeMuse === m.id;
+                const isSelected = activeTab === 'catalog' && activeMuse === m.id;
                 return (
                   <button
                     key={m.id}
                     type="button"
-                    onClick={() => onSelectMuse(m.id)}
+                    onClick={() => {
+                      if (onSelectTab) onSelectTab('catalog');
+                      onSelectMuse(m.id);
+                    }}
                     className={`px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-[#4a5438] text-white shadow-xs'
@@ -91,8 +103,21 @@ export function CatalogSection({
                   </button>
                 );
               })}
+              {onSelectTab && (
+                <button
+                  type="button"
+                  onClick={() => onSelectTab('mix-match')}
+                  className={`px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase transition-all cursor-pointer ${
+                    activeTab === 'mix-match'
+                      ? 'bg-[#2c3420] text-white shadow-xs'
+                      : 'text-[#4d5541] hover:text-[#24291e]'
+                  }`}
+                >
+                  ❖ Mix &amp; Match
+                </button>
+              )}
             </div>
-            {activeMuse === 'erika' && (
+            {activeTab === 'catalog' && activeMuse === 'erika' && (
               <a
                 href="https://www.eytverse.site/"
                 target="_blank"
@@ -106,6 +131,20 @@ export function CatalogSection({
           </div>
         )}
 
+        {activeTab === 'mix-match' ? (
+          <MixMatchSection
+            initialMuse={mixMatchMuse}
+            onSelectCategory={(cat) => {
+              if (onSelectTab) onSelectTab('catalog');
+              onSelectCategory(cat);
+            }}
+            onOpenProductById={onOpenProductById}
+            onBackToCatalog={() => {
+              if (onSelectTab) onSelectTab('catalog');
+            }}
+          />
+        ) : (
+        <>
         {/* Category Filter Pills - Clean & Aesthetic */}
         <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-10 no-scrollbar">
           {categories.map((cat) => {
@@ -318,6 +357,8 @@ export function CatalogSection({
               );
             })}
           </div>
+        )}
+        </>
         )}
 
       </div>

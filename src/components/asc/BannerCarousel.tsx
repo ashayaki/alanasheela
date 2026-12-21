@@ -15,6 +15,7 @@ interface SlideItem {
   ctaLink: string;
   targetCategory?: string;
   targetMuse?: 'all' | 'lala' | 'erika';
+  targetTab?: 'catalog' | 'mix-match';
   externalCtaLabel?: string;
   externalCtaUrl?: string;
   isExternal?: boolean;
@@ -28,9 +29,10 @@ interface SlideItem {
 interface BannerCarouselProps {
   onSelectCategory?: (category: string) => void;
   onSelectMuse?: (muse: 'all' | 'lala' | 'erika') => void;
+  onOpenMixMatch?: (muse: 'all' | 'lala' | 'erika') => void;
 }
 
-export function BannerCarousel({ onSelectCategory, onSelectMuse }: BannerCarouselProps) {
+export function BannerCarousel({ onSelectCategory, onSelectMuse, onOpenMixMatch }: BannerCarouselProps) {
   const slides: SlideItem[] = [
     {
       id: 'banner-signature',
@@ -51,16 +53,17 @@ export function BannerCarousel({ onSelectCategory, onSelectMuse }: BannerCarouse
       id: 'banner-mix-match-navy',
       type: 'graphic',
       isGraphic: true,
-      title: 'Segera Hadir: Mix & Match by Lala — One Look Many Pieces',
+      title: 'Mix & Match by Lala — One Look Many Pieces',
       tagline: 'ONE LOOK MANY PIECES',
       subtitle: 'Inspirasi padu padan lengkap dari hijab, atasan, rok, tas, sepatu, hingga jam tangan.',
-      badge: 'Segera Hadir',
+      badge: 'Mix & Match Studio',
       image: '/banners/banner-mix-match-by-lala-navy.webp',
       fitMode: 'contain',
       bgColor: '#0c172e',
-      ctaText: 'Jelajahi Koleksi Pilihan',
+      ctaText: 'Buka Mix & Match Lala',
       ctaLink: '#catalog-section',
-      targetCategory: 'all',
+      targetTab: 'mix-match',
+      targetMuse: 'lala',
     },
     {
       id: 'banner-character-profile',
@@ -99,16 +102,16 @@ export function BannerCarousel({ onSelectCategory, onSelectMuse }: BannerCarouse
       id: 'banner-mix-match-erika',
       type: 'graphic',
       isGraphic: true,
-      title: 'Segera Hadir: Mix & Match by Erika — One Look Many Pieces',
+      title: 'Mix & Match by Erika — One Look Many Pieces',
       tagline: 'ONE LOOK MANY PIECES',
       subtitle: 'Inspirasi padu padan kasual chic ala Erika dari hijab, atasan, celana, tas, sepatu, hingga jam tangan.',
-      badge: 'Segera Hadir',
+      badge: 'Mix & Match Studio',
       image: '/banners/banner-mix-match-by-erika.jpg',
       fitMode: 'contain',
       bgColor: '#f6f1eb',
-      ctaText: 'Jelajahi Koleksi Pilihan',
+      ctaText: 'Buka Mix & Match Erika',
       ctaLink: '#catalog-section',
-      targetCategory: 'all',
+      targetTab: 'mix-match',
       targetMuse: 'erika',
     },
   ];
@@ -182,13 +185,17 @@ export function BannerCarousel({ onSelectCategory, onSelectMuse }: BannerCarouse
                   }`}
                   style={slide.bgColor ? { backgroundColor: slide.bgColor } : undefined}
                   onClick={() => {
-                    if (slide.targetMuse && onSelectMuse) {
-                      onSelectMuse(slide.targetMuse);
-                    } else if (onSelectMuse) {
-                      onSelectMuse('all');
-                    }
-                    if (slide.targetCategory && onSelectCategory) {
-                      onSelectCategory(slide.targetCategory);
+                    if (slide.targetTab === 'mix-match' && onOpenMixMatch) {
+                      onOpenMixMatch(slide.targetMuse || 'all');
+                    } else {
+                      if (slide.targetMuse && onSelectMuse) {
+                        onSelectMuse(slide.targetMuse);
+                      } else if (onSelectMuse) {
+                        onSelectMuse('all');
+                      }
+                      if (slide.targetCategory && onSelectCategory) {
+                        onSelectCategory(slide.targetCategory);
+                      }
                     }
                     const el = document.getElementById('catalog-section');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });

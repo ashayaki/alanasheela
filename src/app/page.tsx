@@ -15,6 +15,8 @@ import { ASC_PRODUCTS, ASCProduct, getProductMuse } from '@/data/asc-products';
 export default function Page() {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [activeMuse, setActiveMuse] = useState<'all' | 'lala' | 'erika'>('all');
+  const [activeTab, setActiveTab] = useState<'catalog' | 'mix-match'>('catalog');
+  const [mixMatchMuse, setMixMatchMuse] = useState<'all' | 'lala' | 'erika'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedProduct, setSelectedProduct] = useState<ASCProduct | null>(null);
   const [detailInitialView, setDetailInitialView] = useState<'product' | 'look'>('product');
@@ -34,8 +36,14 @@ export default function Page() {
 
     try {
       const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get('tab')?.toLowerCase();
       const museParam = params.get('muse')?.toLowerCase();
-      if (museParam === 'erika' || museParam === 'lala') {
+      if (tabParam === 'mix-match' || tabParam === 'mixmatch') {
+        setActiveTab('mix-match');
+        if (museParam === 'erika' || museParam === 'lala') {
+          setMixMatchMuse(museParam);
+        }
+      } else if (museParam === 'erika' || museParam === 'lala') {
         setActiveMuse(museParam);
       }
       const catParam = params.get('category')?.toLowerCase();
@@ -50,7 +58,7 @@ export default function Page() {
           setDetailInitialView(viewParam);
           setSelectedProduct(found);
         }
-      } else if (museParam === 'erika' || museParam === 'lala' || catParam) {
+      } else if (tabParam === 'mix-match' || tabParam === 'mixmatch' || museParam === 'erika' || museParam === 'lala' || catParam) {
         setTimeout(() => {
           const el = document.getElementById('catalog-section');
           if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -151,6 +159,7 @@ export default function Page() {
         setSearchQuery={setSearchQuery}
         activeCategory={activeCategory}
         onSelectCategory={(cat) => {
+          setActiveTab('catalog');
           setActiveCategory(cat);
           scrollToCatalog();
         }}
@@ -161,24 +170,45 @@ export default function Page() {
       {/* 2. Banner Berjalan / Slider Horizontal (Langsung di paling atas dengan Logo ASC terintegrasi) */}
       <BannerCarousel
         onSelectCategory={(cat) => {
+          setActiveTab('catalog');
           setActiveCategory(cat);
           scrollToCatalog();
         }}
         onSelectMuse={(muse) => {
+          setActiveTab('catalog');
           setActiveMuse(muse);
+        }}
+        onOpenMixMatch={(muse) => {
+          setMixMatchMuse(muse);
+          setActiveTab('mix-match');
+          scrollToCatalog();
         }}
       />
 
-      {/* 3. Katalog Belanja Terkurasi (Tops, Bottoms, Tas, Sepatu, Gamis, Abaya, Hijab, Aksesoris) */}
+      {/* 3. Katalog Belanja Terkurasi & Mix & Match Studio */}
       <CatalogSection
         products={filteredProducts}
         activeCategory={activeCategory}
         onSelectCategory={(cat) => {
+          setActiveTab('catalog');
           setActiveCategory(cat);
         }}
         activeMuse={activeMuse}
         onSelectMuse={(muse) => {
+          setActiveTab('catalog');
           setActiveMuse(muse);
+        }}
+        activeTab={activeTab}
+        onSelectTab={(tab) => {
+          if (tab === 'mix-match') {
+            setMixMatchMuse('all');
+          }
+          setActiveTab(tab);
+        }}
+        mixMatchMuse={mixMatchMuse}
+        onOpenProductById={(productId) => {
+          const found = ASC_PRODUCTS.find((p) => p.id === productId);
+          if (found) handleOpenDetail(found, 'product');
         }}
         onOpenDetail={handleOpenDetail}
         wishlist={wishlist}

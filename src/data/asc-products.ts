@@ -56,6 +56,33 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     pinterestPinId: '1142858842981852512',
     pinterestPinHeight: 714,
   },
+  // --- ABAYA ---
+  {
+    id: 'asc-ab-01',
+    name: 'Abaya Butter Yellow Bordir Floral Lengan Resleting Depan — Erika Look',
+    category: 'abaya',
+    categoryLabel: 'Abaya',
+    color: 'Butter Yellow / Soft Cream dengan Bordir Floral Rose-Cokelat (Cek pilihan warna di Shopee)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Shopee',
+    image: '/products/abaya-erika-butter-yellow-floral-embroidery.webp',
+    badge: 'Shopee Pick',
+    isLalaPick: false,
+    muse: 'erika',
+    description:
+      'Abaya longgar anggun bernuansa butter yellow lembut dengan potongan A-line jatuh rapi, dilengkapi resleting depan tersembunyi (busui-friendly) dan hiasan bordir floral mawar bernuansa dusty rose & cokelat hangat di sepanjang lengan lebar hingga manset. Klik "Full Look @asclala" untuk melihat inspirasi tampilan lengkapnya langsung dari Pin Pinterest @asclala.',
+    fabric: 'Kain Abaya Jatuh Lembut dengan Detail Bordir Lengan (Detail bahan lengkap dapat dicek di Shopee)',
+    sizes: 'Cek pilihan ukuran di Shopee',
+    lalaNote:
+      'Abaya warna butter yellow dengan bordir bunga di bagian lengan ini adem banget dilihatnya dan punya vibe lembut nan manis ala Erika! Potongannya longgar nyaman dengan resleting depan yang praktis. Klik tab Full Look @asclala buat lihat inspirasi gaya lengkapnya ya!',
+    platforms: ['shopee'],
+    marketplaceName: 'Shopee',
+    affiliateUrl: 'https://s.shopee.co.id/8poHs6IyOt',
+    pinterestPinId: '1142858842981852681',
+    pinterestPinHeight: 714,
+  },
   // --- TOPS (ATASAN) ---
   {
     id: 'asc-tp-01',

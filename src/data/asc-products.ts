@@ -29,6 +29,33 @@ export function getProductMuse(product: ASCProduct): 'lala' | 'erika' {
 }
 
 export const ASC_PRODUCTS: ASCProduct[] = [
+  // --- GAMIS ---
+  {
+    id: 'asc-gm-01',
+    name: 'Gamis Maxi Motif Floral Hitam Pita Leher Ruffle — Erika Look',
+    category: 'gamis',
+    categoryLabel: 'Gamis',
+    color: 'Hitam Motif Floral Abu-Putih (Cek pilihan warna di Shopee)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Shopee',
+    image: '/products/gamis-erika-floral-chiffon-tie-neck.webp',
+    badge: 'Shopee Pick',
+    isLalaPick: false,
+    muse: 'erika',
+    description:
+      'Gamis maxi lengan panjang bernuansa hitam elegan dengan perpaduan motif floral abstrak abu-putih lembut di bagian atas, ujung lengan, dan hem bawah rok. Dilengkapi aksen pita leher (tie-neck) manis, detail ruffle halus di bahu, serta lipitan (pleats) flowy di bagian pinggang yang jatuh anggun dan nyaman dikenakan. Klik "Full Look @asclala" untuk melihat inspirasi tampilan lengkapnya langsung dari Pin Pinterest @asclala.',
+    fabric: 'Kain Ringan Flowy Bermotif Floral (Detail bahan lengkap dapat dicek di Shopee)',
+    sizes: 'Cek pilihan ukuran di Shopee',
+    lalaNote:
+      'Gamis maxi hitam bermotif floral silver-putih ini punya siluet flowy yang super manis tapi tetap kelihatan rapi dan berkelas! Detail pita leher dan ruffle bahunya bikin tampilan makin feminin ala gaya Erika. Klik tab Full Look @asclala buat lihat inspirasi padu padan lengkapnya ya!',
+    platforms: ['shopee'],
+    marketplaceName: 'Shopee',
+    affiliateUrl: 'https://s.shopee.co.id/907i3m8j1k',
+    pinterestPinId: '1142858842981852512',
+    pinterestPinHeight: 714,
+  },
   // --- TOPS (ATASAN) ---
   {
     id: 'asc-tp-01',

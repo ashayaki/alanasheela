@@ -28,9 +28,9 @@ export async function GET(req: NextRequest) {
   }));
 
   if (museFilter === 'erika') {
-    list = list.filter((item) => item.muse === 'erika');
+    list = list.filter((item) => item.muse === 'erika' || item.muse === 'both');
   } else if (museFilter === 'lala') {
-    list = list.filter((item) => item.muse === 'lala');
+    list = list.filter((item) => item.muse === 'lala' || item.muse === 'both');
   }
 
   if (categoryFilter && categoryFilter !== 'all') {

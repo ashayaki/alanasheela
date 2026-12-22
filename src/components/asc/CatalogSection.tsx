@@ -218,7 +218,12 @@ export function CatalogSection({
                           {product.badge}
                         </span>
                       )}
-                      {getProductMuse(product) === 'erika' ? (
+                      {getProductMuse(product) === 'both' ? (
+                        <span className="ml-auto px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-gradient-to-r from-[#4a5438] to-[#5c7862] text-white flex items-center gap-1 shadow-2xs">
+                          <Sparkles className="w-3 h-3" />
+                          Lala &amp; Erika
+                        </span>
+                      ) : getProductMuse(product) === 'erika' ? (
                         <span className="ml-auto px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-[#5c7862] text-white flex items-center gap-1 shadow-2xs">
                           <Sparkles className="w-3 h-3" />
                           Erika Pick

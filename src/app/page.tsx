@@ -129,7 +129,7 @@ export default function Page() {
       }
 
       const productMuse = getProductMuse(product);
-      const matchesMuse = activeMuse === 'all' || productMuse === activeMuse;
+      const matchesMuse = activeMuse === 'all' || productMuse === 'both' || productMuse === activeMuse;
 
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =

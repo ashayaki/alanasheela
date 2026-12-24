@@ -12,6 +12,7 @@ import {
   Image as ImageIcon,
 } from 'lucide-react';
 import { ASC_MIX_MATCH_LOOKS, MixMatchLook, MixMatchItem } from '@/data/asc-mix-match';
+import { ProtectedImage, ZoomableProductImage } from '@/components/asc/ProtectedImage';
 
 interface MixMatchSectionProps {
   initialMuse?: 'all' | 'lala' | 'erika';
@@ -296,18 +297,12 @@ export function MixMatchSection({
                       </div>
                     </div>
                   ) : currentLook.fullLookImage ? (
-                    <div className="relative rounded-2xl overflow-hidden bg-white border border-[#e5dcce] aspect-[3/4] shadow-2xs">
-                      <img
-                        src={currentLook.fullLookImage}
-                        alt={currentLook.title}
-                        className="w-full h-full object-cover object-top"
-                      />
-                      {currentLook.badge && (
-                        <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-white/95 text-[#3e4a2d] border border-[#d6e0c8] shadow-xs">
-                          {currentLook.badge}
-                        </span>
-                      )}
-                    </div>
+                    <ZoomableProductImage
+                      src={currentLook.fullLookImage}
+                      alt={currentLook.title}
+                      badge={currentLook.badge}
+                      className="rounded-2xl bg-white border border-[#e5dcce] aspect-[3/4] shadow-2xs"
+                    />
                   ) : null}
                 </div>
 
@@ -363,14 +358,13 @@ export function MixMatchSection({
 
                           {/* Thumbnail & Details */}
                           <div className="flex gap-3 items-center">
-                            <div className="w-20 h-24 rounded-xl overflow-hidden bg-[#f4eee4] shrink-0 border border-[#eae1d4]">
-                              <img
-                                src={item.image}
-                                alt={item.name}
-                                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                                loading="lazy"
-                              />
-                            </div>
+                            <ProtectedImage
+                              src={item.image}
+                              alt={item.name}
+                              className="w-20 h-24 rounded-xl bg-[#f4eee4] shrink-0 border border-[#eae1d4]"
+                              imgClassName="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                              loading="lazy"
+                            />
                             <div className="min-w-0 flex-1 space-y-1">
                               <h5 className="font-serif-luxury text-sm font-medium text-[#24291e] line-clamp-2 leading-snug">
                                 {item.name}

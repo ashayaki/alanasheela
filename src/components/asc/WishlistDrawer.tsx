@@ -3,6 +3,7 @@
 import React from 'react';
 import { X, Heart, Trash2, ExternalLink } from 'lucide-react';
 import { ASC_PRODUCTS, ASCProduct } from '@/data/asc-products';
+import { ProtectedImage } from '@/components/asc/ProtectedImage';
 
 interface WishlistDrawerProps {
   isOpen: boolean;
@@ -59,14 +60,15 @@ export function WishlistDrawer({
                 key={p.id}
                 className="flex items-center gap-3.5 p-3 rounded-2xl bg-[#fbf9f5] border border-[#e5dcce] group shadow-2xs"
               >
-                <img
+                <ProtectedImage
                   src={p.image}
                   alt={p.name}
                   onClick={() => {
                     onOpenProduct(p);
                     onClose();
                   }}
-                  className="w-16 h-20 object-cover rounded-xl cursor-pointer"
+                  className="w-16 h-20 rounded-xl cursor-pointer shrink-0"
+                  imgClassName="w-full h-full object-cover object-top"
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">

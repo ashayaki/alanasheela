@@ -202,12 +202,18 @@ export function CatalogSection({
                   key={product.id}
                   className="olive-cream-card rounded-2xl overflow-hidden flex flex-col group bg-white"
                 >
-                  {/* Image Container with Badges */}
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#f4eee4]">
+                  {/* Image Container with Badges — Amazon-style Protected */}
+                  <div
+                    className="relative aspect-[3/4] w-full overflow-hidden bg-[#f4eee4] img-protected cursor-pointer"
+                    onContextMenu={(e) => e.preventDefault()}
+                    onDragStart={(e) => e.preventDefault()}
+                    onClick={() => onOpenDetail(product, 'product')}
+                  >
                     <img
                       src={product.image}
                       alt={product.name}
-                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      draggable={false}
+                      className="w-full h-full object-cover object-top pointer-events-none select-none transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
 
@@ -239,7 +245,10 @@ export function CatalogSection({
                     {/* Quick Action Overlay on Hover */}
                     <div className="absolute inset-0 bg-[#252b20]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3 p-4">
                       <button
-                        onClick={() => onOpenDetail(product, 'product')}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenDetail(product, 'product');
+                        }}
                         className="px-4 py-2.5 rounded-full bg-white hover:bg-[#f6f2eb] text-[#2c3420] text-xs font-medium tracking-wider uppercase flex items-center gap-1.5 border border-white/80 transition-all cursor-pointer shadow-md"
                       >
                         <Eye className="w-3.5 h-3.5 text-[#4a5438]" />
@@ -247,7 +256,10 @@ export function CatalogSection({
                       </button>
 
                       <button
-                        onClick={() => onToggleWishlist(product.id)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleWishlist(product.id);
+                        }}
                         className={`p-2.5 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-md ${
                           isWishlisted
                             ? 'bg-[#8c4b57] text-white'
@@ -263,7 +275,10 @@ export function CatalogSection({
                     {(product.pinterestPinId || product.fullLookImage) && (
                       <button
                         type="button"
-                        onClick={() => onOpenDetail(product, 'look')}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenDetail(product, 'look');
+                        }}
                         className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/95 hover:bg-white text-[#24291e] border border-[#e5dcce] shadow-sm text-[10px] font-semibold tracking-wide transition-all cursor-pointer"
                         title="Lihat inspirasi Full Look dari Pin @asclala di dalam web"
                       >

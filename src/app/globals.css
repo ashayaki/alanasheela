@@ -37,6 +37,21 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* Amazon-style Product Image Protection (Blocks long-press save & drag) */
+.img-protected {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.img-protected img {
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 /* Custom Minimalist Clean Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

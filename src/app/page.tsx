@@ -20,19 +20,45 @@ export default function Page() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedProduct, setSelectedProduct] = useState<ASCProduct | null>(null);
   const [detailInitialView, setDetailInitialView] = useState<'product' | 'look'>('product');
-  const [wishlist, setWishlist] = useState<string[]>(['asc-tp-01', 'asc-ak-19']);
+  const [wishlist, setWishlist] = useState<string[]>([]);
   const [isWishlistOpen, setIsWishlistOpen] = useState<boolean>(false);
   const [infoModalType, setInfoModalType] = useState<InfoModalType>(null);
   const pwa = usePwaInstall();
 
-  // Sync with localStorage and support deep-link URL params (?product=ID, ?muse=erika|lala, ?category=...)
+  // Sync personal wishlist per visitor (localStorage) + across open tabs, and support deep-link URL params
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('asc_wishlist');
-      if (saved) {
-        setWishlist(JSON.parse(saved));
+    const validProductIds = new Set(ASC_PRODUCTS.map((p) => p.id));
+
+    const loadPersonalWishlist = () => {
+      try {
+        const saved = localStorage.getItem('asc_wishlist');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            const cleaned = Array.from(
+              new Set(parsed.filter((id): id is string => typeof id === 'string' && validProductIds.has(id)))
+            );
+            setWishlist(cleaned);
+            if (cleaned.length !== parsed.length) {
+              localStorage.setItem('asc_wishlist', JSON.stringify(cleaned));
+            }
+          }
+        } else {
+          setWishlist([]);
+        }
+      } catch {
+        setWishlist([]);
       }
-    } catch {}
+    };
+
+    loadPersonalWishlist();
+
+    const handleStorageSync = (e: StorageEvent) => {
+      if (e.key === 'asc_wishlist') {
+        loadPersonalWishlist();
+      }
+    };
+    window.addEventListener('storage', handleStorageSync);
 
     try {
       const params = new URLSearchParams(window.location.search);
@@ -65,6 +91,10 @@ export default function Page() {
         }, 350);
       }
     } catch {}
+
+    return () => {
+      window.removeEventListener('storage', handleStorageSync);
+    };
   }, []);
 
   const handleOpenDetail = (product: ASCProduct, view: 'product' | 'look' = 'product') => {

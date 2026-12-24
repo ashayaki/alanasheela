@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Heart, Star, ShoppingBag, ExternalLink, Info, Image as ImageIcon, Sparkles } from 'lucide-react';
 import { ASCProduct, getProductMuse } from '@/data/asc-products';
+import { ZoomableProductImage } from '@/components/asc/ProtectedImage';
 
 interface ProductDetailModalProps {
   product: ASCProduct | null;
@@ -132,10 +133,10 @@ export function ProductDetailModal({
                       />
                     </div>
                   ) : product.fullLookImage ? (
-                    <img
+                    <ZoomableProductImage
                       src={product.fullLookImage}
                       alt={`Full Look @asclala - ${product.name}`}
-                      className="w-full h-full max-h-[530px] object-cover object-top rounded-2xl border border-[#e5dcce] shadow-xs"
+                      className="w-full h-full max-h-[530px] rounded-2xl border border-[#e5dcce] shadow-xs"
                     />
                   ) : null}
                 </div>
@@ -148,19 +149,13 @@ export function ProductDetailModal({
                 </div>
               </div>
             ) : (
-              <div className="relative flex-1 bg-[#f4eee4] aspect-[3/4] md:aspect-auto">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="w-full h-full object-cover object-top"
-                />
-
-                {product.badge && (
-                  <span className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-white/95 backdrop-blur-md border border-[#cdd8bf] text-[#3e4a2d] shadow-sm">
-                    {product.badge}
-                  </span>
-                )}
-              </div>
+              <ZoomableProductImage
+                key={product.id}
+                src={product.image}
+                alt={product.name}
+                badge={product.badge}
+                className="flex-1 bg-[#f4eee4] aspect-[3/4] md:aspect-auto"
+              />
             )}
           </div>
 

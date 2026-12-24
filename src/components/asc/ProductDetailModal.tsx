@@ -45,7 +45,7 @@ export function ProductDetailModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl bg-white border border-[#ded5c6] rounded-3xl overflow-hidden shadow-2xl my-8 text-[#24291e]"
+        className="relative w-full max-w-4xl bg-white border border-[#ded5c6] rounded-3xl overflow-hidden shadow-2xl my-8 text-[#24291e]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -58,8 +58,8 @@ export function ProductDetailModal({
 
         <div className="grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto">
           
-          {/* Left Column: Product Visual & Integrated Pinterest Full Look (@asclala) */}
-          <div className="md:col-span-6 relative bg-[#f4eee4] flex flex-col justify-between min-h-[420px]">
+          {/* Left Column: Full 9:16 Product Visual & Integrated Pinterest Full Look (@asclala) */}
+          <div className="md:col-span-6 relative bg-white md:border-r border-[#efe7db] flex flex-col justify-center">
             {/* Top View Switcher when Full Look Pin is available */}
             {hasFullLook && (
               <div className="p-3 bg-[#f4eee4] border-b border-[#e5dcce] flex items-center gap-1.5 z-20">
@@ -136,7 +136,7 @@ export function ProductDetailModal({
                     <ZoomableProductImage
                       src={product.fullLookImage}
                       alt={`Full Look @asclala - ${product.name}`}
-                      className="w-full h-full max-h-[530px] rounded-2xl border border-[#e5dcce] shadow-xs"
+                      className="w-full aspect-[9/16] max-h-[600px] mx-auto bg-white rounded-2xl border border-[#e5dcce] shadow-xs"
                     />
                   ) : null}
                 </div>
@@ -154,7 +154,7 @@ export function ProductDetailModal({
                 src={product.image}
                 alt={product.name}
                 badge={product.badge}
-                className="flex-1 bg-[#f4eee4] aspect-[3/4] md:aspect-auto"
+                className="w-full aspect-[9/16] max-h-[82vh] mx-auto bg-white"
               />
             )}
           </div>

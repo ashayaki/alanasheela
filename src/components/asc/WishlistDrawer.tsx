@@ -67,8 +67,8 @@ export function WishlistDrawer({
                     onOpenProduct(p);
                     onClose();
                   }}
-                  className="w-16 h-20 rounded-xl cursor-pointer shrink-0"
-                  imgClassName="w-full h-full object-cover object-top"
+                  className="w-14 aspect-[9/16] rounded-xl bg-white border border-[#eae1d4] cursor-pointer shrink-0"
+                  imgClassName="w-full h-full object-contain object-center"
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">

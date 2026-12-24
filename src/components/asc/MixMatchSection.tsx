@@ -301,7 +301,7 @@ export function MixMatchSection({
                       src={currentLook.fullLookImage}
                       alt={currentLook.title}
                       badge={currentLook.badge}
-                      className="rounded-2xl bg-white border border-[#e5dcce] aspect-[3/4] shadow-2xs"
+                      className="rounded-2xl bg-white border border-[#e5dcce] aspect-[9/16] max-h-[640px] mx-auto shadow-2xs"
                     />
                   ) : null}
                 </div>
@@ -361,8 +361,8 @@ export function MixMatchSection({
                             <ProtectedImage
                               src={item.image}
                               alt={item.name}
-                              className="w-20 h-24 rounded-xl bg-[#f4eee4] shrink-0 border border-[#eae1d4]"
-                              imgClassName="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                              className="w-16 aspect-[9/16] rounded-xl bg-white shrink-0 border border-[#eae1d4]"
+                              imgClassName="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-105"
                               loading="lazy"
                             />
                             <div className="min-w-0 flex-1 space-y-1">

@@ -21,7 +21,7 @@ export function ProtectedImage({
   src,
   alt,
   className = '',
-  imgClassName = 'w-full h-full object-cover object-top',
+  imgClassName = 'w-full h-full object-contain object-center',
   loading = 'lazy',
   onClick,
 }: ProtectedImageProps) {
@@ -55,11 +55,13 @@ interface ZoomableProductImageProps {
   alt: string;
   badge?: string;
   className?: string;
+  imgClassName?: string;
 }
 
 /**
  * Amazon-style in-shop zoomable product viewer:
- * - Hover on desktop zooms smoothly (2.25x) following the cursor
+ * - Shows full uncropped product (9:16 friendly via object-contain)
+ * - Hover on desktop zooms smoothly (2.15x) following the cursor
  * - Click / Tap toggles locked zoom (2.5x) and lets users pan on mobile & desktop
  * - Completely blocks right-click, drag, open-in-new-tab, and mobile long-press save
  */
@@ -68,6 +70,7 @@ export function ZoomableProductImage({
   alt,
   badge,
   className = '',
+  imgClassName = 'w-full h-full object-contain object-center',
 }: ZoomableProductImageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [isHoverZoom, setIsHoverZoom] = useState(false);
@@ -133,7 +136,7 @@ export function ZoomableProductImage({
           transform: `scale(${zoomScale})`,
           transformOrigin: `${origin.x}% ${origin.y}%`,
         }}
-        className="w-full h-full object-cover object-top pointer-events-none select-none transition-transform duration-150 ease-out will-change-transform"
+        className={`${imgClassName} pointer-events-none select-none transition-transform duration-150 ease-out will-change-transform`}
       />
 
       {/* Full-surface transparent shield prevents opening raw image in new tab */}

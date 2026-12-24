@@ -202,9 +202,9 @@ export function CatalogSection({
                   key={product.id}
                   className="olive-cream-card rounded-2xl overflow-hidden flex flex-col group bg-white"
                 >
-                  {/* Image Container with Badges — Amazon-style Protected */}
+                  {/* Image Container with Badges — Full 9:16 Amazon-style Protected */}
                   <div
-                    className="relative aspect-[3/4] w-full overflow-hidden bg-[#f4eee4] img-protected cursor-pointer"
+                    className="relative aspect-[9/16] w-full overflow-hidden bg-white border-b border-[#f0eae0] img-protected cursor-pointer"
                     onContextMenu={(e) => e.preventDefault()}
                     onDragStart={(e) => e.preventDefault()}
                     onClick={() => onOpenDetail(product, 'product')}
@@ -213,7 +213,7 @@ export function CatalogSection({
                       src={product.image}
                       alt={product.name}
                       draggable={false}
-                      className="w-full h-full object-cover object-top pointer-events-none select-none transition-transform duration-700 group-hover:scale-105"
+                      className="w-full h-full object-contain object-center pointer-events-none select-none transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
 

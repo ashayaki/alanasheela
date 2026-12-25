@@ -20,6 +20,7 @@ import {
   MAIN_CATEGORY_LABELS,
 } from '@/data/asc-subcategories';
 import { MixMatchSection } from '@/components/asc/MixMatchSection';
+import { trackAffiliateClick } from '@/lib/analytics';
 
 interface CatalogSectionProps {
   products: ASCProduct[];
@@ -492,8 +493,8 @@ export function CatalogSection({
                             ) : null}
                           </div>
 
-                          {/* Quick Action Overlay on Hover */}
-                          <div className="absolute inset-0 bg-[#252b20]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3 p-4">
+                          {/* Quick Action Overlay on Hover (Desktop Only — mencegah kepencet Love tidak sengaja di HP) */}
+                          <div className="hidden sm:flex pointer-events-none group-hover:pointer-events-auto absolute inset-0 bg-[#252b20]/30 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center gap-3 p-4">
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -597,23 +598,48 @@ export function CatalogSection({
                               </span>
                             </div>
 
-                            {/* Direct Affiliate Shop Button */}
-                            <a
-                              href={product.affiliateUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="w-full flex items-center justify-center gap-1.5 bg-[#4a5438] hover:bg-[#3b442b] text-white text-[11px] sm:text-xs font-medium tracking-wider uppercase py-2 sm:py-2.5 rounded-xl transition-all cursor-pointer shadow-2xs"
-                            >
-                              <ShoppingBag className="w-3.5 h-3.5" />
-                              <span>
-                                {product.marketplaceName === 'Amazon'
-                                  ? 'Cek di Amazon'
-                                  : product.marketplaceName === 'AliExpress'
-                                  ? 'Cek di AliExpress'
-                                  : 'Cek di Toko'}
-                              </span>
-                              <ExternalLink className="w-3 h-3" />
-                            </a>
+                            {/* Direct Affiliate Shop Button (+ Tombol Love Jelas Khusus HP) */}
+                            <div className="flex items-center gap-1.5">
+                              <a
+                                href={product.affiliateUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() =>
+                                  trackAffiliateClick({
+                                    id: product.id,
+                                    name: product.name,
+                                    category: product.categoryLabel,
+                                    marketplace: product.marketplaceName,
+                                    url: product.affiliateUrl,
+                                    source: 'catalog_card',
+                                  })
+                                }
+                                className="flex-1 flex items-center justify-center gap-1.5 bg-[#4a5438] hover:bg-[#3b442b] text-white text-[11px] sm:text-xs font-medium tracking-wider uppercase py-2 sm:py-2.5 px-2.5 rounded-xl transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+                              >
+                                <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+                                <span>
+                                  {product.marketplaceName === 'Amazon'
+                                    ? 'Cek di Amazon'
+                                    : product.marketplaceName === 'AliExpress'
+                                    ? 'Cek di AliExpress'
+                                    : 'Cek di Toko'}
+                                </span>
+                                <ExternalLink className="w-3 h-3 shrink-0" />
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => onToggleWishlist(product.id)}
+                                className={`sm:hidden shrink-0 p-2 rounded-xl border transition-all cursor-pointer ${
+                                  isWishlisted
+                                    ? 'bg-[#8c4b57] border-[#8c4b57] text-white'
+                                    : 'bg-white border-[#ded5c6] text-[#4d5541] active:text-[#8c4b57]'
+                                }`}
+                                aria-label={isWishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
+                                title={isWishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
+                              >
+                                <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
+                              </button>
+                            </div>
                           </div>
                         </div>
                       </div>

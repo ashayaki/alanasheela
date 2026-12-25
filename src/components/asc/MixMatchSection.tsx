@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { ASC_MIX_MATCH_LOOKS, MixMatchLook, MixMatchItem } from '@/data/asc-mix-match';
 import { ProtectedImage, ZoomableProductImage } from '@/components/asc/ProtectedImage';
+import { trackAffiliateClick } from '@/lib/analytics';
 
 interface MixMatchSectionProps {
   initialMuse?: 'all' | 'lala' | 'erika';
@@ -384,6 +385,16 @@ export function MixMatchSection({
                             href={item.affiliateUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={() =>
+                              trackAffiliateClick({
+                                id: item.productId || item.id,
+                                name: item.name,
+                                category: item.slotLabel,
+                                marketplace: item.marketplaceName,
+                                url: item.affiliateUrl,
+                                source: 'mix_match',
+                              })
+                            }
                             className="w-full flex items-center justify-center gap-1.5 bg-[#4a5438] hover:bg-[#3b442b] text-white text-[11px] font-semibold tracking-wider uppercase py-2 px-3 rounded-xl transition-all shadow-2xs"
                           >
                             <ShoppingBag className="w-3.5 h-3.5" />

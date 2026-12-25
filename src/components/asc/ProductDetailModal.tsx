@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Heart, Star, ShoppingBag, ExternalLink, Info, Image as ImageIcon, Sparkles } from 'lucide-react';
 import { ASCProduct, getProductMuse } from '@/data/asc-products';
 import { ZoomableProductImage } from '@/components/asc/ProtectedImage';
+import { trackAffiliateClick } from '@/lib/analytics';
 
 interface ProductDetailModalProps {
   product: ASCProduct | null;
@@ -270,6 +271,16 @@ export function ProductDetailModal({
                   href={product.affiliateUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackAffiliateClick({
+                      id: product.id,
+                      name: product.name,
+                      category: product.categoryLabel,
+                      marketplace: product.marketplaceName,
+                      url: product.affiliateUrl,
+                      source: 'product_modal',
+                    })
+                  }
                   className="flex-1 flex items-center justify-center gap-2 bg-[#4a5438] hover:bg-[#3b442b] text-white font-medium text-xs tracking-wider uppercase py-3.5 px-6 rounded-xl shadow-sm hover:shadow transition-all cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4" />

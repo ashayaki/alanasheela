@@ -12,6 +12,12 @@ import { InfoModal, InfoModalType } from '@/components/asc/InfoModal';
 import { usePwaInstall, PwaInstallUi } from '@/components/asc/PwaInstall';
 import { ASC_PRODUCTS, ASCProduct } from '@/data/asc-products';
 import { matchesMainCategory, matchesSubCategory } from '@/data/asc-subcategories';
+import {
+  trackViewProduct,
+  trackWishlistToggle,
+  trackCategoryFilter,
+  trackTabSwitch,
+} from '@/lib/analytics';
 
 export default function Page() {
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -106,6 +112,7 @@ export default function Page() {
   const handleOpenDetail = (product: ASCProduct, view: 'product' | 'look' = 'product') => {
     setDetailInitialView(view);
     setSelectedProduct(product);
+    trackViewProduct(product, view);
     try {
       const url = new URL(window.location.href);
       url.searchParams.set('product', product.id);
@@ -131,6 +138,11 @@ export default function Page() {
   };
 
   const handleToggleWishlist = (id: string) => {
+    const isRemoving = wishlist.includes(id);
+    const product = ASC_PRODUCTS.find((p) => p.id === id);
+    if (product) {
+      trackWishlistToggle(product, isRemoving ? 'remove' : 'add');
+    }
     setWishlist((prev) => {
       const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
       try {
@@ -141,6 +153,10 @@ export default function Page() {
   };
 
   const handleRemoveWishlist = (id: string) => {
+    const product = ASC_PRODUCTS.find((p) => p.id === id);
+    if (product) {
+      trackWishlistToggle(product, 'remove');
+    }
     setWishlist((prev) => {
       const next = prev.filter((item) => item !== id);
       try {
@@ -183,9 +199,11 @@ export default function Page() {
     if (cat === 'gamis' || cat === 'abaya') {
       setActiveCategory('one-piece');
       setActiveSubCategory(cat);
+      trackCategoryFilter('one-piece', cat);
     } else {
       setActiveCategory(cat);
       setActiveSubCategory('all');
+      trackCategoryFilter(cat, 'all');
     }
   };
 
@@ -240,6 +258,7 @@ export default function Page() {
         onSelectSubCategory={(sub) => {
           setActiveTab('catalog');
           setActiveSubCategory(sub);
+          trackCategoryFilter(activeCategory, sub);
         }}
         activeTab={activeTab}
         onSelectTab={(tab) => {
@@ -247,6 +266,7 @@ export default function Page() {
             setMixMatchMuse('all');
           }
           setActiveTab(tab);
+          trackTabSwitch(tab);
         }}
         mixMatchMuse={mixMatchMuse}
         onOpenProductById={(productId) => {

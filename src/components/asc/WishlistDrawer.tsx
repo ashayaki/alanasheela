@@ -4,6 +4,7 @@ import React from 'react';
 import { X, Heart, Trash2, ExternalLink } from 'lucide-react';
 import { ASC_PRODUCTS, ASCProduct } from '@/data/asc-products';
 import { ProtectedImage } from '@/components/asc/ProtectedImage';
+import { trackAffiliateClick } from '@/lib/analytics';
 
 interface WishlistDrawerProps {
   isOpen: boolean;
@@ -92,6 +93,16 @@ export function WishlistDrawer({
                     href={p.affiliateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackAffiliateClick({
+                        id: p.id,
+                        name: p.name,
+                        category: p.categoryLabel,
+                        marketplace: p.marketplaceName,
+                        url: p.affiliateUrl,
+                        source: 'wishlist_drawer',
+                      })
+                    }
                     className="inline-flex items-center gap-1 text-[11px] text-[#4a5438] hover:underline font-medium mt-1.5"
                   >
                     <span>Cek di Toko</span>

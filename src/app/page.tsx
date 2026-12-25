@@ -10,11 +10,12 @@ import { ProductDetailModal } from '@/components/asc/ProductDetailModal';
 import { WishlistDrawer } from '@/components/asc/WishlistDrawer';
 import { InfoModal, InfoModalType } from '@/components/asc/InfoModal';
 import { usePwaInstall, PwaInstallUi } from '@/components/asc/PwaInstall';
-import { ASC_PRODUCTS, ASCProduct, getProductMuse } from '@/data/asc-products';
+import { ASC_PRODUCTS, ASCProduct } from '@/data/asc-products';
+import { matchesMainCategory, matchesSubCategory } from '@/data/asc-subcategories';
 
 export default function Page() {
   const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [activeMuse, setActiveMuse] = useState<'all' | 'lala' | 'erika'>('all');
+  const [activeSubCategory, setActiveSubCategory] = useState<string>('all');
   const [activeTab, setActiveTab] = useState<'catalog' | 'mix-match'>('catalog');
   const [mixMatchMuse, setMixMatchMuse] = useState<'all' | 'lala' | 'erika'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -69,12 +70,17 @@ export default function Page() {
         if (museParam === 'erika' || museParam === 'lala') {
           setMixMatchMuse(museParam);
         }
-      } else if (museParam === 'erika' || museParam === 'lala') {
-        setActiveMuse(museParam);
       }
       const catParam = params.get('category')?.toLowerCase();
-      if (catParam) {
+      if (catParam === 'gamis' || catParam === 'abaya') {
+        setActiveCategory('one-piece');
+        setActiveSubCategory(catParam);
+      } else if (catParam) {
         setActiveCategory(catParam);
+      }
+      const subParam = params.get('sub')?.toLowerCase();
+      if (subParam) {
+        setActiveSubCategory(subParam);
       }
       const productId = params.get('product');
       const viewParam = params.get('view') === 'look' ? 'look' : 'product';
@@ -84,7 +90,7 @@ export default function Page() {
           setDetailInitialView(viewParam);
           setSelectedProduct(found);
         }
-      } else if (tabParam === 'mix-match' || tabParam === 'mixmatch' || museParam === 'erika' || museParam === 'lala' || catParam) {
+      } else if (tabParam === 'mix-match' || tabParam === 'mixmatch' || catParam || subParam) {
         setTimeout(() => {
           const el = document.getElementById('catalog-section');
           if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -144,35 +150,50 @@ export default function Page() {
     });
   };
 
-  // Filtered Products
-  const filteredProducts = useMemo(() => {
-    return ASC_PRODUCTS.filter((product) => {
-      let matchesCat = true;
-      if (activeCategory === 'shopee') {
-        matchesCat = product.platforms.includes('shopee');
-      } else if (activeCategory === 'amazon') {
-        matchesCat = product.platforms.includes('amazon');
-      } else if (activeCategory === 'aliexpress') {
-        matchesCat = product.platforms.includes('aliexpress');
-      } else if (activeCategory !== 'all') {
-        matchesCat = product.category === activeCategory;
-      }
-
-      const productMuse = getProductMuse(product);
-      const matchesMuse = activeMuse === 'all' || productMuse === 'both' || productMuse === activeMuse;
-
-      const q = searchQuery.toLowerCase().trim();
-      const matchesSearch =
-        !q ||
+  // Products filtered only by Search (used for accurate sidebar counts across all 9 categories)
+  const searchFilteredProducts = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    if (!q) return ASC_PRODUCTS;
+    return ASC_PRODUCTS.filter(
+      (product) =>
         product.name.toLowerCase().includes(q) ||
         product.color.toLowerCase().includes(q) ||
         product.description.toLowerCase().includes(q) ||
         product.fabric.toLowerCase().includes(q) ||
-        product.categoryLabel.toLowerCase().includes(q);
+        product.categoryLabel.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
 
-      return matchesCat && matchesMuse && matchesSearch;
-    });
-  }, [activeCategory, activeMuse, searchQuery]);
+  // Products filtered by Main Category + Search
+  const categoryFilteredProducts = useMemo(() => {
+    return searchFilteredProducts.filter((product) =>
+      matchesMainCategory(product, activeCategory)
+    );
+  }, [searchFilteredProducts, activeCategory]);
+
+  // Products further filtered by active Sub-Category (Dropdown di Menu Kedua)
+  const filteredProducts = useMemo(() => {
+    return categoryFilteredProducts.filter((product) =>
+      matchesSubCategory(product, activeCategory, activeSubCategory)
+    );
+  }, [categoryFilteredProducts, activeCategory, activeSubCategory]);
+
+  const handleSelectMainCategory = (cat: string) => {
+    setActiveTab('catalog');
+    if (cat === 'gamis' || cat === 'abaya') {
+      setActiveCategory('one-piece');
+      setActiveSubCategory(cat);
+    } else {
+      setActiveCategory(cat);
+      setActiveSubCategory('all');
+    }
+  };
+
+  // Keep top 11-item Navbar active state synced when browsing Gamis / Abaya inside One Piece / Set
+  const navbarActiveCategory =
+    activeCategory === 'one-piece' && (activeSubCategory === 'gamis' || activeSubCategory === 'abaya')
+      ? activeSubCategory
+      : activeCategory;
 
   const scrollToCatalog = () => {
     const el = document.getElementById('catalog-section');
@@ -181,16 +202,15 @@ export default function Page() {
 
   return (
     <main className="min-h-screen bg-[#fbf9f5] text-[#24281e] flex flex-col selection:bg-[#e4ede0] selection:text-[#2d361f]">
-      {/* 1. Header & Strict 6 Categories Navigation */}
+      {/* 1. Header & Main Category Navigation */}
       <Navbar
         wishlistCount={wishlist.length}
         onOpenWishlist={() => setIsWishlistOpen(true)}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
-        activeCategory={activeCategory}
+        activeCategory={navbarActiveCategory}
         onSelectCategory={(cat) => {
-          setActiveTab('catalog');
-          setActiveCategory(cat);
+          handleSelectMainCategory(cat);
           scrollToCatalog();
         }}
         isAppInstalled={pwa.isInstalled}
@@ -200,13 +220,8 @@ export default function Page() {
       {/* 2. Banner Berjalan / Slider Horizontal (Langsung di paling atas dengan Logo ASC terintegrasi) */}
       <BannerCarousel
         onSelectCategory={(cat) => {
-          setActiveTab('catalog');
-          setActiveCategory(cat);
+          handleSelectMainCategory(cat);
           scrollToCatalog();
-        }}
-        onSelectMuse={(muse) => {
-          setActiveTab('catalog');
-          setActiveMuse(muse);
         }}
         onOpenMixMatch={(muse) => {
           setMixMatchMuse(muse);
@@ -215,18 +230,16 @@ export default function Page() {
         }}
       />
 
-      {/* 3. Katalog Belanja Terkurasi & Mix & Match Studio */}
+      {/* 3. Katalog Belanja Terkurasi (Sticky Sidebar Menu Kedua) & Mix & Match Studio */}
       <CatalogSection
         products={filteredProducts}
+        allCatalogProducts={searchFilteredProducts}
         activeCategory={activeCategory}
-        onSelectCategory={(cat) => {
+        onSelectCategory={handleSelectMainCategory}
+        activeSubCategory={activeSubCategory}
+        onSelectSubCategory={(sub) => {
           setActiveTab('catalog');
-          setActiveCategory(cat);
-        }}
-        activeMuse={activeMuse}
-        onSelectMuse={(muse) => {
-          setActiveTab('catalog');
-          setActiveMuse(muse);
+          setActiveSubCategory(sub);
         }}
         activeTab={activeTab}
         onSelectTab={(tab) => {

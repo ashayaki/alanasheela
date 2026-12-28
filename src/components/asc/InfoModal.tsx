@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { X, ShieldAlert, Info, FileText, CheckCircle2, MessageCircle, ExternalLink, HelpCircle } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n';
 
 export type InfoModalType = 'about' | 'disclaimer' | 'terms' | 'privacy' | 'contact' | null;
 
@@ -11,6 +12,7 @@ interface InfoModalProps {
 }
 
 export function InfoModal({ type, onClose }: InfoModalProps) {
+  const { isEn } = useLanguage();
   if (!type) return null;
 
   return (
@@ -36,39 +38,58 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#55623f] uppercase">
               <Info className="w-4 h-4" />
-              <span>Tentang Kami</span>
+              <span>{isEn ? 'About Us' : 'Tentang Kami'}</span>
             </div>
             <h3 className="font-serif-luxury text-2xl sm:text-3xl font-medium text-[#24291e]">
-              Tentang ASC — Lala Style Picks
+              {isEn ? 'About ASC — Lala Style Picks' : 'Tentang ASC — Lala Style Picks'}
             </h3>
             
             <div className="text-xs sm:text-sm text-[#5a634e] space-y-3 font-light leading-relaxed">
-              <p>
-                <strong className="text-[#24291e] font-medium">ASC (Alana Sheela Clarissa)</strong> melalui website resmi <strong className="text-[#24291e]">alanasheela.shop</strong> adalah platform kurasi gaya busana muslimah dan portal rekomendasi affiliate yang terinspirasi dari gaya berbusana sehari-hari <strong className="text-[#3c472a] font-medium">Lala</strong>.
-              </p>
-              
-              <div className="p-4 rounded-2xl bg-[#f7f2ea] border border-[#e5dcce] space-y-2 text-xs">
-                <p className="font-semibold text-[#24291e] flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#4a5438]" />
-                  <span>Visi Kami:</span>
-                </p>
-                <p className="text-[#555d49]">
-                  Membantu wanita muslimah menemukan pakaian yang modis, sopan, dan anggun tanpa harus bingung mencari di antara ribuan produk marketplace. Kami memilihkan baju dengan kualitas ulasan terbaik dan harga yang terjangkau.
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <h4 className="font-semibold text-[#24291e] text-xs uppercase tracking-wider">
-                  Model Kurasi Belanja Kami:
-                </h4>
-                <p>
-                  Kami <strong>tidak memiliki gudang atau menjual stok fisik secara langsung</strong>. Tim kami menyisir berbagai toko resmi dan penjual terpercaya di marketplace (seperti Shopee dll) untuk memilihkan gamis, abaya, atasan (tops), bawahan (bottoms), hijab, dan aksesoris yang memiliki rating kepuasan pembeli tinggi (minimal 4.5★).
-                </p>
-              </div>
-
-              <p>
-                Setiap tautan yang kamu klik akan mengarahkanmu langsung ke toko penjual di aplikasi marketplace terkait untuk melakukan pembelian secara aman.
-              </p>
+              {isEn ? (
+                <>
+                  <p>
+                    <strong className="text-[#24291e] font-medium">ASC (Alana Sheela Clarissa)</strong> at <strong className="text-[#24291e]">alanasheela.shop</strong> is a curated modest fashion and style recommendation portal inspired by the daily style of <strong className="text-[#3c472a] font-medium">Lala &amp; Erika</strong>.
+                  </p>
+                  <div className="p-4 rounded-2xl bg-[#f7f2ea] border border-[#e5dcce] space-y-2 text-xs">
+                    <p className="font-semibold text-[#24291e] flex items-center gap-1.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#4a5438]" />
+                      <span>Our Vision:</span>
+                    </p>
+                    <p className="text-[#555d49]">
+                      Helping women worldwide discover stylish, modest, and graceful outfits effortlessly across trusted global and regional marketplaces (Amazon, AliExpress, and Shopee).
+                    </p>
+                  </div>
+                  <p>
+                    We <strong>do not hold inventory or sell physical goods directly</strong>. Clicking any product link takes you directly to the official partner store to check live prices, reviews, and sizes safely.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    <strong className="text-[#24291e] font-medium">ASC (Alana Sheela Clarissa)</strong> melalui website resmi <strong className="text-[#24291e]">alanasheela.shop</strong> adalah platform kurasi gaya busana muslimah dan portal rekomendasi affiliate yang terinspirasi dari gaya berbusana sehari-hari <strong className="text-[#3c472a] font-medium">Lala</strong>.
+                  </p>
+                  <div className="p-4 rounded-2xl bg-[#f7f2ea] border border-[#e5dcce] space-y-2 text-xs">
+                    <p className="font-semibold text-[#24291e] flex items-center gap-1.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#4a5438]" />
+                      <span>Visi Kami:</span>
+                    </p>
+                    <p className="text-[#555d49]">
+                      Membantu wanita muslimah menemukan pakaian yang modis, sopan, dan anggun tanpa harus bingung mencari di antara ribuan produk marketplace. Kami memilihkan baju dengan kualitas ulasan terbaik dan harga yang terjangkau.
+                    </p>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-semibold text-[#24291e] text-xs uppercase tracking-wider">
+                      Model Kurasi Belanja Kami:
+                    </h4>
+                    <p>
+                      Kami <strong>tidak memiliki gudang atau menjual stok fisik secara langsung</strong>. Tim kami menyisir berbagai toko resmi dan penjual terpercaya di marketplace (Shopee, Amazon, AliExpress) untuk memilihkan gamis, abaya, atasan (tops), bawahan (bottoms), hijab, dan aksesoris pilihan.
+                    </p>
+                  </div>
+                  <p>
+                    Setiap tautan yang kamu klik akan mengarahkanmu langsung ke toko penjual di aplikasi marketplace terkait untuk melakukan pembelian secara aman.
+                  </p>
+                </>
+              )}
             </div>
           </div>
         )}
@@ -78,35 +99,52 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#55623f] uppercase">
               <ShieldAlert className="w-4 h-4" />
-              <span>Pernyataan Afiliasi</span>
+              <span>{isEn ? 'Affiliate Disclosure' : 'Pernyataan Afiliasi'}</span>
             </div>
             <h3 className="font-serif-luxury text-2xl sm:text-3xl font-medium text-[#24291e]">
               Affiliate Disclaimer
             </h3>
 
             <div className="text-xs sm:text-sm text-[#5a634e] space-y-3.5 font-light leading-relaxed">
-              <p>
-                Website <strong className="text-[#24291e]">alanasheela.shop</strong> berpartisipasi dalam program pemasaran afiliasi (Affiliate Marketing Program), termasuk di antaranya Shopee Affiliate Program dan jaringan affiliate marketplace partner lainnya.
-              </p>
-
-              <div className="p-4 rounded-2xl bg-[#f5efe4] border border-[#e5dcce] space-y-2 text-xs">
-                <p className="font-semibold text-[#24291e]">Bagaimana Program Affiliate Bekerja?</p>
-                <p className="text-[#555d49]">
-                  Saat kamu mengklik tautan belanja produk yang ada di website ini dan melakukan transaksi pembelian di toko partner, kami dapat memperoleh komisi rujukan kecil dari pihak marketplace.
-                </p>
-                <p className="text-[#24291e] font-medium pt-1">
-                  Biaya Tidak Berubah: Komisi ini sepenuhnya ditanggung oleh sistem promosi marketplace dan <strong>sama sekali tidak membebankan biaya tambahan apapun</strong> kepada kamu sebagai pembeli.
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <h4 className="font-semibold text-[#24291e] text-xs uppercase tracking-wider">
-                  Kriteria Pemilihan &amp; Fluktuasi Rating:
-                </h4>
-                <p>
-                  Seluruh produk yang ada di website ini kami kurasi dengan standar <strong className="text-[#24291e]">rating minimal 4.5★</strong> saat pertama kali dimasukkan ke katalog. Namun, rating ulasan, ketersediaan ukuran, stok, dan harga promo diskon dapat berubah sewaktu-waktu tergantung update toko penjual di marketplace.
-                </p>
-              </div>
+              {isEn ? (
+                <>
+                  <p>
+                    <strong className="text-[#24291e]">alanasheela.shop</strong> participates in affiliate marketing programs, including the <strong>Amazon Services LLC Associates Program</strong>, AliExpress Affiliate Program, and Shopee Affiliate Program. <strong>As an Amazon Associate, we earn from qualifying purchases.</strong>
+                  </p>
+                  <div className="p-4 rounded-2xl bg-[#f5efe4] border border-[#e5dcce] space-y-2 text-xs">
+                    <p className="font-semibold text-[#24291e]">How Affiliate Links Work</p>
+                    <p className="text-[#555d49]">
+                      When you click a product link and make a qualifying purchase on a partner marketplace, we may earn a small referral commission at <strong>zero extra cost to you</strong>.
+                    </p>
+                  </div>
+                  <p>
+                    Product availability, reviews, sizing, and promotional prices may change at any time on the respective marketplace.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    Website <strong className="text-[#24291e]">alanasheela.shop</strong> berpartisipasi dalam program pemasaran afiliasi (Affiliate Marketing Program), termasuk Shopee Affiliate Program, Amazon Associates Program (<em>As an Amazon Associate, we earn from qualifying purchases</em>), dan AliExpress Affiliate Program.
+                  </p>
+                  <div className="p-4 rounded-2xl bg-[#f5efe4] border border-[#e5dcce] space-y-2 text-xs">
+                    <p className="font-semibold text-[#24291e]">Bagaimana Program Affiliate Bekerja?</p>
+                    <p className="text-[#555d49]">
+                      Saat kamu mengklik tautan belanja produk yang ada di website ini dan melakukan transaksi pembelian di toko partner, kami dapat memperoleh komisi rujukan kecil dari pihak marketplace.
+                    </p>
+                    <p className="text-[#24291e] font-medium pt-1">
+                      Biaya Tidak Berubah: Komisi ini sepenuhnya ditanggung oleh sistem promosi marketplace dan <strong>sama sekali tidak membebankan biaya tambahan apapun</strong> kepada kamu sebagai pembeli.
+                    </p>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-semibold text-[#24291e] text-xs uppercase tracking-wider">
+                      Kriteria Pemilihan &amp; Fluktuasi Rating:
+                    </h4>
+                    <p>
+                      Seluruh produk yang ada di website ini kami kurasi dengan teliti. Namun, rating ulasan, ketersediaan ukuran, stok, dan harga promo diskon dapat berubah sewaktu-waktu tergantung update toko penjual di marketplace.
+                    </p>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         )}
@@ -239,7 +277,7 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
             onClick={onClose}
             className="px-6 py-2.5 rounded-full bg-[#4a5438] hover:bg-[#3b442b] text-white text-xs font-medium tracking-wider uppercase transition-colors cursor-pointer"
           >
-            Tutup
+            {isEn ? 'Close' : 'Tutup'}
           </button>
         </div>
 

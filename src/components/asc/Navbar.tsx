@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Heart, Search, Menu, X, Sparkles, Smartphone, ExternalLink } from 'lucide-react';
+import { Heart, Search, Menu, X, Sparkles, Smartphone, ExternalLink, Globe } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n';
 
 interface NavbarProps {
   wishlistCount: number;
@@ -25,17 +26,18 @@ export function Navbar({
   onInstallApp,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { lang, setLang, isEn } = useLanguage();
 
   // Navigation categories (online store grouping moved to catalog sidebar)
   const menuItems = [
     { id: 'tops', label: 'Tops' },
     { id: 'bottoms', label: 'Bottoms' },
-    { id: 'tas', label: 'Tas' },
-    { id: 'sepatu', label: 'Sepatu' },
+    { id: 'tas', label: isEn ? 'Bags' : 'Tas' },
+    { id: 'sepatu', label: isEn ? 'Shoes' : 'Sepatu' },
     { id: 'gamis', label: 'Gamis' },
     { id: 'abaya', label: 'Abaya' },
     { id: 'hijab', label: 'Hijab' },
-    { id: 'accessories', label: 'Aksesoris' },
+    { id: 'accessories', label: isEn ? 'Accessories' : 'Aksesoris' },
   ];
 
   const handleNavClick = (categoryId: string) => {
@@ -62,7 +64,7 @@ export function Navbar({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 hover:bg-[#4a5438] text-[#3e4a2d] hover:text-white border border-[#d9cfbf] hover:border-[#4a5438] text-[10px] font-bold tracking-wider transition-all"
         >
-          <span>✦ EYTverse (Adik Lala)</span>
+          <span>{isEn ? "✦ EYTverse (Lala's Sister)" : '✦ EYTverse (Adik Lala)'}</span>
           <ExternalLink className="w-2.5 h-2.5" />
         </a>
       </div>
@@ -122,18 +124,51 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Right Actions: Search & Wishlist */}
-          <div className="flex items-center gap-3">
+          {/* Right Actions: Search, Language Toggle, App Save & Wishlist */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
             {/* Quick Search */}
-            <div className="relative hidden lg:block w-48">
+            <div className="relative hidden lg:block w-44 xl:w-48">
               <input
                 type="text"
-                placeholder="Cari baju / warna..."
+                placeholder={isEn ? 'Search styles / colors...' : 'Cari baju / warna...'}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-white border border-[#ded5c6] text-[#2c3420] text-xs rounded-full pl-8 pr-3 py-1.5 focus:outline-none focus:border-[#5c6846] placeholder:text-[#98a08c] shadow-2xs"
               />
               <Search className="w-3.5 h-3.5 text-[#7c866d] absolute left-2.5 top-2.5" />
+            </div>
+
+            {/* Bilingual ID / EN Switcher */}
+            <div
+              className="inline-flex items-center p-0.5 rounded-full bg-white border border-[#ded5c6] shadow-2xs shrink-0"
+              role="group"
+              aria-label={isEn ? 'Switch language' : 'Pilih bahasa'}
+            >
+              <Globe className="w-3 h-3 text-[#616e49] ml-1.5 mr-0.5 hidden sm:inline shrink-0" />
+              <button
+                type="button"
+                onClick={() => setLang('id')}
+                className={`px-2 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase transition-all cursor-pointer ${
+                  lang === 'id'
+                    ? 'bg-[#4a5438] text-white shadow-2xs'
+                    : 'text-[#5a634e] hover:text-[#24291e]'
+                }`}
+                title="Bahasa Indonesia"
+              >
+                ID
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`px-2 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase transition-all cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-[#4a5438] text-white shadow-2xs'
+                    : 'text-[#5a634e] hover:text-[#24291e]'
+                }`}
+                title="English"
+              >
+                EN
+              </button>
             </div>
 
             {/* Install App / Save to Home Screen Button */}
@@ -142,11 +177,11 @@ export function Navbar({
                 type="button"
                 onClick={onInstallApp}
                 className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#4a5438] hover:bg-[#3b442b] text-white text-[11px] font-semibold tracking-wide transition-all cursor-pointer shadow-2xs shrink-0"
-                title="Simpan ASC Lala ke layar utama HP"
+                title={isEn ? 'Save ASC Lala to your home screen' : 'Simpan ASC Lala ke layar utama HP'}
               >
                 <Smartphone className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden xl:inline">Simpan di HP</span>
-                <span className="inline md:hidden">Simpan</span>
+                <span className="hidden xl:inline">{isEn ? 'Save App' : 'Simpan di HP'}</span>
+                <span className="inline md:hidden">{isEn ? 'Save' : 'Simpan'}</span>
               </button>
             )}
 
@@ -154,7 +189,7 @@ export function Navbar({
             <button
               onClick={onOpenWishlist}
               className="relative p-2 rounded-full bg-white border border-[#ded5c6] text-[#4d5541] hover:text-[#2c3420] hover:border-[#5c6846] transition-all cursor-pointer shadow-2xs"
-              title="Disimpan / Wishlist"
+              title={isEn ? 'Saved / Wishlist' : 'Disimpan / Wishlist'}
             >
               <Heart className="w-4 h-4" />
               {wishlistCount > 0 && (
@@ -181,7 +216,7 @@ export function Navbar({
             <div className="relative w-full mb-3">
               <input
                 type="text"
-                placeholder="Cari baju / warna..."
+                placeholder={isEn ? 'Search styles / colors...' : 'Cari baju / warna...'}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-white border border-[#ded5c6] text-[#2c3420] text-xs rounded-full pl-8 pr-3 py-2 focus:outline-none focus:border-[#5c6846]"
@@ -215,7 +250,7 @@ export function Navbar({
                 className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#4a5438] hover:bg-[#3b442b] text-white text-xs font-semibold tracking-wider uppercase shadow-2xs cursor-pointer transition-colors"
               >
                 <Smartphone className="w-4 h-4" />
-                <span>Simpan Aplikasi ASC di HP</span>
+                <span>{isEn ? 'Save ASC App to Phone' : 'Simpan Aplikasi ASC di HP'}</span>
               </button>
             )}
 
@@ -225,7 +260,7 @@ export function Navbar({
               rel="noopener noreferrer"
               className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-[#f4eee4] text-[#2c3420] border border-[#ded5c6] text-xs font-semibold tracking-wider uppercase transition-colors"
             >
-              <span>✦ Jelajahi EYTverse (Semesta Erika)</span>
+              <span>{isEn ? "✦ Explore EYTverse (Erika's Universe)" : '✦ Jelajahi EYTverse (Semesta Erika)'}</span>
               <ExternalLink className="w-3.5 h-3.5 text-[#55623f]" />
             </a>
           </div>

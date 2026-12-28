@@ -3,6 +3,7 @@
 import React from 'react';
 import { Smartphone, ExternalLink } from 'lucide-react';
 import { InfoModalType } from './InfoModal';
+import { useLanguage } from '@/lib/i18n';
 
 interface FooterProps {
   onOpenInfoModal: (type: InfoModalType) => void;
@@ -11,6 +12,7 @@ interface FooterProps {
 }
 
 export function Footer({ onOpenInfoModal, isAppInstalled = false, onInstallApp }: FooterProps) {
+  const { isEn } = useLanguage();
   const socialIcons = [
     {
       name: 'Instagram',
@@ -77,7 +79,8 @@ export function Footer({ onOpenInfoModal, isAppInstalled = false, onInstallApp }
               INSPIRED BY LALA, PICKED FOR YOU
             </p>
             <p className="text-xs text-[#6e7762] font-light">
-              Inspirasi Belanja Modis Ala Lala &amp; Erika • <span className="font-medium text-[#2c3420]">alanasheela.shop</span>
+              {isEn ? 'Curated Modest Fashion by Lala & Erika' : 'Inspirasi Belanja Modis Ala Lala & Erika'} •{' '}
+              <span className="font-medium text-[#2c3420]">alanasheela.shop</span>
             </p>
           </div>
 
@@ -100,7 +103,7 @@ export function Footer({ onOpenInfoModal, isAppInstalled = false, onInstallApp }
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#4a5438] hover:bg-[#3b442b] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-2xs hover:shadow cursor-pointer"
               >
                 <Smartphone className="w-3.5 h-3.5" />
-                <span>Simpan di HP</span>
+                <span>{isEn ? 'Save App' : 'Simpan di HP'}</span>
               </button>
             )}
             <div className="flex items-center gap-3">
@@ -144,21 +147,21 @@ export function Footer({ onOpenInfoModal, isAppInstalled = false, onInstallApp }
               onClick={() => onOpenInfoModal('terms')}
               className="hover:text-[#24291e] hover:underline cursor-pointer transition-colors"
             >
-              Aturan &amp; Ketentuan
+              {isEn ? 'Terms & Conditions' : 'Aturan & Ketentuan'}
             </button>
             <span className="text-[#c8c0b2] hidden sm:inline">•</span>
             <button
               onClick={() => onOpenInfoModal('privacy')}
               className="hover:text-[#24291e] hover:underline cursor-pointer transition-colors"
             >
-              Kebijakan Privasi
+              {isEn ? 'Privacy Policy' : 'Kebijakan Privasi'}
             </button>
             <span className="text-[#c8c0b2] hidden sm:inline">•</span>
             <button
               onClick={() => onOpenInfoModal('contact')}
               className="hover:text-[#24291e] hover:underline cursor-pointer transition-colors"
             >
-              Kontak
+              {isEn ? 'Contact' : 'Kontak'}
             </button>
           </div>
 

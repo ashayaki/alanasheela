@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { GA_MEASUREMENT_ID } from '@/lib/analytics';
+import { LanguageProvider } from '@/lib/i18n';
 import './globals.css';
 
 export const viewport: Viewport = {
@@ -90,7 +91,7 @@ export default function RootLayout({
         name: 'ASC — Lala Style Picks',
         alternateName: ['Alana Sheela Clarissa Shop', 'ASC Lala & Erika Style Picks'],
         url: 'https://www.alanasheela.shop/',
-        inLanguage: 'id-ID',
+        inLanguage: ['id-ID', 'en-US'],
         description:
           'Platform kurasi belanja fashion resmi ASC (Alana Sheela Clarissa) bersama adiknya Erika Yumna Tiffany (EYTverse) — koleksi Shopee, Amazon & AliExpress di alanasheela.shop.',
         relatedLink: ['https://www.eytverse.site/'],
@@ -171,7 +172,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased min-h-screen bg-[#fbf9f5] text-[#24281e] font-sans selection:bg-[#e4ede0] selection:text-[#2d361f]">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"

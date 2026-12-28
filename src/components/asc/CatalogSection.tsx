@@ -22,6 +22,13 @@ import {
 } from '@/data/asc-subcategories';
 import { MixMatchSection } from '@/components/asc/MixMatchSection';
 import { trackAffiliateClick } from '@/lib/analytics';
+import {
+  useLanguage,
+  translateCategoryLabel,
+  translateProductCategoryLabel,
+  translateSubCategoryLabel,
+  localizeMetaText,
+} from '@/lib/i18n';
 
 export type PlatformFilterId = 'all' | 'shopee' | 'amazon' | 'aliexpress';
 
@@ -70,6 +77,7 @@ export function CatalogSection({
   wishlist,
   onToggleWishlist,
 }: CatalogSectionProps) {
+  const { lang, isEn } = useLanguage();
   const storeOptions: {
     id: PlatformFilterId;
     label: string;
@@ -81,8 +89,8 @@ export function CatalogSection({
   }[] = [
     {
       id: 'all',
-      label: 'Semua Toko',
-      shortLabel: 'Semua',
+      label: isEn ? 'All Stores' : 'Semua Toko',
+      shortLabel: isEn ? 'All' : 'Semua',
       region: 'All',
       dotClass: 'bg-[#4a5438]',
       activeClass: 'bg-[#4a5438] text-white font-semibold shadow-2xs',
@@ -143,7 +151,8 @@ export function CatalogSection({
     }
   }, [activeCategory, activeSubCategory]);
 
-  const activeCategoryLabel = MAIN_CATEGORY_LABELS[activeCategory] || activeCategory;
+  const rawCategoryLabel = MAIN_CATEGORY_LABELS[activeCategory] || activeCategory;
+  const activeCategoryLabel = translateCategoryLabel(activeCategory, rawCategoryLabel, lang);
 
   // Precompute counts per 8 sidebar categories, their dropdowns, and nested silhouette children
   const sidebarData = useMemo(() => {
@@ -156,12 +165,14 @@ export function CatalogSection({
           const children = (sub.children || [])
             .map((child) => ({
               ...child,
+              displayLabel: translateSubCategoryLabel(child.id, child.label, lang),
               count: catItems.filter(child.match).length,
             }))
             .filter((child) => child.count > 0 || child.alwaysShow);
 
           return {
             ...sub,
+            displayLabel: translateSubCategoryLabel(sub.id, sub.label, lang),
             count: catItems.filter(sub.match).length,
             children,
           };
@@ -170,15 +181,30 @@ export function CatalogSection({
 
       return {
         ...cat,
+        displayLabel: translateCategoryLabel(cat.id, cat.label, lang),
         count: catItems.length,
         subItems,
       };
     });
-  }, [allCatalogProducts]);
+  }, [allCatalogProducts, lang]);
 
   const activeSubLabel = useMemo(() => {
-    return getSubCategoryBreadcrumb(activeCategory, activeSubCategory);
-  }, [activeCategory, activeSubCategory]);
+    const raw = getSubCategoryBreadcrumb(activeCategory, activeSubCategory);
+    if (!raw || lang === 'id') return raw;
+    const defs = getSubCategoriesFor(activeCategory);
+    for (const def of defs) {
+      if (def.id === activeSubCategory) {
+        return translateSubCategoryLabel(def.id, def.label, lang);
+      }
+      if (def.children) {
+        const child = def.children.find((c) => c.id === activeSubCategory);
+        if (child) {
+          return `${translateSubCategoryLabel(def.id, def.label, lang)} › ${translateSubCategoryLabel(child.id, child.label, lang)}`;
+        }
+      }
+    }
+    return raw;
+  }, [activeCategory, activeSubCategory, lang]);
 
   // Gently scroll back to the top of catalog if visitor had scrolled deep down
   const scrollCatalogIntoViewIfScrolledPast = () => {
@@ -247,13 +273,23 @@ export function CatalogSection({
         {/* Clean Minimalist Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-2 mb-5 px-2">
           <p className="text-xs font-bold tracking-[0.25em] text-[#55623f] uppercase">
-            Inspirasi Belanja Modis
+            {isEn ? 'Curated Modest Fashion' : 'Inspirasi Belanja Modis'}
           </p>
           <h2 className="text-3xl sm:text-4xl font-serif-luxury font-medium text-[#24291e]">
-            Katalog <span className="italic font-normal text-[#4a5438]">Lala &amp; Erika Picks</span>
+            {isEn ? (
+              <>
+                <span className="italic font-normal text-[#4a5438]">Lala &amp; Erika Picks</span> Catalog
+              </>
+            ) : (
+              <>
+                Katalog <span className="italic font-normal text-[#4a5438]">Lala &amp; Erika Picks</span>
+              </>
+            )}
           </h2>
           <p className="text-[#5f6655] text-xs sm:text-sm">
-            Rekomendasi busana elegan ala Lala &amp; kasual chic ala Erika dari Shopee, Amazon &amp; AliExpress
+            {isEn
+              ? 'Curated modest elegance by Lala & casual chic by Erika from Amazon, AliExpress & Shopee'
+              : 'Rekomendasi busana elegan ala Lala & kasual chic ala Erika dari Shopee, Amazon & AliExpress'}
           </p>
         </div>
 
@@ -275,7 +311,7 @@ export function CatalogSection({
                     : 'text-[#4d5541] hover:text-[#24291e]'
                 }`}
               >
-                Semua Gaya
+                {isEn ? 'All Styles' : 'Semua Gaya'}
               </button>
               <button
                 type="button"
@@ -384,7 +420,7 @@ export function CatalogSection({
 
               <div className="px-1.5 sm:px-2 pt-0.5 pb-2 mb-1 border-b border-[#f0eae0] flex items-center justify-between">
                 <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.16em] uppercase text-[#616e49]">
-                  Kategori
+                  {isEn ? 'Categories' : 'Kategori'}
                 </span>
                 <span className="hidden sm:inline text-[10px] text-[#8a927d] font-medium">
                   {allCatalogProducts.length}
@@ -409,7 +445,7 @@ export function CatalogSection({
                         }`}
                       >
                         <span className="text-[11px] sm:text-xs leading-tight truncate">
-                          {cat.label}
+                          {cat.displayLabel}
                         </span>
                         <span className="flex items-center gap-1 shrink-0">
                           <span
@@ -443,7 +479,9 @@ export function CatalogSection({
                                 : 'text-[#5b6450] hover:bg-[#f7f3ec] hover:text-[#24291e]'
                             }`}
                           >
-                            <span className="leading-snug">Semua {cat.label}</span>
+                            <span className="leading-snug">
+                              {isEn ? `All ${cat.displayLabel}` : `Semua ${cat.displayLabel}`}
+                            </span>
                             <span className="hidden sm:inline text-[9px] text-[#7c856f]">
                               {cat.count}
                             </span>
@@ -467,7 +505,7 @@ export function CatalogSection({
                                       : 'text-[#5b6450] hover:bg-[#f7f3ec] hover:text-[#24291e]'
                                   }`}
                                 >
-                                  <span className="leading-snug">{sub.label}</span>
+                                  <span className="leading-snug">{sub.displayLabel}</span>
                                   <span className="flex items-center gap-1 shrink-0">
                                     <span className="hidden sm:inline text-[9px] text-[#7c856f]">
                                       {sub.count}
@@ -498,7 +536,7 @@ export function CatalogSection({
                                               : 'text-[#66705b] hover:bg-[#f7f3ec] hover:text-[#24291e]'
                                           }`}
                                         >
-                                          <span className="leading-snug">{child.label}</span>
+                                          <span className="leading-snug">{child.displayLabel}</span>
                                           <span className="hidden sm:inline text-[9px] text-[#8a927d]">
                                             {child.count}
                                           </span>
@@ -540,7 +578,9 @@ export function CatalogSection({
                     ) : null}
                   </span>
                   <span className="text-[#c8c0b2]">•</span>
-                  <span className="text-[#68715d]">{products.length} produk</span>
+                  <span className="text-[#68715d]">
+                    {products.length} {isEn ? (products.length === 1 ? 'item' : 'items') : 'produk'}
+                  </span>
                 </div>
 
                 {(activePlatform !== 'all' || activeCategory !== 'all' || activeSubCategory !== 'all') && (
@@ -560,9 +600,11 @@ export function CatalogSection({
                     <RotateCcw className="w-2.5 h-2.5" />
                     <span>
                       {activeSubCategory !== 'all'
-                        ? `Semua ${activeCategoryLabel}`
+                        ? `${isEn ? 'All' : 'Semua'} ${activeCategoryLabel}`
                         : activeCategory !== 'all'
-                        ? `Semua ${activePlatform !== 'all' ? activeStoreOption.label : ''}`.trim()
+                        ? `${isEn ? 'All' : 'Semua'} ${activePlatform !== 'all' ? activeStoreOption.label : ''}`.trim()
+                        : isEn
+                        ? 'All Stores'
                         : 'Semua Toko'}
                     </span>
                   </button>
@@ -577,12 +619,20 @@ export function CatalogSection({
                   </div>
                   <p className="text-lg font-serif-luxury font-medium text-[#24281e]">
                     {activePlatform !== 'all'
-                      ? `Belum Ada Produk ${activeStoreOption.label} di Kategori Ini`
+                      ? isEn
+                        ? `No ${activeStoreOption.label} Items in This Category Yet`
+                        : `Belum Ada Produk ${activeStoreOption.label} di Kategori Ini`
+                      : isEn
+                      ? 'No Matching Items Found'
                       : 'Belum Ada Produk yang Cocok'}
                   </p>
                   <p className="text-xs text-[#717a66] leading-relaxed">
                     {activePlatform !== 'all'
-                      ? `Koleksi ${activeStoreOption.label} untuk kategori ini sedang kami kurasi. No items in this category for ${activeStoreOption.label} yet — browse all ${activeStoreOption.label} picks or switch store.`
+                      ? isEn
+                        ? `We are currently curating ${activeStoreOption.label} picks for this category. Browse all ${activeStoreOption.label} items or switch store.`
+                        : `Koleksi ${activeStoreOption.label} untuk kategori ini sedang kami kurasi. Kamu bisa lihat semua koleksi ${activeStoreOption.label} atau ganti toko.`
+                      : isEn
+                      ? 'Please choose another category or subcategory on the left, or view all collections.'
                       : 'Silakan pilih kategori atau sub-kategori lainnya di samping, atau tampilkan semua koleksi.'}
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
@@ -592,7 +642,9 @@ export function CatalogSection({
                         onClick={() => onSelectCategory('all')}
                         className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#4a5438] hover:bg-[#3b442b] text-white text-xs font-medium tracking-wider uppercase transition-all cursor-pointer shadow-2xs"
                       >
-                        <span>Lihat Semua {activeStoreOption.label}</span>
+                        <span>
+                          {isEn ? `View All ${activeStoreOption.label}` : `Lihat Semua ${activeStoreOption.label}`}
+                        </span>
                       </button>
                     )}
                     <button
@@ -603,7 +655,7 @@ export function CatalogSection({
                       }}
                       className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#f4eee4] hover:bg-[#e8dfcf] text-[#2c3420] text-xs font-medium tracking-wider uppercase transition-all cursor-pointer"
                     >
-                      <span>Semua Toko / All Stores</span>
+                      <span>{isEn ? 'All Stores' : 'Semua Toko'}</span>
                     </button>
                   </div>
                 </div>
@@ -667,7 +719,7 @@ export function CatalogSection({
                               className="px-4 py-2.5 rounded-full bg-white hover:bg-[#f6f2eb] text-[#2c3420] text-xs font-medium tracking-wider uppercase flex items-center gap-1.5 border border-white/80 transition-all cursor-pointer shadow-md"
                             >
                               <Eye className="w-3.5 h-3.5 text-[#4a5438]" />
-                              <span>Lihat Detail</span>
+                              <span>{isEn ? 'View Details' : 'Lihat Detail'}</span>
                             </button>
 
                             <button
@@ -680,14 +732,14 @@ export function CatalogSection({
                                   ? 'bg-[#8c4b57] text-white'
                                   : 'bg-white text-[#4d5541] hover:text-[#8c4b57]'
                               }`}
-                              title="Simpan ke Wishlist"
+                              title={isEn ? 'Save to Wishlist' : 'Simpan ke Wishlist'}
                             >
                               <Heart className="w-4 h-4 fill-current" />
                             </button>
                           </div>
 
-                          {/* Integrated Pinterest Full Look Pill */}
-                          {(product.pinterestPinId || product.fullLookImage) && (
+                          {/* Full Look Pill: Pinterest Pin vs Exclusive In-Shop Full Look */}
+                          {product.pinterestPinId ? (
                             <button
                               type="button"
                               onClick={(e) => {
@@ -695,12 +747,33 @@ export function CatalogSection({
                                 onOpenDetail(product, 'look');
                               }}
                               className="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 hover:bg-white text-[#24291e] border border-[#e5dcce] shadow-sm text-[10px] font-semibold tracking-wide transition-all cursor-pointer"
-                              title="Lihat inspirasi Full Look dari Pin @asclala di dalam web"
+                              title={
+                                isEn
+                                  ? 'View Full Look inspiration from @asclala inside the shop'
+                                  : 'Lihat inspirasi Full Look dari Pin @asclala di dalam web'
+                              }
                             >
                               <PinterestLogoIcon className="w-3.5 h-3.5 text-[#E60023] shrink-0" />
                               <span>Full Look • @asclala</span>
                             </button>
-                          )}
+                          ) : product.fullLookImage ? (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onOpenDetail(product, 'look');
+                              }}
+                              className="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#24291e]/90 hover:bg-[#24291e] text-white border border-white/25 backdrop-blur-xs shadow-sm text-[10px] font-semibold tracking-wide transition-all cursor-pointer"
+                              title={
+                                isEn
+                                  ? 'View Exclusive Full Look inside ASC Shop'
+                                  : 'Lihat inspirasi Full Look Eksklusif di dalam toko'
+                              }
+                            >
+                              <Sparkles className="w-3 h-3 text-[#d9e5c5] shrink-0" />
+                              <span>{isEn ? 'Full Look • Exclusive' : 'Full Look • Eksklusif'}</span>
+                            </button>
+                          ) : null}
                         </div>
 
                         {/* Card Content */}
@@ -708,12 +781,12 @@ export function CatalogSection({
                           <div>
                             <div className="flex items-center justify-between gap-1 text-[10px] mb-1">
                               <span className="text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-[#616e49] font-bold">
-                                {product.categoryLabel}
+                                {translateProductCategoryLabel(product.categoryLabel, lang)}
                               </span>
                               <div className="flex items-center gap-1 flex-wrap justify-end">
                                 {product.sizes && (
                                   <span className="text-[9px] font-medium text-[#4a5438] bg-[#f0f4ea] px-1.5 py-0.5 rounded border border-[#d6e0c7] truncate max-w-[115px]">
-                                    {product.sizes}
+                                    {localizeMetaText(product.sizes, lang)}
                                   </span>
                                 )}
                               </div>
@@ -758,7 +831,7 @@ export function CatalogSection({
                                 ))}
                               </div>
                               <span className="text-[10px] sm:text-[11px] text-[#717a66]">
-                                Cek harga &amp; promo
+                                {isEn ? 'Check price & deals' : 'Cek harga & promo'}
                               </span>
                             </div>
 
@@ -783,11 +856,19 @@ export function CatalogSection({
                                 <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
                                 <span>
                                   {product.marketplaceName === 'Amazon'
-                                    ? 'Cek di Amazon'
+                                    ? isEn
+                                      ? 'Shop on Amazon'
+                                      : 'Cek di Amazon'
                                     : product.marketplaceName === 'AliExpress'
-                                    ? 'Cek di AliExpress'
+                                    ? isEn
+                                      ? 'Shop on AliExpress'
+                                      : 'Cek di AliExpress'
                                     : product.marketplaceName === 'Shopee'
-                                    ? 'Cek di Shopee'
+                                    ? isEn
+                                      ? 'Shop on Shopee'
+                                      : 'Cek di Shopee'
+                                    : isEn
+                                    ? 'View Store'
                                     : 'Cek di Toko'}
                                 </span>
                                 <ExternalLink className="w-3 h-3 shrink-0" />

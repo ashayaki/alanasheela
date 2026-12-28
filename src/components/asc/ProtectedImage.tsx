@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { ZoomIn, ZoomOut } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n';
 
 interface ProtectedImageProps {
   src: string;
@@ -28,8 +29,10 @@ export function ProtectedImage({
   return (
     <div
       className={`relative overflow-hidden img-protected ${className}`}
+      style={{ WebkitTouchCallout: 'none' }}
       onContextMenu={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
+      onCopy={(e) => e.preventDefault()}
       onClick={onClick}
     >
       <img
@@ -73,6 +76,7 @@ export function ZoomableProductImage({
   imgClassName = 'w-full h-full object-contain object-center',
 }: ZoomableProductImageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const { isEn } = useLanguage();
   const [isHoverZoom, setIsHoverZoom] = useState(false);
   const [isLockedZoom, setIsLockedZoom] = useState(false);
   const [origin, setOrigin] = useState({ x: 50, y: 50 });
@@ -121,8 +125,10 @@ export function ZoomableProductImage({
       className={`relative overflow-hidden img-protected ${
         isLockedZoom ? 'cursor-zoom-out touch-none' : 'cursor-zoom-in'
       } ${className}`}
+      style={{ WebkitTouchCallout: 'none' }}
       onContextMenu={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
+      onCopy={(e) => e.preventDefault()}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onTouchMove={handleTouchMove}
@@ -159,7 +165,15 @@ export function ZoomableProductImage({
         type="button"
         onClick={handleToggleLockZoom}
         className="absolute bottom-3.5 right-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#24291e]/80 hover:bg-[#24291e] text-white backdrop-blur-md text-[11px] font-medium tracking-wide shadow-md transition-all cursor-pointer"
-        aria-label={isLockedZoom ? 'Perkecil gambar' : 'Perbesar gambar'}
+        aria-label={
+          isLockedZoom
+            ? isEn
+              ? 'Zoom out image'
+              : 'Perkecil gambar'
+            : isEn
+            ? 'Zoom in image'
+            : 'Perbesar gambar'
+        }
       >
         {isLockedZoom ? (
           <>
@@ -169,7 +183,13 @@ export function ZoomableProductImage({
         ) : (
           <>
             <ZoomIn className="w-3.5 h-3.5" />
-            <span>{isZoomed ? 'Klik untuk Kunci Zoom' : 'Zoom Detail'}</span>
+            <span>
+              {isZoomed
+                ? isEn
+                  ? 'Click to Lock Zoom'
+                  : 'Klik untuk Kunci Zoom'
+                : 'Zoom Detail'}
+            </span>
           </>
         )}
       </button>

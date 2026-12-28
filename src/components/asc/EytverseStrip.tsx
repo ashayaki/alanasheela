@@ -3,11 +3,12 @@
 import React, { useEffect, useState } from 'react';
 import { Sparkles, ExternalLink, ArrowUpRight, BookOpen } from 'lucide-react';
 import type { EytversePost } from '@/app/api/eytverse-feed/route';
+import { useLanguage } from '@/lib/i18n';
 
-function formatIndoDate(iso: string): string {
+function formatPostDate(iso: string, isEn: boolean): string {
   if (!iso) return '';
   try {
-    return new Intl.DateTimeFormat('id-ID', {
+    return new Intl.DateTimeFormat(isEn ? 'en-US' : 'id-ID', {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -18,6 +19,7 @@ function formatIndoDate(iso: string): string {
 }
 
 export function EytverseStrip() {
+  const { isEn } = useLanguage();
   const [posts, setPosts] = useState<EytversePost[]>([]);
   const [loaded, setLoaded] = useState(false);
 
@@ -53,12 +55,21 @@ export function EytverseStrip() {
               <span>Sister Universe • ASC × EYTverse</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-serif-luxury font-medium text-[#24291e]">
-              Cerita &amp; Eksplorasi di{' '}
+              {isEn ? 'Stories & Explorations on ' : 'Cerita & Eksplorasi di '}
               <span className="italic font-normal text-[#4a5438]">EYTverse</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#5f6655] max-w-2xl leading-relaxed">
-              Semesta kreatif <strong className="text-[#24291e]">Erika Yumna Tiffany</strong> (adik Lala) — menyatukan eksplorasi AI, eksperimen visual, musik, dan gaya kasual modern di{' '}
-              <span className="font-medium text-[#3b442b]">eytverse.site</span>.
+              {isEn ? (
+                <>
+                  Creative universe of <strong className="text-[#24291e]">Erika Yumna Tiffany</strong> (Lala&apos;s sister) — bringing together AI explorations, visual experiments, music, and modern casual style at{' '}
+                  <span className="font-medium text-[#3b442b]">eytverse.site</span>.
+                </>
+              ) : (
+                <>
+                  Semesta kreatif <strong className="text-[#24291e]">Erika Yumna Tiffany</strong> (adik Lala) — menyatukan eksplorasi AI, eksperimen visual, musik, dan gaya kasual modern di{' '}
+                  <span className="font-medium text-[#3b442b]">eytverse.site</span>.
+                </>
+              )}
             </p>
           </div>
 
@@ -68,7 +79,7 @@ export function EytverseStrip() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 self-start md:self-auto px-5 py-2.5 rounded-full bg-white hover:bg-[#4a5438] text-[#2c3420] hover:text-white border border-[#d9cfbf] hover:border-[#4a5438] text-xs font-semibold tracking-wider uppercase transition-all shadow-2xs shrink-0"
           >
-            <span>Kunjungi EYTverse</span>
+            <span>{isEn ? 'Visit EYTverse' : 'Kunjungi EYTverse'}</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -109,7 +120,7 @@ export function EytverseStrip() {
                   <div className="space-y-1.5">
                     {post.published && (
                       <p className="text-[10px] font-medium tracking-wider uppercase text-[#7a836d]">
-                        {formatIndoDate(post.published)} • EYTverse
+                        {formatPostDate(post.published, isEn)} • EYTverse
                       </p>
                     )}
                     <h3 className="font-serif-luxury text-base font-medium text-[#24291e] group-hover:text-[#4a5438] transition-colors line-clamp-2 leading-snug">

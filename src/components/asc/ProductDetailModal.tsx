@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, Heart, Star, ShoppingBag, ExternalLink, Info, Image as ImageIcon, Sparkles } from 'lucide-react';
+import { X, Heart, Star, ShoppingBag, ExternalLink, Info, Image as ImageIcon, Sparkles, Lock } from 'lucide-react';
 import { ASCProduct, getProductMuse } from '@/data/asc-products';
 import { ZoomableProductImage } from '@/components/asc/ProtectedImage';
 import { trackAffiliateClick } from '@/lib/analytics';
+import { useLanguage, translateProductCategoryLabel, localizeMetaText } from '@/lib/i18n';
 
 interface ProductDetailModalProps {
   product: ASCProduct | null;
@@ -29,7 +30,9 @@ export function ProductDetailModal({
   isWishlisted,
   onToggleWishlist,
 }: ProductDetailModalProps) {
+  const { lang, isEn } = useLanguage();
   const hasFullLook = Boolean(product?.pinterestPinId || product?.fullLookImage);
+  const isExclusiveFullLook = Boolean(!product?.pinterestPinId && product?.fullLookImage);
   const [viewMode, setViewMode] = useState<'product' | 'look'>(initialView);
 
   useEffect(() => {
@@ -59,9 +62,13 @@ export function ProductDetailModal({
 
         <div className="grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto">
           
-          {/* Left Column: Full 9:16 Product Visual & Integrated Pinterest Full Look (@asclala) */}
-          <div className="md:col-span-6 relative bg-white md:border-r border-[#efe7db] flex flex-col justify-center">
-            {/* Top View Switcher when Full Look Pin is available */}
+          {/* Left Column: Full 9:16 Product Visual & Full Look (Exclusive Zoom-Only or Pinterest Pin) */}
+          <div
+            className="md:col-span-6 relative bg-white md:border-r border-[#efe7db] flex flex-col justify-center img-protected"
+            onContextMenu={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
+          >
+            {/* Top View Switcher when Full Look is available */}
             {hasFullLook && (
               <div className="p-3 bg-[#f4eee4] border-b border-[#e5dcce] flex items-center gap-1.5 z-20">
                 <button
@@ -74,7 +81,7 @@ export function ProductDetailModal({
                   }`}
                 >
                   <ImageIcon className="w-3.5 h-3.5" />
-                  <span>Foto Produk</span>
+                  <span>{isEn ? 'Product Photo' : 'Foto Produk'}</span>
                 </button>
                 <button
                   type="button"
@@ -85,34 +92,73 @@ export function ProductDetailModal({
                       : 'bg-white text-[#4d5541] hover:text-[#24291e] border border-[#ded5c6]'
                   }`}
                 >
-                  <PinterestLogoIcon
-                    className={`w-3.5 h-3.5 ${viewMode === 'look' ? 'text-[#ff4d67]' : 'text-[#E60023]'}`}
-                  />
-                  <span>Full Look @asclala</span>
+                  {isExclusiveFullLook ? (
+                    <>
+                      <Sparkles
+                        className={`w-3.5 h-3.5 ${viewMode === 'look' ? 'text-[#d9e5c5]' : 'text-[#4a5438]'}`}
+                      />
+                      <span>{isEn ? 'Exclusive Full Look' : 'Full Look Eksklusif'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <PinterestLogoIcon
+                        className={`w-3.5 h-3.5 ${viewMode === 'look' ? 'text-[#ff4d67]' : 'text-[#E60023]'}`}
+                      />
+                      <span>Full Look @asclala</span>
+                    </>
+                  )}
                 </button>
               </div>
             )}
 
             {/* Main Visual Area */}
             {viewMode === 'look' && hasFullLook ? (
-              <div className="flex-1 flex flex-col bg-[#faf7f2] select-none">
-                {/* Non-link Pinterest Branding Header */}
-                <div className="px-4 py-2.5 bg-white border-b border-[#ebe3d6] flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <PinterestLogoIcon className="w-4 h-4 text-[#E60023]" />
-                    <div className="leading-tight">
-                      <p className="text-xs font-bold text-[#24291e]">@asclala</p>
-                      <p className="text-[10px] text-[#717a66]">Pinterest Full Look</p>
+              <div
+                className="flex-1 flex flex-col bg-[#faf7f2] select-none img-protected"
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
+              >
+                {/* Header: Exclusive ASC Shop Full Look vs Pinterest Embed */}
+                {isExclusiveFullLook ? (
+                  <div className="px-4 py-2.5 bg-white border-b border-[#ebe3d6] flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-[#4a5438]" />
+                      <div className="leading-tight">
+                        <p className="text-xs font-bold text-[#24291e]">
+                          {getProductMuse(product) === 'erika'
+                            ? 'Erika Full Look'
+                            : getProductMuse(product) === 'lala'
+                            ? 'Lala Full Look'
+                            : 'ASC Full Look'}
+                        </p>
+                        <p className="text-[10px] text-[#717a66]">
+                          {isEn ? 'Exclusive to ASC Shop • Zoom Detail' : 'Eksklusif ASC Shop • Zoom Detail'}
+                        </p>
+                      </div>
                     </div>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#f0f4ea] text-[#4a5438] border border-[#d6e0c7]">
+                      <Lock className="w-2.5 h-2.5" />
+                      <span>{isEn ? 'Exclusive' : 'Eksklusif'}</span>
+                    </span>
                   </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#f4eee4] text-[#4a5438] border border-[#e5dcce]">
-                    Look Preview
-                  </span>
-                </div>
+                ) : (
+                  <div className="px-4 py-2.5 bg-white border-b border-[#ebe3d6] flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <PinterestLogoIcon className="w-4 h-4 text-[#E60023]" />
+                      <div className="leading-tight">
+                        <p className="text-xs font-bold text-[#24291e]">@asclala</p>
+                        <p className="text-[10px] text-[#717a66]">Pinterest Full Look</p>
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#f4eee4] text-[#4a5438] border border-[#e5dcce]">
+                      Look Preview
+                    </span>
+                  </div>
+                )}
 
-                {/* Embedded Pin Container — Double-locked against outbound navigation */}
-                <div className="relative flex-1 flex items-start justify-center overflow-y-auto p-3 max-h-[600px]">
-                  {product.pinterestPinId ? (
+                {/* Visual Container — Protected Zoom-Only for Exclusive Full Look, Shielded Embed for Pinterest */}
+                {product.pinterestPinId ? (
+                  <div className="relative flex-1 flex items-start justify-center overflow-y-auto p-3 max-h-[600px]">
                     <div
                       className="relative w-full max-w-[345px]"
                       style={{ height: `${product.pinterestPinHeight ?? 532}px` }}
@@ -133,21 +179,35 @@ export function ProductDetailModal({
                         aria-hidden="true"
                       />
                     </div>
-                  ) : product.fullLookImage ? (
+                  </div>
+                ) : product.fullLookImage ? (
+                  <div className="relative flex-1 flex items-center justify-center bg-white">
                     <ZoomableProductImage
+                      key={`${product.id}-look`}
                       src={product.fullLookImage}
-                      alt={`Full Look @asclala - ${product.name}`}
-                      className="w-full aspect-[9/16] max-h-[600px] mx-auto bg-white rounded-2xl border border-[#e5dcce] shadow-xs"
+                      alt={`Full Look Eksklusif - ${product.name}`}
+                      className="w-full aspect-[9/16] max-h-[74vh] mx-auto bg-white"
                     />
-                  ) : null}
-                </div>
+                  </div>
+                ) : null}
 
-                {/* Non-link Footer Credit */}
-                <div className="px-4 py-2 bg-white border-t border-[#ebe3d6] flex items-center justify-center gap-1.5 text-[10px] text-[#69725f]">
-                  <PinterestLogoIcon className="w-3 h-3 text-[#E60023]" />
-                  <span>Inspirasi Full Look dari Pin Pinterest</span>
-                  <strong className="text-[#24291e]">@asclala</strong>
-                </div>
+                {/* Footer Credit */}
+                {isExclusiveFullLook ? (
+                  <div className="px-4 py-2 bg-white border-t border-[#ebe3d6] flex items-center justify-center gap-1.5 text-[10px] text-[#69725f]">
+                    <Lock className="w-3 h-3 text-[#4a5438]" />
+                    <span>{isEn ? 'Exclusive Full Look' : 'Full Look Eksklusif'}</span>
+                    <strong className="text-[#24291e]">alanasheela.shop</strong>
+                    <span>• {isEn ? 'Preview & Zoom Only' : 'Pratinjau & Zoom Only'}</span>
+                  </div>
+                ) : (
+                  <div className="px-4 py-2 bg-white border-t border-[#ebe3d6] flex items-center justify-center gap-1.5 text-[10px] text-[#69725f]">
+                    <PinterestLogoIcon className="w-3 h-3 text-[#E60023]" />
+                    <span>
+                      {isEn ? 'Full Look inspiration from Pinterest Pin' : 'Inspirasi Full Look dari Pin Pinterest'}
+                    </span>
+                    <strong className="text-[#24291e]">@asclala</strong>
+                  </div>
+                )}
               </div>
             ) : (
               <ZoomableProductImage
@@ -167,7 +227,7 @@ export function ProductDetailModal({
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold tracking-[0.2em] text-[#55623f] uppercase">
-                  {product.categoryLabel}
+                  {translateProductCategoryLabel(product.categoryLabel, lang)}
                 </span>
                 <span className="flex items-center gap-1 text-[#4a5438] font-bold text-xs bg-[#eef3e8] px-2.5 py-1 rounded-full">
                   <Star className="w-3.5 h-3.5 fill-[#4a5438]" />
@@ -195,19 +255,27 @@ export function ProductDetailModal({
                     }`}
                   >
                     {plat === 'shopee'
-                      ? 'Tersedia di Shopee'
+                      ? isEn
+                        ? 'Available on Shopee'
+                        : 'Tersedia di Shopee'
                       : plat === 'amazon'
-                      ? 'Tersedia di Amazon'
+                      ? isEn
+                        ? 'Available on Amazon'
+                        : 'Tersedia di Amazon'
                       : plat === 'aliexpress'
-                      ? 'Tersedia di AliExpress'
+                      ? isEn
+                        ? 'Available on AliExpress'
+                        : 'Tersedia di AliExpress'
+                      : isEn
+                      ? 'Available on TikTok Shop'
                       : 'Tersedia di TikTok Shop'}
                   </span>
                 ))}
                 {product.soldCount && (
                   <span className="text-xs text-[#717a66]">
                     {/(terjual|amazon|aliexpress|ulasan)/i.test(product.soldCount)
-                      ? product.soldCount
-                      : `${product.soldCount} terjual`}
+                      ? localizeMetaText(product.soldCount, lang)
+                      : `${product.soldCount} ${isEn ? 'sold' : 'terjual'}`}
                   </span>
                 )}
               </div>
@@ -219,12 +287,12 @@ export function ProductDetailModal({
                 {getProductMuse(product) === 'erika' ? (
                   <>
                     <Sparkles className="w-3.5 h-3.5 text-[#5c7862]" />
-                    <span>Catatan Gaya Erika:</span>
+                    <span>{isEn ? "Erika's Style Note:" : 'Catatan Gaya Erika:'}</span>
                   </>
                 ) : (
                   <>
                     <Star className="w-3.5 h-3.5 fill-[#4a5438]" />
-                    <span>Catatan Gaya Lala:</span>
+                    <span>{isEn ? "Lala's Style Note:" : 'Catatan Gaya Lala:'}</span>
                   </>
                 )}
               </div>
@@ -236,18 +304,24 @@ export function ProductDetailModal({
             {/* Product Specs */}
             <div className="space-y-2 text-xs text-[#4d5541]">
               <p>
-                <strong className="text-[#24291e] uppercase tracking-wider">Bahan:</strong>{' '}
-                {product.fabric}
+                <strong className="text-[#24291e] uppercase tracking-wider">
+                  {isEn ? 'Fabric:' : 'Bahan:'}
+                </strong>{' '}
+                {localizeMetaText(product.fabric, lang)}
               </p>
               <p>
-                <strong className="text-[#24291e] uppercase tracking-wider">Pilihan Warna:</strong>{' '}
-                {product.color}
+                <strong className="text-[#24291e] uppercase tracking-wider">
+                  {isEn ? 'Color Options:' : 'Pilihan Warna:'}
+                </strong>{' '}
+                {localizeMetaText(product.color, lang)}
               </p>
               {product.sizes && (
                 <p>
-                  <strong className="text-[#24291e] uppercase tracking-wider">Pilihan Ukuran:</strong>{' '}
+                  <strong className="text-[#24291e] uppercase tracking-wider">
+                    {isEn ? 'Size Options:' : 'Pilihan Ukuran:'}
+                  </strong>{' '}
                   <span className="font-semibold text-[#353e27] bg-[#f0f4ea] px-2.5 py-0.5 rounded-md border border-[#d6e0c7] ml-1">
-                    {product.sizes}
+                    {localizeMetaText(product.sizes, lang)}
                   </span>
                 </p>
               )}
@@ -260,7 +334,9 @@ export function ProductDetailModal({
             <div className="p-3 rounded-xl bg-[#f8f5ee] border border-[#e8dfd2] text-[11px] text-[#69725f] flex items-start gap-2">
               <Info className="w-3.5 h-3.5 text-[#55623f] shrink-0 mt-0.5" />
               <span>
-                Harga promo, voucher diskon toko, dan ketersediaan stok ukuran dapat dicek langsung di halaman produk marketplace tujuan.
+                {isEn
+                  ? 'Live prices, store promo vouchers, and size availability can be checked directly on the partner marketplace page.'
+                  : 'Harga promo, voucher diskon toko, dan ketersediaan stok ukuran dapat dicek langsung di halaman produk marketplace tujuan.'}
               </span>
             </div>
 
@@ -286,9 +362,19 @@ export function ProductDetailModal({
                   <ShoppingBag className="w-4 h-4" />
                   <span>
                     {product.marketplaceName === 'Amazon'
-                      ? 'Cek di Amazon'
+                      ? isEn
+                        ? 'Shop on Amazon'
+                        : 'Cek di Amazon'
                       : product.marketplaceName === 'AliExpress'
-                      ? 'Cek di AliExpress'
+                      ? isEn
+                        ? 'Shop on AliExpress'
+                        : 'Cek di AliExpress'
+                      : product.marketplaceName === 'Shopee'
+                      ? isEn
+                        ? 'Shop on Shopee'
+                        : 'Cek di Shopee'
+                      : isEn
+                      ? 'View Store'
                       : 'Cek di Toko'}
                   </span>
                   <ExternalLink className="w-3.5 h-3.5 ml-1" />
@@ -301,14 +387,16 @@ export function ProductDetailModal({
                       ? 'bg-[#8c4b57] border-[#8c4b57] text-white'
                       : 'bg-white border-[#ded5c6] text-[#4d5541] hover:text-[#8c4b57]'
                   }`}
-                  title="Simpan ke Wishlist"
+                  title={isEn ? 'Save to Wishlist' : 'Simpan ke Wishlist'}
                 >
                   <Heart className="w-4 h-4 fill-current" />
                 </button>
               </div>
 
               <p className="text-[10px] text-center text-[#747e68]">
-                Tautan resmi program affiliate toko partner • alanasheela.shop
+                {isEn
+                  ? 'Official partner affiliate link • alanasheela.shop'
+                  : 'Tautan resmi program affiliate toko partner • alanasheela.shop'}
               </p>
             </div>
 

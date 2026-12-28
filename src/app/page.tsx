@@ -20,6 +20,7 @@ import {
 } from '@/lib/analytics';
 
 export default function Page() {
+  const [activePlatform, setActivePlatform] = useState<'all' | 'shopee' | 'amazon' | 'aliexpress'>('all');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [activeSubCategory, setActiveSubCategory] = useState<string>('all');
   const [activeTab, setActiveTab] = useState<'catalog' | 'mix-match'>('catalog');
@@ -77,8 +78,15 @@ export default function Page() {
           setMixMatchMuse(museParam);
         }
       }
+      const storeParam = (params.get('store') || params.get('platform'))?.toLowerCase();
+      if (storeParam === 'shopee' || storeParam === 'amazon' || storeParam === 'aliexpress') {
+        setActivePlatform(storeParam);
+      }
       const catParam = params.get('category')?.toLowerCase();
-      if (catParam === 'gamis' || catParam === 'abaya') {
+      if (catParam === 'shopee' || catParam === 'amazon' || catParam === 'aliexpress') {
+        setActivePlatform(catParam);
+        setActiveCategory('all');
+      } else if (catParam === 'gamis' || catParam === 'abaya') {
         setActiveCategory('one-piece');
         setActiveSubCategory(catParam);
       } else if (catParam) {
@@ -96,7 +104,7 @@ export default function Page() {
           setDetailInitialView(viewParam);
           setSelectedProduct(found);
         }
-      } else if (tabParam === 'mix-match' || tabParam === 'mixmatch' || catParam || subParam) {
+      } else if (tabParam === 'mix-match' || tabParam === 'mixmatch' || storeParam || catParam || subParam) {
         setTimeout(() => {
           const el = document.getElementById('catalog-section');
           if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -166,7 +174,7 @@ export default function Page() {
     });
   };
 
-  // Products filtered only by Search (used for accurate sidebar counts across all 9 categories)
+  // Products filtered only by Search (used for accurate Store counts in sidebar)
   const searchFilteredProducts = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
     if (!q) return ASC_PRODUCTS;
@@ -180,12 +188,30 @@ export default function Page() {
     );
   }, [searchQuery]);
 
-  // Products filtered by Main Category + Search
-  const categoryFilteredProducts = useMemo(() => {
+  // Products filtered by active Online Store (Shopee / Amazon / AliExpress) + Search
+  const platformFilteredProducts = useMemo(() => {
+    if (activePlatform === 'all') return searchFilteredProducts;
     return searchFilteredProducts.filter((product) =>
+      product.platforms.includes(activePlatform)
+    );
+  }, [searchFilteredProducts, activePlatform]);
+
+  // Store counts for the sidebar Store switcher
+  const platformCounts = useMemo(() => {
+    return {
+      all: searchFilteredProducts.length,
+      shopee: searchFilteredProducts.filter((p) => p.platforms.includes('shopee')).length,
+      amazon: searchFilteredProducts.filter((p) => p.platforms.includes('amazon')).length,
+      aliexpress: searchFilteredProducts.filter((p) => p.platforms.includes('aliexpress')).length,
+    };
+  }, [searchFilteredProducts]);
+
+  // Products filtered by Store + Main Category + Search
+  const categoryFilteredProducts = useMemo(() => {
+    return platformFilteredProducts.filter((product) =>
       matchesMainCategory(product, activeCategory)
     );
-  }, [searchFilteredProducts, activeCategory]);
+  }, [platformFilteredProducts, activeCategory]);
 
   // Products further filtered by active Sub-Category (Dropdown di Menu Kedua)
   const filteredProducts = useMemo(() => {
@@ -194,8 +220,20 @@ export default function Page() {
     );
   }, [categoryFilteredProducts, activeCategory, activeSubCategory]);
 
+  const handleSelectPlatform = (platform: 'all' | 'shopee' | 'amazon' | 'aliexpress') => {
+    setActiveTab('catalog');
+    setActivePlatform(platform);
+    setActiveCategory('all');
+    setActiveSubCategory('all');
+    trackCategoryFilter(`store:${platform}`, 'all');
+  };
+
   const handleSelectMainCategory = (cat: string) => {
     setActiveTab('catalog');
+    if (cat === 'shopee' || cat === 'amazon' || cat === 'aliexpress') {
+      handleSelectPlatform(cat);
+      return;
+    }
     if (cat === 'gamis' || cat === 'abaya') {
       setActiveCategory('one-piece');
       setActiveSubCategory(cat);
@@ -251,7 +289,10 @@ export default function Page() {
       {/* 3. Katalog Belanja Terkurasi (Sticky Sidebar Menu Kedua) & Mix & Match Studio */}
       <CatalogSection
         products={filteredProducts}
-        allCatalogProducts={searchFilteredProducts}
+        allCatalogProducts={platformFilteredProducts}
+        activePlatform={activePlatform}
+        onSelectPlatform={handleSelectPlatform}
+        platformCounts={platformCounts}
         activeCategory={activeCategory}
         onSelectCategory={handleSelectMainCategory}
         activeSubCategory={activeSubCategory}

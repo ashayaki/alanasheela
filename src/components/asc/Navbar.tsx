@@ -26,7 +26,7 @@ export function Navbar({
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Navigation categories including Tas, Sepatu, Shopee, Amazon, and AliExpress
+  // Navigation categories (online store grouping moved to catalog sidebar)
   const menuItems = [
     { id: 'tops', label: 'Tops' },
     { id: 'bottoms', label: 'Bottoms' },
@@ -36,9 +36,6 @@ export function Navbar({
     { id: 'abaya', label: 'Abaya' },
     { id: 'hijab', label: 'Hijab' },
     { id: 'accessories', label: 'Aksesoris' },
-    { id: 'shopee', label: 'Shopee' },
-    { id: 'amazon', label: 'Amazon' },
-    { id: 'aliexpress', label: 'AliExpress' },
   ];
 
   const handleNavClick = (categoryId: string) => {

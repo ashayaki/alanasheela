@@ -10,6 +10,7 @@ import {
   Sparkles,
   ChevronDown,
   RotateCcw,
+  Store,
 } from 'lucide-react';
 import { ASCProduct, getProductMuse } from '@/data/asc-products';
 import {
@@ -22,9 +23,14 @@ import {
 import { MixMatchSection } from '@/components/asc/MixMatchSection';
 import { trackAffiliateClick } from '@/lib/analytics';
 
+export type PlatformFilterId = 'all' | 'shopee' | 'amazon' | 'aliexpress';
+
 interface CatalogSectionProps {
   products: ASCProduct[];
   allCatalogProducts: ASCProduct[];
+  activePlatform?: PlatformFilterId;
+  onSelectPlatform?: (platform: PlatformFilterId) => void;
+  platformCounts?: Record<PlatformFilterId, number>;
   activeCategory: string;
   onSelectCategory: (cat: string) => void;
   activeSubCategory: string;
@@ -49,6 +55,9 @@ function PinterestLogoIcon({ className = 'w-3.5 h-3.5' }: { className?: string }
 export function CatalogSection({
   products,
   allCatalogProducts,
+  activePlatform = 'all',
+  onSelectPlatform,
+  platformCounts,
   activeCategory,
   onSelectCategory,
   activeSubCategory,
@@ -61,6 +70,54 @@ export function CatalogSection({
   wishlist,
   onToggleWishlist,
 }: CatalogSectionProps) {
+  const storeOptions: {
+    id: PlatformFilterId;
+    label: string;
+    shortLabel: string;
+    region: string;
+    dotClass: string;
+    activeClass: string;
+    badgeClass: string;
+  }[] = [
+    {
+      id: 'all',
+      label: 'Semua Toko',
+      shortLabel: 'Semua',
+      region: 'All',
+      dotClass: 'bg-[#4a5438]',
+      activeClass: 'bg-[#4a5438] text-white font-semibold shadow-2xs',
+      badgeClass: 'bg-[#eef3e6] text-[#2c3420] border-[#cdd8be]',
+    },
+    {
+      id: 'shopee',
+      label: 'Shopee',
+      shortLabel: 'Shopee',
+      region: 'ID',
+      dotClass: 'bg-[#ee4d2d]',
+      activeClass: 'bg-[#d94826] text-white font-semibold shadow-2xs',
+      badgeClass: 'bg-[#fff5f2] text-[#d94826] border-[#fcd8cf]',
+    },
+    {
+      id: 'amazon',
+      label: 'Amazon',
+      shortLabel: 'Amazon',
+      region: 'US/Global',
+      dotClass: 'bg-[#f59e0b]',
+      activeClass: 'bg-[#232f3e] text-white font-semibold shadow-2xs',
+      badgeClass: 'bg-[#fff8eb] text-[#b45309] border-[#f4d7a1]',
+    },
+    {
+      id: 'aliexpress',
+      label: 'AliExpress',
+      shortLabel: 'AliExpress',
+      region: 'Global',
+      dotClass: 'bg-[#e62e04]',
+      activeClass: 'bg-[#c92a1d] text-white font-semibold shadow-2xs',
+      badgeClass: 'bg-[#fff3f0] text-[#c92a1d] border-[#f9c9bf]',
+    },
+  ];
+
+  const activeStoreOption = storeOptions.find((s) => s.id === activePlatform) || storeOptions[0];
   // Single open accordion dropdown in the sticky sidebar (auto-closes previous when switching category)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   // Single open nested silhouette group inside a category (e.g. Rok vs Celana inside Bottoms)
@@ -249,12 +306,83 @@ export function CatalogSection({
           />
         ) : (
           <div id="catalog-grid-top" className="flex items-start gap-2.5 sm:gap-5 lg:gap-6">
-            {/* MENU KEDUA: Sticky Sidebar Kiri (9 Kategori + Accordion Dropdown Otomatis Buka/Tutup) */}
+            {/* MENU KEDUA: Sticky Sidebar Kiri (Pengelompokan Toko Online + 8 Kategori Accordion) */}
             <aside
-              aria-label="Navigasi Kategori & Sub-Kategori"
-              className="sticky top-[88px] self-start w-[106px] sm:w-[156px] md:w-[212px] lg:w-[228px] shrink-0 max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-white/95 backdrop-blur-xs border border-[#e7dfd3] rounded-2xl p-1.5 sm:p-2.5 shadow-2xs"
+              aria-label="Navigasi Toko Online, Kategori & Sub-Kategori"
+              className="sticky top-[88px] self-start w-[108px] sm:w-[164px] md:w-[218px] lg:w-[234px] shrink-0 max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-white/95 backdrop-blur-xs border border-[#e7dfd3] rounded-2xl p-1.5 sm:p-2.5 shadow-2xs"
             >
-              <div className="px-2 pt-1 pb-2 mb-1 border-b border-[#f0eae0] flex items-center justify-between">
+              {/* Pengelompokan Toko Online (Shopee / Amazon / AliExpress) */}
+              {onSelectPlatform && (
+                <div className="pb-2.5 mb-2.5 border-b border-[#ebe3d6]">
+                  <div className="px-1.5 sm:px-2 pt-0.5 pb-1.5 mb-1 flex items-center justify-between gap-1">
+                    <span className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase text-[#616e49]">
+                      <Store className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
+                      <span className="hidden sm:inline">Toko / Store</span>
+                      <span className="sm:hidden">Store</span>
+                    </span>
+                  </div>
+                  <div className="space-y-1">
+                    {storeOptions.map((store) => {
+                      const isStoreActive = activePlatform === store.id;
+                      const count = platformCounts?.[store.id];
+                      return (
+                        <button
+                          key={store.id}
+                          type="button"
+                          onClick={() => {
+                            onSelectPlatform(store.id);
+                            setOpenDropdown(null);
+                            scrollCatalogIntoViewIfScrolledPast();
+                          }}
+                          className={`w-full flex items-center justify-between gap-1 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-left transition-all cursor-pointer ${
+                            isStoreActive
+                              ? store.activeClass
+                              : 'text-[#3f4734] bg-[#faf7f2] hover:bg-[#f2ece1] font-medium border border-[#eee6d9]'
+                          }`}
+                        >
+                          <span className="flex items-center gap-1.5 min-w-0">
+                            <span
+                              className={`w-2 h-2 rounded-full shrink-0 ${
+                                isStoreActive ? 'bg-white' : store.dotClass
+                              }`}
+                            />
+                            <span className="text-[10.5px] sm:text-xs leading-tight truncate">
+                              <span className="sm:hidden">{store.shortLabel}</span>
+                              <span className="hidden sm:inline">{store.label}</span>
+                            </span>
+                          </span>
+                          <span className="flex items-center gap-1 shrink-0">
+                            {store.id !== 'all' && (
+                              <span
+                                className={`hidden lg:inline text-[9px] px-1.5 py-0.5 rounded-full font-semibold ${
+                                  isStoreActive
+                                    ? 'bg-white/20 text-white'
+                                    : 'bg-white text-[#6d7660] border border-[#e6dfd2]'
+                                }`}
+                              >
+                                {store.region}
+                              </span>
+                            )}
+                            {typeof count === 'number' && (
+                              <span
+                                className={`hidden md:inline text-[10px] px-1.5 py-0.2 rounded-full ${
+                                  isStoreActive
+                                    ? 'bg-white/20 text-white'
+                                    : 'bg-white text-[#6d7660]'
+                                }`}
+                              >
+                                {count}
+                              </span>
+                            )}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <div className="px-1.5 sm:px-2 pt-0.5 pb-2 mb-1 border-b border-[#f0eae0] flex items-center justify-between">
                 <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.16em] uppercase text-[#616e49]">
                   Kategori
                 </span>
@@ -394,7 +522,17 @@ export function CatalogSection({
             <div className="flex-1 min-w-0">
               {/* Active Filter Status Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4 px-3 py-2 rounded-xl bg-white/90 border border-[#ebe3d6]">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs">
+                  {activePlatform !== 'all' && (
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${activeStoreOption.badgeClass}`}
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full ${activeStoreOption.dotClass}`} />
+                      <span>
+                        {activeStoreOption.label} ({activeStoreOption.region})
+                      </span>
+                    </span>
+                  )}
                   <span className="font-semibold text-[#2c3420]">
                     {activeCategoryLabel}
                     {activeSubLabel ? (
@@ -405,20 +543,28 @@ export function CatalogSection({
                   <span className="text-[#68715d]">{products.length} produk</span>
                 </div>
 
-                {(activeCategory !== 'all' || activeSubCategory !== 'all') && (
+                {(activePlatform !== 'all' || activeCategory !== 'all' || activeSubCategory !== 'all') && (
                   <button
                     type="button"
                     onClick={() => {
                       if (activeSubCategory !== 'all') {
                         onSelectSubCategory('all');
-                      } else {
+                      } else if (activeCategory !== 'all') {
                         onSelectCategory('all');
+                      } else if (onSelectPlatform) {
+                        onSelectPlatform('all');
                       }
                     }}
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#f4eee4] hover:bg-[#e8dfcf] text-[10px] font-semibold uppercase tracking-wider text-[#3f4a2e] transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-2.5 h-2.5" />
-                    <span>{activeSubCategory !== 'all' ? `Semua ${activeCategoryLabel}` : 'Reset'}</span>
+                    <span>
+                      {activeSubCategory !== 'all'
+                        ? `Semua ${activeCategoryLabel}`
+                        : activeCategory !== 'all'
+                        ? `Semua ${activePlatform !== 'all' ? activeStoreOption.label : ''}`.trim()
+                        : 'Semua Toko'}
+                    </span>
                   </button>
                 )}
               </div>
@@ -430,18 +576,36 @@ export function CatalogSection({
                     <Sparkles className="w-5 h-5 text-[#6c7853]" />
                   </div>
                   <p className="text-lg font-serif-luxury font-medium text-[#24281e]">
-                    Belum Ada Produk yang Cocok
+                    {activePlatform !== 'all'
+                      ? `Belum Ada Produk ${activeStoreOption.label} di Kategori Ini`
+                      : 'Belum Ada Produk yang Cocok'}
                   </p>
                   <p className="text-xs text-[#717a66] leading-relaxed">
-                    Silakan pilih kategori atau sub-kategori lainnya di samping, atau tampilkan semua koleksi.
+                    {activePlatform !== 'all'
+                      ? `Koleksi ${activeStoreOption.label} untuk kategori ini sedang kami kurasi. No items in this category for ${activeStoreOption.label} yet — browse all ${activeStoreOption.label} picks or switch store.`
+                      : 'Silakan pilih kategori atau sub-kategori lainnya di samping, atau tampilkan semua koleksi.'}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => onSelectCategory('all')}
-                    className="mt-2 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#4a5438] hover:bg-[#3b442b] text-white text-xs font-medium tracking-wider uppercase transition-all cursor-pointer shadow-2xs"
-                  >
-                    <span>Tampilkan Semua Koleksi</span>
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                    {activePlatform !== 'all' && activeCategory !== 'all' && (
+                      <button
+                        type="button"
+                        onClick={() => onSelectCategory('all')}
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#4a5438] hover:bg-[#3b442b] text-white text-xs font-medium tracking-wider uppercase transition-all cursor-pointer shadow-2xs"
+                      >
+                        <span>Lihat Semua {activeStoreOption.label}</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (onSelectPlatform) onSelectPlatform('all');
+                        onSelectCategory('all');
+                      }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#f4eee4] hover:bg-[#e8dfcf] text-[#2c3420] text-xs font-medium tracking-wider uppercase transition-all cursor-pointer"
+                    >
+                      <span>Semua Toko / All Stores</span>
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
@@ -622,6 +786,8 @@ export function CatalogSection({
                                     ? 'Cek di Amazon'
                                     : product.marketplaceName === 'AliExpress'
                                     ? 'Cek di AliExpress'
+                                    : product.marketplaceName === 'Shopee'
+                                    ? 'Cek di Shopee'
                                     : 'Cek di Toko'}
                                 </span>
                                 <ExternalLink className="w-3 h-3 shrink-0" />

@@ -5838,6 +5838,30 @@ export const ASC_PRODUCTS: ASCProduct[] = [
     marketplaceName: 'Shopee',
     affiliateUrl: 'https://s.shopee.co.id/1LiQbcatP2',
   },
+  {
+    id: 'asc-tp-97',
+    name: 'Blouse Gingham Floral Kotak-Kotak Wanita Kerah & Manset Renda Eyelet Kancing Merah Ceri (Sampel Biru Krem) — Lala & Erika Look',
+    category: 'tops',
+    categoryLabel: 'Tops',
+    color: 'Gingham Biru Cerah & Krem Floral Mini dengan Kancing Merah Ceri & Renda Putih (Sampel warna — tersedia pilihan warna lain di Shopee)',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    soldCount: 'Cek ulasan di Shopee',
+    image: '/products/tops-both-blouse-gingham-floral-kerah-eyelet-kancing-merah-biru-krem.webp',
+    badge: 'Cherry Gingham',
+    isLalaPick: true,
+    muse: 'both',
+    description:
+      'Blouse wanita lengan panjang bergaya retro Korean cottagecore yang super ceria dan manis dalam motif kotak-kotak gingham biru-krem berpadu garis bunga mini vintage. Menonjolkan kerah bundar rempel dan manset ujung lengan berbahan renda katun bordir bolong (eyelet lace) warna putih bersih, serta 6 kancing bulat kecil warna merah ceri kontras di bagian depan yang memberi sentuhan playful chic. Foto menampilkan 1 sampel warna (Biru Krem)—pilihan warna lainnya tersedia di Shopee.',
+    fabric: 'Kain Katun Gingham Motif Halus Adem dengan Aksen Kerah & Manset Renda Eyelet (Detail bahan lengkap dapat dicek di Shopee)',
+    sizes: 'Cek pilihan ukuran di Shopee',
+    lalaNote:
+      'Kombinasi kotak-kotak gingham biru, bunga mini, kerah & manset renda eyelet putih, plus sentuhan kancing bulat merah ceri ini gemesnya juara banget! Bikin look kasual bareng celana jeans, rok putih, atau celana cream langsung segar dan ceria. Pilihan warna lain tersedia di Shopee ya.',
+    platforms: ['shopee'],
+    marketplaceName: 'Shopee',
+    affiliateUrl: 'https://s.shopee.co.id/gSkPNOTEh',
+  },
   // --- BOTTOMS (BAWAHAN) ---
   {
     id: 'asc-bt-06',

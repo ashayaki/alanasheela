@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useDeferredValue, useTransition } from 'react';
 import { Navbar } from '@/components/asc/Navbar';
 import { BannerCarousel } from '@/components/asc/BannerCarousel';
 import { CatalogSection } from '@/components/asc/CatalogSection';
@@ -19,6 +19,8 @@ import {
   trackTabSwitch,
 } from '@/lib/analytics';
 
+const PRODUCT_BY_ID = new Map(ASC_PRODUCTS.map((p) => [p.id, p]));
+
 export default function Page() {
   const [activePlatform, setActivePlatform] = useState<'all' | 'shopee' | 'amazon' | 'aliexpress'>('all');
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -26,6 +28,8 @@ export default function Page() {
   const [activeTab, setActiveTab] = useState<'catalog' | 'mix-match'>('catalog');
   const [mixMatchMuse, setMixMatchMuse] = useState<'all' | 'lala' | 'erika'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+  const [, startFilterTransition] = useTransition();
   const [selectedProduct, setSelectedProduct] = useState<ASCProduct | null>(null);
   const [detailInitialView, setDetailInitialView] = useState<'product' | 'look'>('product');
   const [wishlist, setWishlist] = useState<string[]>([]);
@@ -117,7 +121,7 @@ export default function Page() {
     };
   }, []);
 
-  const handleOpenDetail = (product: ASCProduct, view: 'product' | 'look' = 'product') => {
+  const handleOpenDetail = useCallback((product: ASCProduct, view: 'product' | 'look' = 'product') => {
     setDetailInitialView(view);
     setSelectedProduct(product);
     trackViewProduct(product, view);
@@ -131,9 +135,9 @@ export default function Page() {
       }
       window.history.replaceState({}, '', url.toString());
     } catch {}
-  };
+  }, []);
 
-  const handleCloseDetail = () => {
+  const handleCloseDetail = useCallback(() => {
     setSelectedProduct(null);
     try {
       const url = new URL(window.location.href);
@@ -143,25 +147,25 @@ export default function Page() {
         window.history.replaceState({}, '', url.pathname + (url.search ? url.search : ''));
       }
     } catch {}
-  };
+  }, []);
 
-  const handleToggleWishlist = (id: string) => {
-    const isRemoving = wishlist.includes(id);
-    const product = ASC_PRODUCTS.find((p) => p.id === id);
-    if (product) {
-      trackWishlistToggle(product, isRemoving ? 'remove' : 'add');
-    }
+  const handleToggleWishlist = useCallback((id: string) => {
+    const product = PRODUCT_BY_ID.get(id);
     setWishlist((prev) => {
-      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
+      const isRemoving = prev.includes(id);
+      if (product) {
+        trackWishlistToggle(product, isRemoving ? 'remove' : 'add');
+      }
+      const next = isRemoving ? prev.filter((item) => item !== id) : [...prev, id];
       try {
         localStorage.setItem('asc_wishlist', JSON.stringify(next));
       } catch (e) {}
       return next;
     });
-  };
+  }, []);
 
-  const handleRemoveWishlist = (id: string) => {
-    const product = ASC_PRODUCTS.find((p) => p.id === id);
+  const handleRemoveWishlist = useCallback((id: string) => {
+    const product = PRODUCT_BY_ID.get(id);
     if (product) {
       trackWishlistToggle(product, 'remove');
     }
@@ -172,11 +176,11 @@ export default function Page() {
       } catch (e) {}
       return next;
     });
-  };
+  }, []);
 
   // Products filtered only by Search (used for accurate Store counts in sidebar)
   const searchFilteredProducts = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
+    const q = deferredSearchQuery.toLowerCase().trim();
     if (!q) return ASC_PRODUCTS;
     return ASC_PRODUCTS.filter(
       (product) =>
@@ -186,7 +190,7 @@ export default function Page() {
         product.fabric.toLowerCase().includes(q) ||
         product.categoryLabel.toLowerCase().includes(q)
     );
-  }, [searchQuery]);
+  }, [deferredSearchQuery]);
 
   // Products filtered by active Online Store (Shopee / Amazon / AliExpress) + Search
   const platformFilteredProducts = useMemo(() => {
@@ -220,30 +224,37 @@ export default function Page() {
     );
   }, [categoryFilteredProducts, activeCategory, activeSubCategory]);
 
-  const handleSelectPlatform = (platform: 'all' | 'shopee' | 'amazon' | 'aliexpress') => {
-    setActiveTab('catalog');
-    setActivePlatform(platform);
-    setActiveCategory('all');
-    setActiveSubCategory('all');
+  const handleSelectPlatform = useCallback((platform: 'all' | 'shopee' | 'amazon' | 'aliexpress') => {
+    startFilterTransition(() => {
+      setActiveTab('catalog');
+      setActivePlatform(platform);
+      setActiveCategory('all');
+      setActiveSubCategory('all');
+    });
     trackCategoryFilter(`store:${platform}`, 'all');
-  };
+  }, []);
 
-  const handleSelectMainCategory = (cat: string) => {
-    setActiveTab('catalog');
+  const handleSelectMainCategory = useCallback((cat: string) => {
     if (cat === 'shopee' || cat === 'amazon' || cat === 'aliexpress') {
       handleSelectPlatform(cat);
       return;
     }
     if (cat === 'gamis' || cat === 'abaya') {
-      setActiveCategory('one-piece');
-      setActiveSubCategory(cat);
+      startFilterTransition(() => {
+        setActiveTab('catalog');
+        setActiveCategory('one-piece');
+        setActiveSubCategory(cat);
+      });
       trackCategoryFilter('one-piece', cat);
     } else {
-      setActiveCategory(cat);
-      setActiveSubCategory('all');
+      startFilterTransition(() => {
+        setActiveTab('catalog');
+        setActiveCategory(cat);
+        setActiveSubCategory('all');
+      });
       trackCategoryFilter(cat, 'all');
     }
-  };
+  }, [handleSelectPlatform]);
 
   // Keep top 11-item Navbar active state synced when browsing Gamis / Abaya inside One Piece / Set
   const navbarActiveCategory =
@@ -297,8 +308,10 @@ export default function Page() {
         onSelectCategory={handleSelectMainCategory}
         activeSubCategory={activeSubCategory}
         onSelectSubCategory={(sub) => {
-          setActiveTab('catalog');
-          setActiveSubCategory(sub);
+          startFilterTransition(() => {
+            setActiveTab('catalog');
+            setActiveSubCategory(sub);
+          });
           trackCategoryFilter(activeCategory, sub);
         }}
         activeTab={activeTab}

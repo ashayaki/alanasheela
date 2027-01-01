@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Heart,
   Eye,
@@ -51,6 +51,9 @@ interface CatalogSectionProps {
   onToggleWishlist: (productId: string) => void;
 }
 
+const INITIAL_BATCH_SIZE = 24;
+const LOAD_MORE_BATCH_SIZE = 24;
+
 function PinterestLogoIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
@@ -58,6 +61,252 @@ function PinterestLogoIcon({ className = 'w-3.5 h-3.5' }: { className?: string }
     </svg>
   );
 }
+
+interface CatalogProductCardProps {
+  product: ASCProduct;
+  isWishlisted: boolean;
+  lang: 'id' | 'en';
+  isEn: boolean;
+  onOpenDetail: (product: ASCProduct, view?: 'product' | 'look') => void;
+  onToggleWishlist: (productId: string) => void;
+}
+
+const CatalogProductCard = memo(function CatalogProductCard({
+  product,
+  isWishlisted,
+  lang,
+  isEn,
+  onOpenDetail,
+  onToggleWishlist,
+}: CatalogProductCardProps) {
+  const muse = getProductMuse(product);
+
+  return (
+    <div className="olive-cream-card rounded-2xl overflow-hidden flex flex-col group bg-white">
+      {/* Image Container with Badges — Full 9:16 Amazon-style Protected */}
+      <div
+        className="relative aspect-[9/16] w-full overflow-hidden bg-white border-b border-[#f0eae0] img-protected cursor-pointer"
+        onContextMenu={(e) => e.preventDefault()}
+        onDragStart={(e) => e.preventDefault()}
+        onClick={() => onOpenDetail(product, 'product')}
+      >
+        <img
+          src={product.image}
+          alt={product.name}
+          draggable={false}
+          decoding="async"
+          className="w-full h-full object-contain object-center pointer-events-none select-none transition-transform duration-700 group-hover:scale-105"
+          loading="lazy"
+        />
+
+        {/* Top Badges */}
+        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1 pointer-events-none">
+          {product.badge && (
+            <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase bg-white/95 backdrop-blur-md border border-[#cdd8be] text-[#3e4a2d] shadow-2xs truncate max-w-[52%]">
+              {product.badge}
+            </span>
+          )}
+          {muse === 'both' ? (
+            <span className="ml-auto px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase bg-gradient-to-r from-[#4a5438] to-[#5c7862] text-white flex items-center gap-1 shadow-2xs shrink-0">
+              <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+              Lala &amp; Erika
+            </span>
+          ) : muse === 'erika' ? (
+            <span className="ml-auto px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase bg-[#5c7862] text-white flex items-center gap-1 shadow-2xs shrink-0">
+              <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+              Erika Pick
+            </span>
+          ) : product.isLalaPick ? (
+            <span className="ml-auto px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase bg-[#4a5438] text-white flex items-center gap-1 shadow-2xs shrink-0">
+              <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-white" />
+              Lala Pick
+            </span>
+          ) : null}
+        </div>
+
+        {/* Quick Action Overlay on Hover (Desktop Only — mencegah kepencet Love tidak sengaja di HP) */}
+        <div className="hidden sm:flex pointer-events-none group-hover:pointer-events-auto absolute inset-0 bg-[#252b20]/30 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center gap-3 p-4">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenDetail(product, 'product');
+            }}
+            className="px-4 py-2.5 rounded-full bg-white hover:bg-[#f6f2eb] text-[#2c3420] text-xs font-medium tracking-wider uppercase flex items-center gap-1.5 border border-white/80 transition-all cursor-pointer shadow-md"
+          >
+            <Eye className="w-3.5 h-3.5 text-[#4a5438]" />
+            <span>{isEn ? 'View Details' : 'Lihat Detail'}</span>
+          </button>
+
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleWishlist(product.id);
+            }}
+            className={`p-2.5 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-md ${
+              isWishlisted
+                ? 'bg-[#8c4b57] text-white'
+                : 'bg-white text-[#4d5541] hover:text-[#8c4b57]'
+            }`}
+            title={isEn ? 'Save to Wishlist' : 'Simpan ke Wishlist'}
+          >
+            <Heart className="w-4 h-4 fill-current" />
+          </button>
+        </div>
+
+        {/* Full Look Pill: Pinterest Pin vs Exclusive In-Shop Full Look */}
+        {product.pinterestPinId ? (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenDetail(product, 'look');
+            }}
+            className="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 hover:bg-white text-[#24291e] border border-[#e5dcce] shadow-sm text-[10px] font-semibold tracking-wide transition-all cursor-pointer"
+            title={
+              isEn
+                ? 'View Full Look inspiration from @asclala inside the shop'
+                : 'Lihat inspirasi Full Look dari Pin @asclala di dalam web'
+            }
+          >
+            <PinterestLogoIcon className="w-3.5 h-3.5 text-[#E60023] shrink-0" />
+            <span>Full Look • @asclala</span>
+          </button>
+        ) : product.fullLookImage ? (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenDetail(product, 'look');
+            }}
+            className="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#24291e]/90 hover:bg-[#24291e] text-white border border-white/25 backdrop-blur-xs shadow-sm text-[10px] font-semibold tracking-wide transition-all cursor-pointer"
+            title={
+              isEn
+                ? 'View Exclusive Full Look inside ASC Shop'
+                : 'Lihat inspirasi Full Look Eksklusif di dalam toko'
+            }
+          >
+            <Sparkles className="w-3 h-3 text-[#d9e5c5] shrink-0" />
+            <span>{isEn ? 'Full Look • Exclusive' : 'Full Look • Eksklusif'}</span>
+          </button>
+        ) : null}
+      </div>
+
+      {/* Card Content */}
+      <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5 bg-white">
+        <div>
+          <div className="flex items-center justify-between gap-1 text-[10px] mb-1">
+            <span className="text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-[#616e49] font-bold">
+              {translateProductCategoryLabel(product.categoryLabel, lang)}
+            </span>
+            <div className="flex items-center gap-1 flex-wrap justify-end">
+              {product.sizes && (
+                <span className="text-[9px] font-medium text-[#4a5438] bg-[#f0f4ea] px-1.5 py-0.5 rounded border border-[#d6e0c7] truncate max-w-[115px]">
+                  {localizeMetaText(product.sizes, lang)}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <h3
+            onClick={() => onOpenDetail(product)}
+            className="font-serif-luxury text-sm sm:text-base text-[#24291e] font-medium hover:text-[#4a5438] transition-colors cursor-pointer mt-0.5 line-clamp-2 leading-snug"
+          >
+            {product.name}
+          </h3>
+          <p className="text-[11px] sm:text-xs text-[#636c58] line-clamp-2 mt-1 font-light leading-relaxed">
+            {product.description}
+          </p>
+        </div>
+
+        {/* Affiliate Store Link */}
+        <div className="pt-2 border-t border-[#ede5d8] space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center gap-1 flex-wrap">
+              {product.platforms?.map((plat) => (
+                <span
+                  key={plat}
+                  className={`text-[9px] sm:text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                    plat === 'shopee'
+                      ? 'bg-[#fff5f2] border-[#fcd8cf] text-[#e04523]'
+                      : plat === 'amazon'
+                      ? 'bg-[#fff8eb] border-[#f4d7a1] text-[#b45309]'
+                      : plat === 'aliexpress'
+                      ? 'bg-[#fff3f0] border-[#f9c9bf] text-[#d9381e]'
+                      : 'bg-[#f4f4f4] border-[#d8d8d8] text-[#1a1a1a]'
+                  }`}
+                >
+                  {plat === 'shopee'
+                    ? 'Shopee'
+                    : plat === 'amazon'
+                    ? 'Amazon'
+                    : plat === 'aliexpress'
+                    ? 'AliExpress'
+                    : 'TikTok Shop'}
+                </span>
+              ))}
+            </div>
+            <span className="text-[10px] sm:text-[11px] text-[#717a66]">
+              {isEn ? 'Check price & deals' : 'Cek harga & promo'}
+            </span>
+          </div>
+
+          {/* Direct Affiliate Shop Button (+ Tombol Love Jelas Khusus HP) */}
+          <div className="flex items-center gap-1.5">
+            <a
+              href={product.affiliateUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackAffiliateClick({
+                  id: product.id,
+                  name: product.name,
+                  category: product.categoryLabel,
+                  marketplace: product.marketplaceName,
+                  url: product.affiliateUrl,
+                  source: 'catalog_card',
+                })
+              }
+              className="flex-1 flex items-center justify-center gap-1.5 bg-[#4a5438] hover:bg-[#3b442b] text-white text-[11px] sm:text-xs font-medium tracking-wider uppercase py-2 sm:py-2.5 px-2.5 rounded-xl transition-all cursor-pointer shadow-2xs whitespace-nowrap"
+            >
+              <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+              <span>
+                {product.marketplaceName === 'Amazon'
+                  ? isEn
+                    ? 'Shop on Amazon'
+                    : 'Cek di Amazon'
+                  : product.marketplaceName === 'AliExpress'
+                  ? isEn
+                    ? 'Shop on AliExpress'
+                    : 'Cek di AliExpress'
+                  : product.marketplaceName === 'Shopee'
+                  ? isEn
+                    ? 'Shop on Shopee'
+                    : 'Cek di Shopee'
+                  : isEn
+                  ? 'View Store'
+                  : 'Cek di Toko'}
+              </span>
+              <ExternalLink className="w-3 h-3 shrink-0" />
+            </a>
+            <button
+              type="button"
+              onClick={() => onToggleWishlist(product.id)}
+              className={`sm:hidden shrink-0 p-2 rounded-xl border transition-all cursor-pointer ${
+                isWishlisted
+                  ? 'bg-[#8c4b57] border-[#8c4b57] text-white'
+                  : 'bg-white border-[#ded5c6] text-[#4d5541] active:text-[#8c4b57]'
+              }`}
+              aria-label={isWishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
+              title={isWishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
+            >
+              <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+});
 
 export function CatalogSection({
   products,
@@ -130,6 +379,51 @@ export function CatalogSection({
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   // Single open nested silhouette group inside a category (e.g. Rok vs Celana inside Bottoms)
   const [openSubGroup, setOpenSubGroup] = useState<string | null>(null);
+
+  // Progressive batch rendering (auto-resets synchronously to INITIAL_BATCH_SIZE whenever `products` changes)
+  const [batchState, setBatchState] = useState<{ list: ASCProduct[]; count: number }>({
+    list: products,
+    count: INITIAL_BATCH_SIZE,
+  });
+  const visibleCount = batchState.list === products ? batchState.count : INITIAL_BATCH_SIZE;
+  const visibleProducts = useMemo(
+    () => products.slice(0, visibleCount),
+    [products, visibleCount]
+  );
+  const hasMore = visibleCount < products.length;
+  const remainingCount = Math.max(0, products.length - visibleCount);
+  const wishlistSet = useMemo(() => new Set(wishlist), [wishlist]);
+
+  const loadMoreProducts = useCallback(() => {
+    setBatchState((prev) => {
+      const current = prev.list === products ? prev.count : INITIAL_BATCH_SIZE;
+      if (current >= products.length) return prev;
+      return {
+        list: products,
+        count: Math.min(current + LOAD_MORE_BATCH_SIZE, products.length),
+      };
+    });
+  }, [products]);
+
+  const loadMoreSentinelRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!hasMore) return;
+    const sentinel = loadMoreSentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          loadMoreProducts();
+        }
+      },
+      { rootMargin: '900px 0px' }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMore, visibleCount, loadMoreProducts]);
 
   useEffect(() => {
     if (getSubCategoriesFor(activeCategory).length > 0) {
@@ -660,239 +954,54 @@ export function CatalogSection({
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
-                  {products.map((product) => {
-                    const isWishlisted = wishlist.includes(product.id);
-
-                    return (
-                      <div
+                <>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+                    {visibleProducts.map((product) => (
+                      <CatalogProductCard
                         key={product.id}
-                        className="olive-cream-card rounded-2xl overflow-hidden flex flex-col group bg-white"
+                        product={product}
+                        isWishlisted={wishlistSet.has(product.id)}
+                        lang={lang}
+                        isEn={isEn}
+                        onOpenDetail={onOpenDetail}
+                        onToggleWishlist={onToggleWishlist}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Auto-load Sentinel + Subtle Batch Footer */}
+                  {hasMore ? (
+                    <div
+                      ref={loadMoreSentinelRef}
+                      className="mt-8 flex flex-col items-center justify-center gap-2.5 py-4"
+                    >
+                      <p className="text-[11px] sm:text-xs text-[#717a66]">
+                        {isEn
+                          ? `Showing ${visibleProducts.length} of ${products.length} items`
+                          : `Menampilkan ${visibleProducts.length} dari ${products.length} produk`}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={loadMoreProducts}
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white hover:bg-[#f4eee4] text-[#2c3420] border border-[#dcd3c4] text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer shadow-2xs"
                       >
-                        {/* Image Container with Badges — Full 9:16 Amazon-style Protected */}
-                        <div
-                          className="relative aspect-[9/16] w-full overflow-hidden bg-white border-b border-[#f0eae0] img-protected cursor-pointer"
-                          onContextMenu={(e) => e.preventDefault()}
-                          onDragStart={(e) => e.preventDefault()}
-                          onClick={() => onOpenDetail(product, 'product')}
-                        >
-                          <img
-                            src={product.image}
-                            alt={product.name}
-                            draggable={false}
-                            className="w-full h-full object-contain object-center pointer-events-none select-none transition-transform duration-700 group-hover:scale-105"
-                            loading="lazy"
-                          />
-
-                          {/* Top Badges */}
-                          <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1 pointer-events-none">
-                            {product.badge && (
-                              <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase bg-white/95 backdrop-blur-md border border-[#cdd8be] text-[#3e4a2d] shadow-2xs truncate max-w-[52%]">
-                                {product.badge}
-                              </span>
-                            )}
-                            {getProductMuse(product) === 'both' ? (
-                              <span className="ml-auto px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase bg-gradient-to-r from-[#4a5438] to-[#5c7862] text-white flex items-center gap-1 shadow-2xs shrink-0">
-                                <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                                Lala &amp; Erika
-                              </span>
-                            ) : getProductMuse(product) === 'erika' ? (
-                              <span className="ml-auto px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase bg-[#5c7862] text-white flex items-center gap-1 shadow-2xs shrink-0">
-                                <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                                Erika Pick
-                              </span>
-                            ) : product.isLalaPick ? (
-                              <span className="ml-auto px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase bg-[#4a5438] text-white flex items-center gap-1 shadow-2xs shrink-0">
-                                <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-white" />
-                                Lala Pick
-                              </span>
-                            ) : null}
-                          </div>
-
-                          {/* Quick Action Overlay on Hover (Desktop Only — mencegah kepencet Love tidak sengaja di HP) */}
-                          <div className="hidden sm:flex pointer-events-none group-hover:pointer-events-auto absolute inset-0 bg-[#252b20]/30 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center gap-3 p-4">
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onOpenDetail(product, 'product');
-                              }}
-                              className="px-4 py-2.5 rounded-full bg-white hover:bg-[#f6f2eb] text-[#2c3420] text-xs font-medium tracking-wider uppercase flex items-center gap-1.5 border border-white/80 transition-all cursor-pointer shadow-md"
-                            >
-                              <Eye className="w-3.5 h-3.5 text-[#4a5438]" />
-                              <span>{isEn ? 'View Details' : 'Lihat Detail'}</span>
-                            </button>
-
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onToggleWishlist(product.id);
-                              }}
-                              className={`p-2.5 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-md ${
-                                isWishlisted
-                                  ? 'bg-[#8c4b57] text-white'
-                                  : 'bg-white text-[#4d5541] hover:text-[#8c4b57]'
-                              }`}
-                              title={isEn ? 'Save to Wishlist' : 'Simpan ke Wishlist'}
-                            >
-                              <Heart className="w-4 h-4 fill-current" />
-                            </button>
-                          </div>
-
-                          {/* Full Look Pill: Pinterest Pin vs Exclusive In-Shop Full Look */}
-                          {product.pinterestPinId ? (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onOpenDetail(product, 'look');
-                              }}
-                              className="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 hover:bg-white text-[#24291e] border border-[#e5dcce] shadow-sm text-[10px] font-semibold tracking-wide transition-all cursor-pointer"
-                              title={
-                                isEn
-                                  ? 'View Full Look inspiration from @asclala inside the shop'
-                                  : 'Lihat inspirasi Full Look dari Pin @asclala di dalam web'
-                              }
-                            >
-                              <PinterestLogoIcon className="w-3.5 h-3.5 text-[#E60023] shrink-0" />
-                              <span>Full Look • @asclala</span>
-                            </button>
-                          ) : product.fullLookImage ? (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onOpenDetail(product, 'look');
-                              }}
-                              className="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#24291e]/90 hover:bg-[#24291e] text-white border border-white/25 backdrop-blur-xs shadow-sm text-[10px] font-semibold tracking-wide transition-all cursor-pointer"
-                              title={
-                                isEn
-                                  ? 'View Exclusive Full Look inside ASC Shop'
-                                  : 'Lihat inspirasi Full Look Eksklusif di dalam toko'
-                              }
-                            >
-                              <Sparkles className="w-3 h-3 text-[#d9e5c5] shrink-0" />
-                              <span>{isEn ? 'Full Look • Exclusive' : 'Full Look • Eksklusif'}</span>
-                            </button>
-                          ) : null}
-                        </div>
-
-                        {/* Card Content */}
-                        <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5 bg-white">
-                          <div>
-                            <div className="flex items-center justify-between gap-1 text-[10px] mb-1">
-                              <span className="text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-[#616e49] font-bold">
-                                {translateProductCategoryLabel(product.categoryLabel, lang)}
-                              </span>
-                              <div className="flex items-center gap-1 flex-wrap justify-end">
-                                {product.sizes && (
-                                  <span className="text-[9px] font-medium text-[#4a5438] bg-[#f0f4ea] px-1.5 py-0.5 rounded border border-[#d6e0c7] truncate max-w-[115px]">
-                                    {localizeMetaText(product.sizes, lang)}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-
-                            <h3
-                              onClick={() => onOpenDetail(product)}
-                              className="font-serif-luxury text-sm sm:text-base text-[#24291e] font-medium hover:text-[#4a5438] transition-colors cursor-pointer mt-0.5 line-clamp-2 leading-snug"
-                            >
-                              {product.name}
-                            </h3>
-                            <p className="text-[11px] sm:text-xs text-[#636c58] line-clamp-2 mt-1 font-light leading-relaxed">
-                              {product.description}
-                            </p>
-                          </div>
-
-                          {/* Affiliate Store Link */}
-                          <div className="pt-2 border-t border-[#ede5d8] space-y-2">
-                            <div className="flex items-center justify-between text-xs">
-                              <div className="flex items-center gap-1 flex-wrap">
-                                {product.platforms?.map((plat) => (
-                                  <span
-                                    key={plat}
-                                    className={`text-[9px] sm:text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
-                                      plat === 'shopee'
-                                        ? 'bg-[#fff5f2] border-[#fcd8cf] text-[#e04523]'
-                                        : plat === 'amazon'
-                                        ? 'bg-[#fff8eb] border-[#f4d7a1] text-[#b45309]'
-                                        : plat === 'aliexpress'
-                                        ? 'bg-[#fff3f0] border-[#f9c9bf] text-[#d9381e]'
-                                        : 'bg-[#f4f4f4] border-[#d8d8d8] text-[#1a1a1a]'
-                                    }`}
-                                  >
-                                    {plat === 'shopee'
-                                      ? 'Shopee'
-                                      : plat === 'amazon'
-                                      ? 'Amazon'
-                                      : plat === 'aliexpress'
-                                      ? 'AliExpress'
-                                      : 'TikTok Shop'}
-                                  </span>
-                                ))}
-                              </div>
-                              <span className="text-[10px] sm:text-[11px] text-[#717a66]">
-                                {isEn ? 'Check price & deals' : 'Cek harga & promo'}
-                              </span>
-                            </div>
-
-                            {/* Direct Affiliate Shop Button (+ Tombol Love Jelas Khusus HP) */}
-                            <div className="flex items-center gap-1.5">
-                              <a
-                                href={product.affiliateUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() =>
-                                  trackAffiliateClick({
-                                    id: product.id,
-                                    name: product.name,
-                                    category: product.categoryLabel,
-                                    marketplace: product.marketplaceName,
-                                    url: product.affiliateUrl,
-                                    source: 'catalog_card',
-                                  })
-                                }
-                                className="flex-1 flex items-center justify-center gap-1.5 bg-[#4a5438] hover:bg-[#3b442b] text-white text-[11px] sm:text-xs font-medium tracking-wider uppercase py-2 sm:py-2.5 px-2.5 rounded-xl transition-all cursor-pointer shadow-2xs whitespace-nowrap"
-                              >
-                                <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
-                                <span>
-                                  {product.marketplaceName === 'Amazon'
-                                    ? isEn
-                                      ? 'Shop on Amazon'
-                                      : 'Cek di Amazon'
-                                    : product.marketplaceName === 'AliExpress'
-                                    ? isEn
-                                      ? 'Shop on AliExpress'
-                                      : 'Cek di AliExpress'
-                                    : product.marketplaceName === 'Shopee'
-                                    ? isEn
-                                      ? 'Shop on Shopee'
-                                      : 'Cek di Shopee'
-                                    : isEn
-                                    ? 'View Store'
-                                    : 'Cek di Toko'}
-                                </span>
-                                <ExternalLink className="w-3 h-3 shrink-0" />
-                              </a>
-                              <button
-                                type="button"
-                                onClick={() => onToggleWishlist(product.id)}
-                                className={`sm:hidden shrink-0 p-2 rounded-xl border transition-all cursor-pointer ${
-                                  isWishlisted
-                                    ? 'bg-[#8c4b57] border-[#8c4b57] text-white'
-                                    : 'bg-white border-[#ded5c6] text-[#4d5541] active:text-[#8c4b57]'
-                                }`}
-                                aria-label={isWishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
-                                title={isWishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
-                              >
-                                <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                        <span>
+                          {isEn
+                            ? `Load More (+${Math.min(LOAD_MORE_BATCH_SIZE, remainingCount)})`
+                            : `Muat Lebih Banyak (+${Math.min(LOAD_MORE_BATCH_SIZE, remainingCount)})`}
+                        </span>
+                      </button>
+                    </div>
+                  ) : products.length > INITIAL_BATCH_SIZE ? (
+                    <div className="mt-8 text-center py-3">
+                      <p className="text-[11px] text-[#8a927d]">
+                        {isEn
+                          ? `All ${products.length} curated items displayed`
+                          : `Semua ${products.length} produk pilihan telah ditampilkan`}
+                      </p>
+                    </div>
+                  ) : null}
+                </>
               )}
             </div>
           </div>
